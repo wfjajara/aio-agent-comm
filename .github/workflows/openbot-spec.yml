@@ -1,0 +1,113 @@
+name: Notify OpenBot about agent spec changes
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - agents/specs/*.json
+      - agents/specs/**/*.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openbot-agent-spec-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  notify-openbot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Send signed events for changed specs
+        env:
+          OPENBOT_WEBHOOK_URL: ${{ secrets.OPENBOT_WEBHOOK_URL }}
+          OPENBOT_WEBHOOK_SECRET: ${{ secrets.OPENBOT_WEBHOOK_SECRET }}
+          GITHUB_EVENT_BEFORE: ${{ github.event.before }}
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { createHash, createHmac } from "node:crypto";
+          import { execFileSync } from "node:child_process";
+          import { readFileSync } from "node:fs";
+
+          const url = process.env.OPENBOT_WEBHOOK_URL;
+          const secret = process.env.OPENBOT_WEBHOOK_SECRET;
+          if (!url || !secret) {
+            throw new Error("Set OPENBOT_WEBHOOK_URL and OPENBOT_WEBHOOK_SECRET in repository Actions secrets.");
+          }
+
+          const before = process.env.GITHUB_EVENT_BEFORE ?? "";
+          const after = process.env.GITHUB_SHA;
+          const repository = process.env.GITHUB_REPOSITORY;
+          const runId = process.env.GITHUB_RUN_ID;
+          const runAttempt = process.env.GITHUB_RUN_ATTEMPT;
+          if (!after || !repository || !runId || !runAttempt) {
+            throw new Error("Required GitHub event metadata is missing.");
+          }
+
+          const gitPaths = /^0+$/.test(before)
+            ? execFileSync("git", ["ls-files", "-z", "--", "agents/specs"], { encoding: "utf8" })
+            : execFileSync("git", ["diff", "--name-only", "--diff-filter=AMR", "-z", before, after], { encoding: "utf8" });
+          const paths = [...new Set(gitPaths.split("\0").filter(Boolean))]
+            .filter((path) => path.startsWith("agents/specs/") && path.endsWith(".json") && !path.split("/").includes(".."));
+
+          if (paths.length === 0) {
+            console.log("No changed agent spec JSON files to send.");
+          }
+
+          for (const path of paths) {
+            const spec = JSON.parse(readFileSync(path, "utf8"));
+            const body = JSON.stringify({
+              type: "agent.spec.updated",
+              occurredAt: new Date().toISOString(),
+              data: { repository, path, commit: after, spec },
+            });
+            if (Buffer.byteLength(body, "utf8") > 64 * 1024) {
+              throw new Error(`Spec event for ${path} exceeds OpenBot's 64 KiB limit.`);
+            }
+
+            const pathHash = createHash("sha256").update(path).digest("hex").slice(0, 20);
+            const deliveryId = `spec-${after}-${pathHash}-${runId}-${runAttempt}`;
+            let accepted = false;
+            for (let attempt = 0; attempt < 4; attempt += 1) {
+              const timestamp = String(Math.floor(Date.now() / 1000));
+              const signature = createHmac("sha256", secret)
+                .update(`${timestamp}.${deliveryId}.${body}`)
+                .digest("hex");
+              const response = await fetch(url, {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  "X-OpenBot-Timestamp": timestamp,
+                  "X-OpenBot-Delivery-Id": deliveryId,
+                  "X-OpenBot-Signature": `sha256=${signature}`,
+                },
+                body,
+              });
+
+              if (response.status === 200 || response.status === 202) {
+                console.log(`OpenBot accepted ${path} (HTTP ${response.status}); check routine history for completion.`);
+                accepted = true;
+                break;
+              }
+              if ((response.status === 429 || response.status === 503) && attempt < 3) {
+                await new Promise((resolve) => setTimeout(resolve, 1000 * (2 ** attempt)));
+                continue;
+              }
+              throw new Error(`OpenBot rejected ${path} with HTTP ${response.status}.`);
+            }
+            if (!accepted) {
+              throw new Error(`OpenBot did not accept ${path} after retrying.`);
+            }
+          }
+          NODE
