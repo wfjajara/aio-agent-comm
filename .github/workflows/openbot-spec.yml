@@ -97,16 +97,18 @@ jobs:
                 body,
               });
 
+              const respText = await response.text().catch(() => "");
+              console.log(`Attempt ${attempt + 1}: HTTP ${response.status} - ${respText}`);
               if (response.status === 200 || response.status === 202) {
                 console.log(`OpenBot accepted ${path} (HTTP ${response.status}); check routine history for completion.`);
                 accepted = true;
                 break;
               }
-              if ((response.status === 429 || response.status === 503) && attempt < 3) {
-                await new Promise((resolve) => setTimeout(resolve, 1000 * (2 ** attempt)));
+              if ((response.status === 429 || response.status === 503) && attempt < 5) {
+                await new Promise((resolve) => setTimeout(resolve, 3000 * (attempt + 1)));
                 continue;
               }
-              throw new Error(`OpenBot rejected ${path} with HTTP ${response.status}.`);
+              throw new Error(`OpenBot rejected ${path} with HTTP ${response.status}: ${respText}`);
             }
             if (!accepted) {
               throw new Error(`OpenBot did not accept ${path} after retrying.`);
