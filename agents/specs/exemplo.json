@@ -1,6 +1,7 @@
 {
-  "status": "draft",
+  "status": "testing",
   "note": "Placeholder de teste: valida a entrega GitHub -> OpenBot. Nao autoriza criar nem alterar agente.",
   "name": "exemplo",
-  "purpose": "testar webhook"
+  "purpose": "testar webhook",
+  "testRun": "2026-11-30T22:42:54.963Z"
 }
