@@ -1,0 +1,35 @@
+{
+  "spec": "auditoria-integral-integracao-github-openbot-ag21-2026-11-30",
+  "commit": "5d36a1ffb4550f806bca763cf6164575b8bb2f41",
+  "sha": "5d36a1ffb4550f806bca763cf6164575b8bb2f41",
+  "validacao": "valido",
+  "chaves": [
+    "id",
+    "version",
+    "status",
+    "created_at",
+    "agent",
+    "priority",
+    "owner",
+    "purpose",
+    "scope",
+    "deliverables",
+    "acceptance_criteria",
+    "reporting"
+  ],
+  "riscos": [
+    "owner generico/vago: 'AG-21; Dr. Eggbot como executor/administrador quando necessario'",
+    "sem campo de resultado observado",
+    "sem timestamp de execucao",
+    "severidade apenas IMPORTANTE, sem niveis superiores definidos",
+    "status 'execution-request' nao corresponde aos status_values definidos (COMPLETED, PARTIAL, BLOCKED)",
+    "'Dr. Eggbot' referenciado como executor pode nao ser agente real"
+  ],
+  "pendencias": [
+    "executar auditoria tecnica abrangente",
+    "capturar resposta observada do AG-21",
+    "registrar PASS/FAIL/BLOCKED com justificativa e timestamp",
+    "produzir matriz de capacidades e plano de recuperacao"
+  ],
+  "timestamp": "2026-12-01T03:11:32.674Z"
+}
