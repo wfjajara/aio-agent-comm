@@ -18,18 +18,15 @@
     "reporting"
   ],
   "riscos": [
-    "status 'execution-request' nao consta em status_values (COMPLETED/PARTIAL/BLOCKED)",
-    "owner generico sem executor real identificado",
-    "sem started_at/completed_at no relatorio (campos required_fields)",
-    "severidade apenas IMPORTANTE",
-    "created_at apenas data, sem hora",
-    "sem evidencia de invocacao comportamental do AG-21"
+    "Status 'execution-request' nao consta nos status_values permitidos (COMPLETED, PARTIAL, BLOCKED)",
+    "14 campos obrigatorios de reporting ausentes: started_at, completed_at, executor, summary, architecture_observed, channel_matrix, evidence, behavioral_test, findings, risks, dependencies, recommended_remediation_plan, changes_made, limitations",
+    "created_at contem apenas data, sem timestamp completo",
+    "scope.excluded proibe alteracoes, mas a spec requer escrita em results/"
   ],
   "pendencias": [
-    "executar auditoria tecnica",
-    "capturar resposta observada do AG-21",
-    "registrar PASS/FAIL/BLOCKED com justificativa e timestamp",
-    "produzir matriz de capacidades e plano de recuperacao"
+    "Preencher os 14 campos obrigatorios de reporting",
+    "Corrigir status para um dos valores permitidos",
+    "Adicionar timestamp completo em created_at"
   ],
-  "timestamp": "2026-12-01T03:16:00Z"
+  "timestamp": "2026-12-01T03:38:16.404Z"
 }
