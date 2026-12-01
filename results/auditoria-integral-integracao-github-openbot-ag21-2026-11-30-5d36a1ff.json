@@ -18,15 +18,14 @@
     "reporting"
   ],
   "riscos": [
-    "Status 'execution-request' nao consta nos status_values permitidos (COMPLETED, PARTIAL, BLOCKED)",
-    "14 campos obrigatorios de reporting ausentes: started_at, completed_at, executor, summary, architecture_observed, channel_matrix, evidence, behavioral_test, findings, risks, dependencies, recommended_remediation_plan, changes_made, limitations",
-    "created_at contem apenas data, sem timestamp completo",
-    "scope.excluded proibe alteracoes, mas a spec requer escrita em results/"
+    "status 'execution-request' fora dos valores permitidos (COMPLETED/PARTIAL/BLOCKED)",
+    "14 campos obrigatorios de reporting ausentes",
+    "created_at apenas data sem hora (deveria ser ISO 8601 UTC completo)"
   ],
   "pendencias": [
-    "Preencher os 14 campos obrigatorios de reporting",
-    "Corrigir status para um dos valores permitidos",
-    "Adicionar timestamp completo em created_at"
+    "preencher campos de reporting",
+    "corrigir status para valor permitido",
+    "adicionar timestamp completo"
   ],
-  "timestamp": "2026-12-01T03:38:16.404Z"
+  "timestamp": "2026-12-01T03:46:00.000Z"
 }
