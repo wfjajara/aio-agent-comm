@@ -1,0 +1,27 @@
+{
+  "spec": "redefinicao-mandato-ag21-2026-11-30.json",
+  "commit": "7a03a670ca58dc8a30036d68b3a275ce2c1cd748",
+  "sha": "7a03a670ca58dc8a30036d68b3a275ce2c1cd748",
+  "validacao": "valido",
+  "chaves": [
+    "id",
+    "version",
+    "status",
+    "name",
+    "purpose",
+    "createdAt",
+    "request"
+  ],
+  "riscos": [
+    "Spec é change request aprovado pelo CEO, mas sem evidência de execução/readback da configuração do AG-21.",
+    "Campos de auditoria ausentes: approvedBy (apenas authority 'CEO'), approvedAt, caminho/local da configuração alvo.",
+    "Sem plano de rollback definido.",
+    "Ações sem responsável/owner atribuído."
+  ],
+  "pendencias": [
+    "Aplicar a redefinição de identidade/mandato no AG-21 e obter readback.",
+    "Identificar criador/admin (Dr. Eggbot) para execução, se necessário.",
+    "Registrar identidade anterior removida e campos efetivamente alterados."
+  ],
+  "timestamp": "2026-12-01T01:37:00.000Z"
+}
