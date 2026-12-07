@@ -1,0 +1,30 @@
+name: Test OpenBot bridge
+
+on:
+  push:
+    branches:
+      - "feat/**"
+      - "phase-a/**"
+  pull_request:
+    paths:
+      - "scripts/**"
+      - "test/**"
+      - ".github/workflows/openbot-spec.yml"
+      - ".github/workflows/test-openbot-bridge.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run isolated tests
+        run: node --test
