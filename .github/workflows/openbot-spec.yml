@@ -40,13 +40,24 @@ jobs:
           import { execFileSync } from "node:child_process";
           import { readFileSync } from "node:fs";
 
-          let rawUrl = (process.env.OPENBOT_WEBHOOK_URL || "").trim().replace(/^["'`<]+|[>"'`]+$/g, "").trim();
-          const urlMatch = rawUrl.match(/https?:\/\/[^\s"'`<>]+/);
-          const url = urlMatch ? urlMatch[0] : "https://signal.openbot.run/v1/webhooks/916907ac-8c58-4344-9574-ae2f82e03025";
+          const rawUrl = (process.env.OPENBOT_WEBHOOK_URL || "").trim().replace(/^["'`<]+|[>"'`]+$/g, "").trim();
           const secret = (process.env.OPENBOT_WEBHOOK_SECRET || "").trim().replace(/^["'`]+|["'`]+$/g, "");
+          if (!rawUrl) {
+            throw new Error("Set OPENBOT_WEBHOOK_URL in repository Actions secrets.");
+          }
           if (!secret) {
             throw new Error("Set OPENBOT_WEBHOOK_SECRET in repository Actions secrets.");
           }
+          let parsedUrl;
+          try {
+            parsedUrl = new URL(rawUrl);
+          } catch {
+            throw new Error("OPENBOT_WEBHOOK_URL must be a valid HTTPS URL.");
+          }
+          if (parsedUrl.protocol !== "https:") {
+            throw new Error("OPENBOT_WEBHOOK_URL must use HTTPS.");
+          }
+          const url = parsedUrl.toString();
 
           const before = process.env.GITHUB_EVENT_BEFORE ?? "";
           const after = process.env.GITHUB_SHA;
@@ -104,7 +115,7 @@ jobs:
                 accepted = true;
                 break;
               }
-              if ((response.status === 429 || response.status === 503) && attempt < 5) {
+              if ((response.status === 429 || response.status === 503) && attempt < 3) {
                 await new Promise((resolve) => setTimeout(resolve, 3000 * (attempt + 1)));
                 continue;
               }
