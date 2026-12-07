@@ -42,7 +42,7 @@ test("HTTP 429 fails fast and does not consume more attempts", async () => {
       fetchImpl: async () => { calls += 1; return response(429); },
       sleep: async () => { throw new Error("sleep must not be called"); },
     }),
-    /HTTP 429; no automatic retry/,
+    /rate-limited.*HTTP 429.*no automatic retry/,
   );
   assert.equal(calls, 1);
 });
