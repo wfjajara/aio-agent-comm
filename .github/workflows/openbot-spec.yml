@@ -36,17 +36,12 @@ jobs:
           GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
         run: |
           node --input-type=module <<'NODE'
-          import { createHash, createHmac } from "node:crypto";
+          import { createHash } from "node:crypto";
           import { execFileSync } from "node:child_process";
           import { readFileSync } from "node:fs";
+          import { getWebhookConfig, postSignedEvent } from "./scripts/openbot-webhook.mjs";
 
-          let rawUrl = (process.env.OPENBOT_WEBHOOK_URL || "").trim().replace(/^["'`<]+|[>"'`]+$/g, "").trim();
-          const urlMatch = rawUrl.match(/https?:\/\/[^\s"'`<>]+/);
-          const url = urlMatch ? urlMatch[0] : "https://signal.openbot.run/v1/webhooks/916907ac-8c58-4344-9574-ae2f82e03025";
-          const secret = (process.env.OPENBOT_WEBHOOK_SECRET || "").trim().replace(/^["'`]+|["'`]+$/g, "");
-          if (!secret) {
-            throw new Error("Set OPENBOT_WEBHOOK_SECRET in repository Actions secrets.");
-          }
+          const { url, secret } = getWebhookConfig(process.env);
 
           const before = process.env.GITHUB_EVENT_BEFORE ?? "";
           const after = process.env.GITHUB_SHA;
@@ -80,38 +75,7 @@ jobs:
 
             const pathHash = createHash("sha256").update(path).digest("hex").slice(0, 20);
             const deliveryId = `spec-${after}-${pathHash}-${runId}-${runAttempt}`;
-            let accepted = false;
-            for (let attempt = 0; attempt < 4; attempt += 1) {
-              const timestamp = String(Math.floor(Date.now() / 1000));
-              const signature = createHmac("sha256", secret)
-                .update(`${timestamp}.${deliveryId}.${body}`)
-                .digest("hex");
-              const response = await fetch(url, {
-                method: "POST",
-                headers: {
-                  "Content-Type": "application/json",
-                  "X-OpenBot-Timestamp": timestamp,
-                  "X-OpenBot-Delivery-Id": deliveryId,
-                  "X-OpenBot-Signature": `sha256=${signature}`,
-                },
-                body,
-              });
-
-              const respText = await response.text().catch(() => "");
-              console.log(`Attempt ${attempt + 1}: HTTP ${response.status} - ${respText}`);
-              if (response.status === 200 || response.status === 202) {
-                console.log(`OpenBot accepted ${path} (HTTP ${response.status}); check routine history for completion.`);
-                accepted = true;
-                break;
-              }
-              if ((response.status === 429 || response.status === 503) && attempt < 5) {
-                await new Promise((resolve) => setTimeout(resolve, 3000 * (attempt + 1)));
-                continue;
-              }
-              throw new Error(`OpenBot rejected ${path} with HTTP ${response.status}: ${respText}`);
-            }
-            if (!accepted) {
-              throw new Error(`OpenBot did not accept ${path} after retrying.`);
-            }
+            const result = await postSignedEvent({ url, secret, deliveryId, body });
+            console.log(`OpenBot accepted ${path} (HTTP ${result.status}) after ${result.attempts} attempt(s); check routine history for completion.`);
           }
           NODE
