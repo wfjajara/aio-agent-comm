@@ -64,6 +64,8 @@ export async function postSignedEvent({
         "X-OpenBot-Signature": `sha256=${signature}`,
       },
       body,
+      // Bound each attempt so a hung endpoint cannot consume the whole job.
+      signal: AbortSignal.timeout(10000),
     });
 
     if (response.status === 200 || response.status === 202) {

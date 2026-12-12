@@ -26,6 +26,12 @@ jobs:
         uses: actions/checkout@v6
         with:
           fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: ".nvmrc"
 
       - name: Send signed events for changed specs
         env:
@@ -54,7 +60,7 @@ jobs:
             throw new Error("Required GitHub event metadata is missing.");
           }
 
-          const gitPaths = /^0+$/.test(before)
+          const gitPaths = !before || /^0+$/.test(before)
             ? execFileSync("git", ["ls-files", "-z", "--", "agents/specs"], { encoding: "utf8" })
             : execFileSync("git", ["diff", "--name-only", "--diff-filter=AMR", "-z", before, after], { encoding: "utf8" });
           const paths = [...new Set(gitPaths.split("\0").filter(Boolean))]

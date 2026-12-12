@@ -1,0 +1,15 @@
+{
+  "name": "gpt-openbot-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Signed webhook bridge: agent specs in agents/specs/ are delivered to the OpenBot gpt-spec-hook routine on push to main.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/",
+    "verify": "node scripts/verify.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "UNLICENSED"
+}
