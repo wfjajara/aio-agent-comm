@@ -22,6 +22,7 @@ secrets.json
 *.token
 # Bridge runtime artifacts (regenerated per run)
 openbot-failed-events.json
+bridge_report.md
 coverage/
 *.tmp
 

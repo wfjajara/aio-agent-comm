@@ -6,10 +6,10 @@ rotinas `gpt-spec-hook` e `gpt-spec-watch`).
 
 Fluxo esperado: GPT -> GitHub -> OpenBot -> Agente -> Resultado -> GitHub -> GPT.
 
-Este documento registra a **Fase 1 (auditoria read-only)** executada em 2026-12-13 a pedido do CEO,
-as evidencias, a causa raiz do HTTP 401 e o plano de correcao (Fase 3) **ainda nao aplicado** —
-qualquer alteracao em secret, workflow, endpoint ou rotina depende de autorizacao especifica do CEO.
-Nenhum valor de credencial consta aqui (somente nomes de variaveis, presenca e datas).
+Este documento registra a **Fase 1 (auditoria read-only)**, a causa raiz do HTTP 401 e a
+**homologacao final** apos a correcao autorizada pelo CEO em 2026-12-13 (Fases 3 e 4 aplicadas
+no mesmo dia; ver evidencias). Nenhum valor de credencial consta aqui (somente nomes de
+variaveis, presenca, datas e codigos HTTP).
 
 ## Estado em 2026-12-13
 
@@ -18,9 +18,11 @@ Nenhum valor de credencial consta aqui (somente nomes de variaveis, presenca e d
 - `gpt-spec-hook` **ativa** (`active=1`), evento `agent.spec.updated`.
 - Secret `OPENBOT_WEBHOOK_URL` corrigido em 2026-12-13T17:47:59Z a partir da rotina
   (host `signal.openbot.run`, URL de 75 caracteres; valor completo nao registrado aqui).
-- Secret `OPENBOT_WEBHOOK_SECRET` presente desde 2026-11-30T23:50:20Z, mas **divergente**
-  do valor atual da rotina (ver causa raiz).
-- Retorno via polling provado em 2 ciclos completos no mesmo dia (ver evidencias).
+- Secret `OPENBOT_WEBHOOK_SECRET` **corrigido em 2026-12-13**: rotacao da rotina as
+  20:25:40Z (Opcao B, porque a UI nao revela/copia o valor atual) e regravacao no GitHub as
+  20:44:13Z, sem exibicao do valor. Entregas aceitas com HTTP 202 desde entao (ver Fases 3/4).
+- Retorno via polling provado em ciclos completos no mesmo dia (ver evidencias), incluindo o
+  ciclo de homologacao fechado em 2026-12-13T20:52:00Z.
 
 ## Fase 1 — auditoria tecnica read-only: respostas
 
@@ -33,7 +35,7 @@ Nenhum valor de credencial consta aqui (somente nomes de variaveis, presenca e d
 | 5 | HMAC | Sim: `HMAC-SHA256(secret)` sobre `"<timestamp>.<deliveryId>.<body>"`, digest hex, header `X-OpenBot-Signature: sha256=<hex>` |
 | 6 | Mesmo contrato nos dois lados? | **Sim, identico.** A doc do receptor ("How to sign a request", UI do OpenBot) usa exatamente o mesmo calculo, os mesmos headers (`X-OpenBot-Timestamp`, `X-OpenBot-Delivery-Id`, `X-OpenBot-Signature`) e manda guardar o secret em `OPENBOT_WEBHOOK_SECRET` no emissor |
 | 7 | Nomes de variaveis | `OPENBOT_WEBHOOK_URL` / `OPENBOT_WEBHOOK_SECRET` — identicos em workflow, GitHub Secrets e doc do OpenBot |
-| 8 | Secrets configurados? | Sim, ambos presentes (URL: 2026-12-13T17:47:59Z; SECRET: 2026-11-30T23:50:20Z). Valores write-only no GitHub, nao exibidos |
+| 8 | Secrets configurados? | Sim, ambos presentes (URL: 2026-12-13T17:47:59Z; SECRET: atualizado em 2026-12-13T20:44:13Z apos rotacao/sincronizacao da Fase 3 — na Fase 1 seguia com 2026-11-30T23:50:20Z). Valores write-only no GitHub, nao exibidos |
 | 9 | Receptor ativo/acessivel? | Sim — responde HTTP em segundos a partir dos runners (erro de aplicacao, nao de rede) |
 | 10 | AG-21 apto? | Sim — modelo `opencode/nemotron-3.5-lightning-free`; executa o polling (runs `succeeded` em 2026-12-13, ex. 18:52Z/18:58Z) e produziu os results commitados |
 | 11 | Bloqueio de rede/permissao? | Nenhum evidenciado |
@@ -58,6 +60,21 @@ Implementacao conferida em `.github/workflows/openbot-spec.yml` (emissor) e
   `4b82d7c`) e `confirmar-comunicacao-openbot-2026-12-13` done 18:05:00Z (commit `0434045`),
   ambos com par result@1 (`.json`+`.md`) + linha no `results/STATUS.md` commitados pelo produtor.
 - CI verde em `main` (`Test OpenBot bridge`, ex. run `49144589060`).
+- Fase 3 aplicada (Opcao B): tentativas de recuperar o valor atual sem rotacao falharam porque a
+  UI mascara o secret e nao oferece revelar/copiar; um candidato historico foi rejeitado (run
+  `49159393621`, HTTP 401). A rotina foi rotacionada em 2026-12-13T20:25:40Z e o novo valor foi
+  transferido localmente, sem exibicao, para o GitHub secret (atualizado 2026-12-13T20:44:13Z).
+- Replay completo pos-correcao: dispatch `49161531162` entregou as 9 specs com **HTTP 202 na 1a
+  tentativa**; o receptor registrou 9 receipts `started` e as 9 runs da `gpt-spec-hook`
+  concluiram `succeeded`.
+- Fase 4 (push normal, sem replay manual): spec `homologacao-webhook-2026-12-13` (commit
+  `d0dae18`) aceita no run `49162097526` com **HTTP 202 na 1a tentativa**; a run da hook concluiu
+  `succeeded` (ack de validacao) e o polling produziu o par result@1 + linha `done` no STATUS
+  (commit `2227746`, 2026-12-13T20:52:00Z).
+- A spec paralela `corrigir-secret-webhook-openbot-2026-12-13` retornou `failed` pelo AG-21 porque
+  o ambiente dele nao conseguia obter o valor com seguranca sem exposicao; nao e pendencia
+  restante — a correcao foi aplicada pelo caminho autorizado e provada pelas evidencias acima
+  (HTTP 202 + receipts/runs + result), sem expor valores.
 
 ## Causa raiz do HTTP 401
 
@@ -68,19 +85,22 @@ pelo receptor. Comprovado por eliminacao: endpoint, metodo, payload, headers, es
 nomes de variaveis conferem nos dois lados; a rejeicao ocorre na verificacao da assinatura,
 antes de qualquer receipt/rotina.
 
-## Classificacao atual (Fase 6, preliminar)
+## Classificacao final (Fase 6)
 
 | Etapa | Estado |
 |---|---|
 | GPT -> GitHub (specs) | **TESTADO / VERIFICADO** |
-| GitHub -> OpenBot (webhook `gpt-spec-hook`) | **IMPLEMENTADO, NAO VERIFICADO** (HTTP 401 na autenticacao) |
-| OpenBot polling (`gpt-spec-watch`) -> AG-21 -> GitHub (retorno) | **TESTADO / VERIFICADO** (2 ciclos completos em 2026-12-13) |
+| GitHub -> OpenBot (webhook `gpt-spec-hook`) | **TESTADO / VERIFICADO** (HTTP 202 apos a correcao; receipts + runs `succeeded`) |
+| OpenBot polling (`gpt-spec-watch`) -> AG-21 -> GitHub (retorno) | **TESTADO / VERIFICADO** (ciclos completos em 2026-12-13, incluindo a homologacao) |
 | GitHub -> GPT (consulta ao `results/STATUS.md`) | **VERIFICADO** (repo publico, leitura via URL raiz) |
-| **HOMOLOGADO** | **NAO** — perna do webhook pendente + repeticao completa apos a correcao |
+| **HOMOLOGADO** | **SIM** — Fase 4 verde e repetida (replay 9/9 HTTP 202 + push E2E `done`) |
 
-## Fase 3 — plano de correcao proposto (aguarda autorizacao do CEO)
+## Fase 3 — correcao aplicada (autorizada pelo CEO)
 
-Correcao minima, sem mudanca de codigo/workflow:
+Correcao minima aplicada, sem mudanca de codigo/workflow. **Resultado: Opcao B aplicada**,
+porque a Opcao A nao estava disponivel na UI (secret mascarado, sem revelar/copiar): rotacao em
+2026-12-13T20:25:40Z, transferencia local sem exibicao do valor e regravacao no GitHub as
+20:44:13Z, com teste imediato aprovado (HTTP 202). Plano original:
 
 1. **Opcao A (preferida, sem rotacao):** obter o secret de assinatura atual da rotina
    `gpt-spec-hook` na sessao/UI do OpenBot e regravar exatamente esse valor no secret
@@ -99,26 +119,28 @@ Correcao minima, sem mudanca de codigo/workflow:
   (ou repetir o procedimento a partir da UI). Na Opcao B, reverter = regenerar novamente e
   regravar. Nenhum outro sistema consome esse secret.
 
-## Fase 4 — teste controlado apos a correcao (a executar)
+## Fase 4 — teste controlado apos a correcao (executada e aprovada)
 
-Com um identificador unico de diagnostico, comprovar: (1) envio pelo GPT/GitHub;
-(2) Actions processa; (3) OpenBot **aceita** a entrega (log `OpenBot accepted ... HTTP 202`);
-(4) AG-21 identifica a requisicao; (5) executa; (6) produz resultado; (7) resultado retorna ao
-GitHub; (8) `results/STATUS.md` registra; (9) o GPT consulta o resultado. Sucesso do job do
-Actions, isoladamente, nao e prova de entrega (o job e best-effort por desenho: falhas viram
-artifact, nao job vermelho).
+Executada com a spec unica read-only `homologacao-webhook-2026-12-13` (commit `d0dae18`),
+comprovando: (1) envio pelo GitHub no push normal; (2) Actions processa (run `49162097526`);
+(3) OpenBot **aceita** a entrega (`OpenBot accepted ... HTTP 202`, 1a tentativa); (4) AG-21
+identifica a requisicao (receipt `started` + run da hook `succeeded`); (5) executa via polling;
+(6) produz resultado result@1; (7) resultado retorna ao GitHub (commit `2227746`); (8)
+`results/STATUS.md` registra `done` em 2026-12-13T20:52:00Z; (9) o GPT consulta o resultado no
+repo publico. Sucesso do job do Actions, isoladamente, nao foi usado como prova (o job e
+best-effort por desenho) — a prova e a cadeia receipt/run/result acima.
 
 ## Fases restantes
 
-- **Fase 2 (rotinas/agente):** parcialmente verificada nesta auditoria (hook ativa mas sem
-  receipts via GitHub; watch ativa e produzindo; AG-21 executando). Auditoria detalhada de
-  permissoes/ferramentas do agente fica como proxima etapa apos a Fase 4.
-- **Fase 5 (contrato de retorno):** ja implementado — `docs/operations/return-contract.md`
-  (result@1 + indice append-only em `results/STATUS.md`); 2 ciclos `done` registrados.
-- **Fase 6 (homologacao):** declarar SOMENTE apos a Fase 4 verde e repetida, com as
-  evidencias acima.
-- **Fase 7 (ecossistema de agentes):** pos-homologacao; nao criar agentes nem alterar os
-  existentes sem plano aprovado.
+- **Fase 2 (rotinas/agente):** verificada no escopo desta homologacao (hook/watch ativas;
+  receipts e runs `succeeded`; AG-21 produzindo results). Auditoria detalhada de
+  permissoes/ferramentas do agente permanece item de arquitetura de longo prazo, nao bloqueador.
+- **Fase 5 (contrato de retorno):** implementado e provado — `docs/operations/return-contract.md`
+  (result@1 + indice append-only em `results/STATUS.md`), incluindo o ciclo `done` da homologacao.
+- **Fase 6 (homologacao):** **HOMOLOGADO** declarado em 2026-12-13 apos a Fase 4 verde e repetida
+  (replay 9/9 HTTP 202 + push E2E com result `done`), com as evidencias acima.
+- **Fase 7 (ecossistema de agentes):** pos-homologacao e fora do escopo desta homologacao; nao
+  criar agentes nem alterar os existentes sem plano aprovado.
 
 ## Registro
 
@@ -126,3 +148,7 @@ artifact, nao job vermelho).
   workflow ou rotina alterado nesta fase.
 - 2026-12-13: este relatorio e a atualizacao do `backlog.md` registrados a pedido do CEO
   (opcoes 1+2), encerrando a fase somente-leitura.
+- 2026-12-13: Fase 3 aplicada com autorizacao do CEO (rotacao da rotina + sincronizacao do
+  secret no GitHub, sem exposicao de valores); HTTP 401 zerado.
+- 2026-12-13: Fase 4 executada e aprovada (replay 9/9 HTTP 202 + spec de homologacao `done` com
+  ack da hook); fluxo GPT <-> GitHub <-> OpenBot **HOMOLOGADO**, sem pendencia de homologacao.
