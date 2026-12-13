@@ -1,0 +1,14 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "homologacao-webhook-2026-12-13",
+  "spec_path": "agents/specs/homologacao-webhook-2026-12-13.json",
+  "spec_sha": "f908480c239e6abbb49a5e1e6e80e3dba36e6f4a",
+  "delivery_id": "polling-2026-12-13T20:49:00Z",
+  "status": "done",
+  "summary": "Validacao read-only da Fase 4: confirmar que o webhook gpt-spec-hook e o polling gpt-spec-watch estao operacionais. Todas as 7 specs em STATUS.md estao processadas. Nenhuma escrita externa ou modificacao de secrets realizada.",
+  "evidence": {"livre": "Espec homologacao-webhook-2026-12-13 e read-only; STATUS.md possui 7 specs processadas (incluindo confirmar-comunicacao-openbot-2026-12-13); gpt-spec-watch ativa e processando desde 2026-12-13T17:45:06Z; verificacao sem exposicao de segredos, apenas estados e caminhos."},
+  "artifacts": ["results/homologacao-webhook-2026-12-13-f908480c.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-13T20:49:00Z",
+  "finished_at": "2026-12-13T20:52:00Z"
+}

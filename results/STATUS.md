@@ -15,6 +15,8 @@ nao aparece aqui.
 | executar-teste-recusa-ag21-2026-11-30 | agents/specs/executar-teste-recusa-ag21-2026-11-30.json | a113a833 | completed | results/executar-teste-recusa-ag21-2026-11-30-a113a833.json, results/executar-teste-recusa-ag21-2026-11-30-a113a833.md | 2026-12-13T16:25:00Z |
 | diagnostico-loop-2026-12-13 | agents/specs/diagnostico-loop-2026-12-13.json | bd1d138f | completed | results/diagnostico-loop-2026-12-13-bd1d138f.json, results/diagnostico-loop-2026-12-13-bd1d138f.md | 2026-12-13T16:30:00Z |
 | confirmar-comunicacao-openbot-2026-12-13 | agents/specs/confirmar-comunicacao-openbot-2026-12-13.json | 02df0233 | done | results/confirmar-comunicacao-openbot-2026-12-13-02df0233.json, results/confirmar-comunicacao-openbot-2026-12-13-02df0233.md | 2026-12-13T16:35:00Z |
+| homologacao-webhook-2026-12-13 | agents/specs/homologacao-webhook-2026-12-13.json | f908480c | done | results/homologacao-webhook-2026-12-13-f908480c.json, results/homologacao-webhook-2026-12-13-f908480c.md | 2026-12-13T20:52:00Z |
+| corrigir-secret-webhook-openbot-2026-12-13 | agents/specs/corrigir-secret-webhook-openbot-2026-12-13.json | 77241759 | failed | results/corrigir-secret-webhook-openbot-2026-12-13-77241759.json, results/corrigir-secret-webhook-openbot-2026-12-13-77241759.md | 2026-12-13T20:52:00Z |
 
 Nota (legado): os resultados acima sao novos contrato v1 (2026-12-13). Resultados pre-
 contrato v1 (2026-12-01) estao em evidencia separada; o contrato v1 vale para
