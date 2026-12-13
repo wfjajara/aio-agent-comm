@@ -7,8 +7,13 @@ on:
     paths:
       - agents/specs/*.json
       - agents/specs/**/*.json
-  # Manual replay: re-sends every current spec (delivery IDs are run-scoped).
+  # Manual replay is deliberately scoped to one selected spec.
   workflow_dispatch:
+    inputs:
+      spec_path:
+        description: Repository path of the single spec to replay
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -42,6 +47,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_RUN_ID: ${{ github.run_id }}
           GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+          OPENBOT_SPEC_PATH: ${{ inputs.spec_path }}
         run: node scripts/notify-openbot.mjs
 
       - name: Preserve undelivered events for replay
