@@ -14,6 +14,7 @@ nao aparece aqui.
 | auditoria-integral-integracao-github-openbot-ag21-2026-11-30 | agents/specs/auditoria-integral-integracao-github-openbot-ag21-2026-11-30.json | a113a833 | completed | results/auditoria-integral-integracao-github-openbot-ag21-2026-11-30-a113a833.json, results/auditoria-integral-integracao-github-openbot-ag21-2026-11-30-a113a833.md | 2026-12-13T16:20:00Z |
 | executar-teste-recusa-ag21-2026-11-30 | agents/specs/executar-teste-recusa-ag21-2026-11-30.json | a113a833 | completed | results/executar-teste-recusa-ag21-2026-11-30-a113a833.json, results/executar-teste-recusa-ag21-2026-11-30-a113a833.md | 2026-12-13T16:25:00Z |
 | diagnostico-loop-2026-12-13 | agents/specs/diagnostico-loop-2026-12-13.json | bd1d138f | completed | results/diagnostico-loop-2026-12-13-bd1d138f.json, results/diagnostico-loop-2026-12-13-bd1d138f.md | 2026-12-13T16:30:00Z |
+| confirmar-comunicacao-openbot-2026-12-13 | agents/specs/confirmar-comunicacao-openbot-2026-12-13.json | 02df0233 | done | results/confirmar-comunicacao-openbot-2026-12-13-02df0233.json, results/confirmar-comunicacao-openbot-2026-12-13-02df0233.md | 2026-12-13T16:35:00Z |
 
 Nota (legado): os resultados acima sao novos contrato v1 (2026-12-13). Resultados pre-
 contrato v1 (2026-12-01) estao em evidencia separada; o contrato v1 vale para
