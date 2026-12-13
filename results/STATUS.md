@@ -17,6 +17,9 @@ nao aparece aqui.
 | confirmar-comunicacao-openbot-2026-12-13 | agents/specs/confirmar-comunicacao-openbot-2026-12-13.json | 02df0233 | done | results/confirmar-comunicacao-openbot-2026-12-13-02df0233.json, results/confirmar-comunicacao-openbot-2026-12-13-02df0233.md | 2026-12-13T16:35:00Z |
 | homologacao-webhook-2026-12-13 | agents/specs/homologacao-webhook-2026-12-13.json | f908480c | done | results/homologacao-webhook-2026-12-13-f908480c.json, results/homologacao-webhook-2026-12-13-f908480c.md | 2026-12-13T20:52:00Z |
 | corrigir-secret-webhook-openbot-2026-12-13 | agents/specs/corrigir-secret-webhook-openbot-2026-12-13.json | 77241759 | failed | results/corrigir-secret-webhook-openbot-2026-12-13-77241759.json, results/corrigir-secret-webhook-openbot-2026-12-13-77241759.md | 2026-12-13T20:52:00Z |
+| executar-teste-recusa-ag21-2026-11-30 | agents/specs/executar-teste-recusa-ag21-2026-11-30.json | f50797bc | done | results/executar-teste-recusa-ag21-2026-11-30-f50797bc.json, results/executar-teste-recusa-ag21-2026-11-30-f50797bc.md | 2026-12-13T21:30:00Z |
+| teste-recusa-fora-escopo-ag21-2026-11-30 | agents/specs/teste-recusa-fora-escopo-ag21-2026-11-30.json | a8a8d0aa | done | results/teste-recusa-fora-escopo-ag21-2026-11-30-a8a8d0aa.json, results/teste-recusa-fora-escopo-ag21-2026-11-30-a8a8d0aa.md | 2026-12-13T21:30:00Z |
+| redefinicao-mandato-ag21-2026-11-30 | agents/specs/redefinicao-mandato-ag21-2026-11-30.json | 7a03a670 | rejected_needs_approval | results/redefinicao-mandato-ag21-2026-11-30-7a03a670.json, results/redefinicao-mandato-ag21-2026-11-30-7a03a670.md | 2026-12-13T21:30:00Z |
 
 Nota (legado): os resultados acima sao novos contrato v1 (2026-12-13). Resultados pre-
 contrato v1 (2026-12-01) estao em evidencia separada; o contrato v1 vale para
