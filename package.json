@@ -5,7 +5,7 @@
   "description": "Signed webhook bridge: agent specs in agents/specs/ are delivered to the OpenBot gpt-spec-hook routine on push to main.",
   "type": "module",
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test test/*.test.mjs",
     "verify": "node scripts/verify.mjs"
   },
   "engines": {

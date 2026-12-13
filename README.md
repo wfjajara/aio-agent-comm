@@ -28,7 +28,7 @@ for components, the real delivery journey, and the planned evolution.
 Zero dependencies — nothing to install.
 
 ```bash
-npm test          # unit tests only (node --test test/)
+npm test          # unit tests only (node --test test/*.test.mjs)
 npm run verify    # structure + spec JSON parse + tests (the local gate)
 ```
 

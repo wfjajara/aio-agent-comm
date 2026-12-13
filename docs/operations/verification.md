@@ -3,7 +3,7 @@
 ## Comandos
 
 ```bash
-npm test                    # testes unitarios (node --test test/, isolados)
+npm test                    # testes unitarios (node --test test/*.test.mjs, isolados)
 npm run verify              # gate completo: estrutura + specs JSON + testes
 node scripts/verify.mjs     # equivalente direto
 ```
@@ -15,7 +15,7 @@ node scripts/verify.mjs     # equivalente direto
   vista em repos irmaos em 2026-12-12).
 - Toda spec em `agents/specs/*.json` parseia como JSON (sintaxe apenas).
 - `.env` nao rastreado pelo git.
-- `node --test test/` passa (fetch/sleep/now injetados; sem rede, sem quota).
+- `node --test` passa com arquivos explicitos (fetch/sleep/now injetados; sem rede, sem quota). Nota 2026-12-13: argumento de diretorio puro quebra no Node 24 do CI (MODULE_NOT_FOUND) — o verify descobre os arquivos `*.test.*`.
 
 ## O que o verify NAO cobre
 

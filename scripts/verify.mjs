@@ -89,8 +89,20 @@ const trackedEnv = run("git", ["ls-files", "--", ".env"], { cwd: root });
 ok(".env not tracked by git", trackedEnv.status === 0 && trackedEnv.stdout.trim() === "");
 
 // 5) unit tests (isolated: injected fetch/sleep/now, no network, no FS writes)
-const test = run(process.execPath, ["--test", "test/"], { cwd: root });
-ok("node --test test/", test.status === 0, test.status === 0 ? "pass" : `exit ${test.status}`);
+// NOTE(2026-12-13): pass explicit test files, not the bare directory.
+// Node >=22 treats a directory argument as a module path (MODULE_NOT_FOUND
+// on Node 24 CI, reproduced); newer Node accepts directories, which masked
+// the bug locally. Explicit files work on every supported version.
+const testDir = path.join(root, "test");
+const testFiles = fs.existsSync(testDir)
+  ? fs.readdirSync(testDir)
+      .filter((f) => /\.test\.(mjs|cjs|js)$/.test(f))
+      .sort()
+      .map((f) => path.join("test", f))
+  : [];
+const test = run(process.execPath, ["--test", ...testFiles], { cwd: root });
+ok(`node --test (${testFiles.length} files)`, test.status === 0, test.status === 0 ? "pass" : `exit ${test.status}`);
+if (test.status !== 0 && test.stderr) console.log(String(test.stderr).trim().split(/\r?\n/).slice(-15).join("\n"));
 for (const line of String(test.stdout || "").split(/\r?\n/)) {
   if (/(tests|pass|fail|skipped|cancelled)\s+\d+/.test(line)) console.log(`  ${line.trim()}`);
 }
