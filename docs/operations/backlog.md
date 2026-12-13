@@ -26,6 +26,16 @@ Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental se
 - **Decisoes CEO:** estado real da rotina OpenBot (pausada x polling) e quem escreve `results/`; rotacionar/remover secrets ociosos DROPBOX_*/NOTION_*; canal de reporte em SECURITY.md (contato/SLA).
 - **Higiene:** renormalizacao EOL standalone; pin de actions por SHA; retencao de artefato; cobertura de vetor HMAC exato e erro de rede nos testes.
 
+## Finalizacao ponte GPT-OpenBot 2026-12-13 (lado repo)
+
+- [x] **Contrato de retorno v1** (`docs/operations/return-contract.md`): schema `gpt-openbot-bridge/result@1`, par JSON+resumo `.md`, indice append-only `results/STATUS.md` semeado com os 6 results legados (2026-12-01).
+- [x] **Protocolos de consumo**: `docs/operations/gpt-loop.md` (GPT gratuito le/escreve via GitHub publico, sem API) e `docs/operations/orca-commander.md` (Orca como comandante local); guards no gate local (`results/*.json` parseiam + indexados no STATUS; campos/enum do result@1).
+- [x] **Watcher no Orca**: automacao do bot `repo-maintainer` "Bridge watcher (gpt-openbot-bridge)" (`7434cffc-21d8-4ace-a1dd-319d77c97e07`), horaria/read-only — compara specs x STATUS e avisa pendencias/falhas no chat do bot.
+- [x] **Correcao billing**: o GitHub Actions voltou a executar (test workflow verde em `main` em 2026-12-13); registros de 2026-12-12 que diziam "jobs not started" estao superados (README/verification/CONTRIBUTING/CHANGELOG atualizados; reports datados preservados como evidencia).
+- [ ] **CEO (UI do OpenBot, unico passo externo):** na rotina `gpt-spec-watch` (agente AG-21), substituir a instrucao atual (aviso de pausa) pelo bloco do apendice de `docs/operations/return-contract.md` e ativar a rotina. Estado conferido em 2026-12-13 no banco local: `gpt-spec-watch` active=0 (pausada desde 2026-12-07), `gpt-spec-hook` active=1. Sem isso, specs novas ficam pendentes no STATUS e o loop nao fecha.
+- [ ] **E2E:** spec read-only `diagnostico-loop-2026-12-13` apos a reativacao — sucesso = webhook ack verde + result@1 (`.json`+`.md`) + linha no STATUS commitados pelo produtor. Falha `failed` por quota do modelo = loop configurado, falta modelo (nao e defeito do contrato).
+- **Nota fixture:** `agents/specs/exemplo.json` segue no path de producao (Fase 2 da arquitetura deve move-lo); ate la, produtor/watcher a excluem do criterio de pendencia.
+
 ## Baseline
 
 - 2026-12-12: inspecao somente-leitura + este backlog. Suites proprias rodam via workflow `test-openbot-bridge.yml`; gate local `verify` inexistente (finding MEDIA). Nenhuma logica de produto alterada.

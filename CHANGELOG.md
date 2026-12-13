@@ -8,6 +8,12 @@ from git history headlines only.
 ## [Unreleased]
 
 ### Added
+- Bridge return contract v1 (2026-12-13): result@1 schema, JSON+summary
+  pair per result, append-only `results/STATUS.md` index seeded with the
+  six legacy results, free-GPT loop protocol (`docs/operations/gpt-loop.md`)
+  and Orca commander protocol (`docs/operations/orca-commander.md`);
+  local gate now also parses every `results/*.json`, checks STATUS
+  indexing and result@1 fields/status enum.
 - Structure wave (P0/P1 adapted): docs index, operations docs (backlog,
   verification, env-baseline, aiox-runtime), architecture doc, formal
   2026-12-12 inventory/audit/review report, CHANGELOG, LICENSE,
@@ -31,6 +37,10 @@ from git history headlines only.
 - `core-config.yaml` Windows settings (docker_mcp/coderabbit off).
 
 ### Known limitations (tracked in docs/operations/backlog.md)
-- GitHub Actions does not execute (account billing) — local gate only.
+- The OpenBot producer (`gpt-spec-watch`) lives outside this repo: the loop
+  only closes while the OpenBot desktop is online and the routine is active
+  (paused by CEO decision as of 2026-12-13 — reactivation steps in
+  `docs/operations/return-contract.md` appendix). GitHub Actions executes
+  again since 2026-12-13.
 - Spec validation is JSON-parse + 64 KiB envelope limit; no schema yet.
 - Delivery dedupe is run-scoped; replay can re-deliver.

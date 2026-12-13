@@ -34,11 +34,15 @@ const required = [
   "test/openbot-webhook.test.mjs",
   "agents/specs/README.md",
   "results/README.md",
+  "results/STATUS.md",
   "docs/README.md",
   "docs/operations/backlog.md",
   "docs/operations/verification.md",
   "docs/operations/env-baseline.md",
   "docs/operations/aiox-runtime.md",
+  "docs/operations/return-contract.md",
+  "docs/operations/gpt-loop.md",
+  "docs/operations/orca-commander.md",
   "docs/architecture/ARCHITECTURE.md",
   ".github/workflows/openbot-spec.yml",
   ".github/workflows/test-openbot-bridge.yml",
@@ -57,9 +61,13 @@ const livingDocs = [
   "docs/operations/verification.md",
   "docs/operations/env-baseline.md",
   "docs/operations/aiox-runtime.md",
+  "docs/operations/return-contract.md",
+  "docs/operations/gpt-loop.md",
+  "docs/operations/orca-commander.md",
   "docs/architecture/ARCHITECTURE.md",
   "agents/specs/README.md",
   "results/README.md",
+  "results/STATUS.md",
 ];
 for (const rel of livingDocs) {
   const p = path.join(root, rel);
@@ -88,7 +96,35 @@ for (const f of specs) {
 const trackedEnv = run("git", ["ls-files", "--", ".env"], { cwd: root });
 ok(".env not tracked by git", trackedEnv.status === 0 && trackedEnv.stdout.trim() === "");
 
-// 5) unit tests (isolated: injected fetch/sleep/now, no network, no FS writes)
+// 5) return channel: every result JSON parses and is indexed in results/STATUS.md
+//    (contract v1: docs/operations/return-contract.md). New-schema results also
+//    must carry the required v1 fields with a valid status enum.
+const resultsDir = path.join(root, "results");
+const resultFiles = fs.existsSync(resultsDir)
+  ? fs.readdirSync(resultsDir).filter((f) => f.endsWith(".json")).sort()
+  : [];
+const statusPath = path.join(resultsDir, "STATUS.md");
+const statusText = fs.existsSync(statusPath) ? fs.readFileSync(statusPath, "utf8") : "";
+ok(`results present and indexed (${resultFiles.length})`, resultFiles.length > 0 && statusText.length > 0);
+for (const f of resultFiles) {
+  let data = null;
+  let good = true;
+  try {
+    data = JSON.parse(fs.readFileSync(path.join(resultsDir, f), "utf8"));
+  } catch {
+    good = false;
+  }
+  ok(`result JSON parses: results/${f}`, good);
+  ok(`result indexed in STATUS.md: results/${f}`, statusText.includes(`results/${f}`));
+  if (good && data && data.schema === "gpt-openbot-bridge/result@1") {
+    const requiredFields = ["spec_id", "spec_path", "spec_sha", "summary", "finished_at"];
+    const fieldsOk = requiredFields.every((k) => typeof data[k] === "string" && data[k].length > 0);
+    const statusOk = ["done", "failed", "rejected_needs_approval"].includes(data.status);
+    ok(`result@1 fields+status: results/${f}`, fieldsOk && statusOk);
+  }
+}
+
+// 6) unit tests (isolated: injected fetch/sleep/now, no network, no FS writes)
 // NOTE(2026-12-13): pass explicit test files, not the bare directory.
 // Node >=22 treats a directory argument as a module path (MODULE_NOT_FOUND
 // on Node 24 CI, reproduced); newer Node accepts directories, which masked

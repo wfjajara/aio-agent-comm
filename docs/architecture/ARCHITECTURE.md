@@ -18,7 +18,7 @@ de spec — eventos falhos viram artefato de run para replay).
 | Transporte assinado | `scripts/openbot-webhook.mjs` (86l) | `getWebhookConfig` (HTTPS-only, sem credencial embutida, secrets so via env) + `postSignedEvent` (HMAC-SHA256 sobre `timestamp.deliveryId.body`, retry so em 503 com delays 1s/2s, 429 fail-fast para proteger quota, timeout 10s por tentativa). Testado com fetch/sleep/now injetados. |
 | Orquestracao de entrega | heredoc inline em `.github/workflows/openbot-spec.yml` (~62l) | Descoberta de specs alteradas (`git diff --diff-filter=AMR` ou `ls-files` em replay), parse JSON, envelope `{type, occurredAt, data:{repository,path,commit,spec}}`, limite 64 KiB, `deliveryId` por run, coleta de falhas → artefato. **Ponto fraco conhecido: nao testavel localmente (ver plano).** |
 | Specs (dados) | `agents/specs/*.json` (6) | Contratos de tarefa/teste para o OpenBot. Sem schema proprio ate a Fase 2. |
-| Results (dados) | `results/*.json` (6) | Retornos gravados pelo lado OpenBot (produtor externo ao repo). |
+| Results (dados) | `results/*.json` (6) + `STATUS.md` | Retornos gravados pelo lado OpenBot (produtor externo ao repo, unico escritor). Contrato v1 + indice append-only em `docs/operations/return-contract.md` (2026-12-13). |
 | Testes | `test/openbot-webhook.test.mjs` (104l, 10 testes) | Cobrem config, 200/202, 429, retry 503, 400. Nao cobrem o heredoc nem vetor HMAC exato. |
 | Gate local | `scripts/verify.mjs` + `package.json` | Estrutura + parse das specs + testes (desde 2026-12-12). |
 
@@ -28,11 +28,13 @@ de spec — eventos falhos viram artefato de run para replay).
 2. `openbot-spec.yml` dispara (paths `agents/specs/**`): seleciona arquivos
    alterados vs `github.event.before`, monta envelope assinado e posta no
    webhook. `200/202` = aceito (ou deduplicado), nao concluido.
-3. O OpenBot processa pela rotina e devolve results gravados em `results/`
-   por ator externo (canal de polling de ~3 min descrito nos results de
-   2026-11-30; esse produtor **nao esta neste repo**). Sao **dois canais**:
-   webhook (push, este repo) e polling (externo) — so o primeiro e
-   documentado historicamente no README.
+3. O webhook (`gpt-spec-hook`) so valida e responde (ack, nunca escreve no
+   repo). A execucao/retorno e do produtor de polling `gpt-spec-watch`
+   (~3 min, **fora deste repo**): grava o par JSON+resumo do contrato v1 e a
+   linha correspondente em `results/STATUS.md`, commita so `results/` e
+   pusha em `main` (protocolo completo em
+   `docs/operations/return-contract.md`). Sao **dois canais com papeis
+   separados** — webhook nao executa, polling nao e acionado pelo repo.
 4. Falha de entrega: warning + artefato `openbot-failed-events.json`;
    recuperacao = `workflow_dispatch` (replay de todas as specs atuais).
 
@@ -71,6 +73,7 @@ de spec — eventos falhos viram artefato de run para replay).
 
 - Segredos so em Actions secrets; nunca em spec/commit/log de body.
 - Entrega e best-effort com artefato: status `200/202` nao afirma
-  conclusao; correlacao = `deliveryId` no log do job.
+  conclusao; correlacao spec->result = par (`spec_path`, `spec_sha`) no
+  `results/STATUS.md` (o `deliveryId` so existe no log do job).
 - 429 nao se retenta (quota compartilhada); 503 retenta no maximo 2x.
 - Git e a verdade: apagar spec hoje nao notifica (conhecido; Fase 2 decide).

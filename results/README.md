@@ -24,6 +24,14 @@ sufixo, propósitos diferentes.
 - Um arquivo hibrido de auditoria funde validacao + copia da spec e
   sobrescreve `status` — e evidencia, nao contrato.
 
-Sem schema de result ate a Fase 2 (`docs/architecture/ARCHITECTURE.md`).
-Correlacao spec→result e por nome de arquivo + sha, nao por `deliveryId`
-(esse so aparece no log do job do Actions).
+## Contrato v1 (results novos, desde 2026-12-13)
+
+Ver `docs/operations/return-contract.md`: todo result novo e um par
+(`<spec>-<spec_sha8>.json` com schema `gpt-openbot-bridge/result@1` +
+resumo `.md`) e ganha **uma linha append-only** em
+[`STATUS.md`](STATUS.md) — o indice unico da volta. Os 6 arquivos legados
+acima ja estao semeados no STATUS como evidencia. Correlacao
+spec→result e pelo par (`spec_path`, `spec_sha`) no STATUS, nao por nome
+de arquivo nem pelo `deliveryId` (esse so aparece no log do job do
+Actions). O gate local (`scripts/verify.mjs`) confere parse de todo
+`results/*.json` + presenca no STATUS + campos/enum do result@1.

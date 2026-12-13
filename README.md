@@ -15,7 +15,9 @@ for components, the real delivery journey, and the planned evolution.
 - `scripts/verify.mjs` — local gate (`npm run verify`).
 - `test/` — isolated unit tests (injected fetch/sleep/now, no network).
 - `agents/specs/` — specs (data; every JSON here triggers real delivery).
-- `results/` — OpenBot return files, written by the external OpenBot side.
+- `results/` — OpenBot return files, written by the external OpenBot side;
+  `results/STATUS.md` is the append-only index of processed results (see
+  [`docs/operations/return-contract.md`](docs/operations/return-contract.md)).
 - `docs/` — index in [`docs/README.md`](docs/README.md); operations docs
   (backlog, verification, env baseline, AIOX runtime) are living docs.
 - `.aiox-core/`, `.claude/`, `.agents/`, … — vendored AIOX runtime snapshots
@@ -32,9 +34,9 @@ npm test          # unit tests only (node --test test/*.test.mjs)
 npm run verify    # structure + spec JSON parse + tests (the local gate)
 ```
 
-GitHub Actions currently cannot execute (account billing — jobs never
-start); the local gate above is the valid signal until that is resolved.
-Do not report "CI green" without an executed run.
+GitHub Actions executes again (since 2026-12-13 the test workflow runs
+green on `main`); the local gate above remains the pre-push signal. Do not
+report "CI green" without an executed run — check `gh run list`.
 
 ## Required GitHub Actions secrets
 
@@ -52,14 +54,19 @@ history for its result. Undelivered events are preserved as a run artifact
 
 ## Delivery channels and current state
 
-This repo owns the **webhook push** channel. Files in `results/` were
-written back by the OpenBot side (an external polling routine described in
-the 2026-11-30 results) — that producer lives outside this repository, and
-the repo-side code never writes to `results/`. Whether the OpenBot routine
-is currently paused or processing via polling is **external state** and
-must be confirmed on the OpenBot side; this README makes no claim either
-way. Writing results back requires the OpenBot agent to have a separate,
-verified way to access this repository.
+This repo owns the **webhook push** channel. The return channel is the
+external OpenBot polling producer (`gpt-spec-watch`), the **sole writer**
+of `results/`; the repo-side code never writes there. Roles, the result@1
+schema and the `results/STATUS.md` index are defined in
+[`docs/operations/return-contract.md`](docs/operations/return-contract.md);
+the free-GPT loop protocol is in
+[`docs/operations/gpt-loop.md`](docs/operations/gpt-loop.md) and the local
+Orca commander protocol in
+[`docs/operations/orca-commander.md`](docs/operations/orca-commander.md).
+The producer routine's active/paused state is **external state** (OpenBot
+UI): as of 2026-12-13 `gpt-spec-watch` is paused by the CEO decision and
+its instruction must be replaced with the contract appendix text and the
+routine re-enabled on the OpenBot side for the loop to close.
 
 Do not include credentials or API keys in agent specs. The workflow sends
 each changed spec to OpenBot, where it is passed to the configured model

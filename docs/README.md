@@ -5,6 +5,9 @@
 - [Verification (gate local e cobertura)](operations/verification.md)
 - [Environment baseline](operations/env-baseline.md)
 - [AIOX runtime policy](operations/aiox-runtime.md)
+- [Contrato de retorno spec -> result v1](operations/return-contract.md) — canais, schema, STATUS e instrucao pronta da rotina produtora
+- [Loop GPT (web)](operations/gpt-loop.md) — como o ChatGPT gratuito le/escreve sem API paga
+- [Orca comandante](operations/orca-commander.md) — protocolo local (Orca opera/monitora a ponte)
 
 ## Arquitetura
 - [Architecture](architecture/ARCHITECTURE.md) — componentes, jornada da spec,
