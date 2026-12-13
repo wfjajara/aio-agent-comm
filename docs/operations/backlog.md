@@ -37,6 +37,11 @@ Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental se
 - [ ] **E2E:** spec read-only `diagnostico-loop-2026-12-13` (pushada em `bd1d138`, pendente no STATUS) apos a reativacao — sucesso = result@1 (`.json`+`.md`) + linha no STATUS commitados pelo produtor (webhook ack verde quando o secret for corrigido). Falha `failed` por quota do modelo = loop configurado, falta modelo (nao e defeito do contrato).
 - **Nota fixture:** `agents/specs/exemplo.json` segue no path de producao (Fase 2 da arquitetura deve move-lo); ate la, produtor/watcher a excluem do criterio de pendencia.
 
+## Registrado 2026-12-13 (revisao de arquitetura)
+
+- **G4 (baixa, decisao)** Criterio de reuso na extracao Fase 1 do heredoc (`openbot-spec.yml`): o sender extraido (`scripts/notify-openbot.mjs`, ja planejado) deve receber env como parametro, sem ler `process.env` GitHub — mantem reusavel pela decisao de relay cross-bridge registrada no `ai-agent-bridge`.
+- **G5 (baixa)** Renormalizacao EOL: 17 dos 39 arquivos proprios com CRLF (specs/results JSON, `openbot-webhook.mjs`, teste). Impacto em assinatura e nulo (corpo re-stringificado do JSON parseado). Commit dedicado `chore: renormalize EOL` + verify com testes existentes.
+
 ## Baseline
 
 - 2026-12-12: inspecao somente-leitura + este backlog. Suites proprias rodam via workflow `test-openbot-bridge.yml`; gate local `verify` inexistente (finding MEDIA). Nenhuma logica de produto alterada.

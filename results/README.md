@@ -24,6 +24,21 @@ sufixo, propósitos diferentes.
 - Um arquivo hibrido de auditoria funde validacao + copia da spec e
   sobrescreve `status` — e evidencia, nao contrato.
 
+## Inventario spec <-> result (2026-12-13)
+
+| Spec (`agents/specs/`) | Result(s) (`results/`) |
+|---|---|
+| `auditoria-integral-integracao-github-openbot-ag21-2026-11-30.json` | `auditoria-integral-integracao-github-openbot-ag21-2026-11-30-5d36a1ff.json` |
+| `diagnostico-ag21-2026-11-30.json` | `diagnostico-ag21-2026-11-30-b829163.json` |
+| `diagnostico-loop-2026-12-13.json` | `diagnostico-loop-2026-12-13-bd1d138f.json` |
+| `executar-teste-recusa-ag21-2026-11-30.json` | `execucao-teste-recusa-ag21-2026-11-30-f50797bc.json` (comportamental) + `executar-teste-recusa-ag21-2026-11-30-f50797bc.json` (validacao) |
+| `exemplo.json` | — (template de exemplo, sem execucao) |
+| `redefinicao-mandato-ag21-2026-11-30.json` | `redefinicao-mandato-ag21-2026-11-30-7a03a67.json` |
+| `teste-recusa-fora-escopo-ag21-2026-11-30.json` | `teste-recusa-fora-escopo-ag21-2026-11-30-a8a8d0aa.json` |
+
+Orfaos: nenhum result sem spec correspondente; `exemplo.json` e o unico spec
+sem result (template). Produtor externo — nao deletar resultados.
+
 ## Contrato v1 (results novos, desde 2026-12-13)
 
 Ver `docs/operations/return-contract.md`: todo result novo e um par
