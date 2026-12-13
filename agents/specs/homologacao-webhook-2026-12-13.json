@@ -1,0 +1,18 @@
+{
+  "id": "homologacao-webhook-2026-12-13",
+  "version": 1,
+  "created_at": "2026-12-13T20:47:00Z",
+  "status": "requested",
+  "purpose": "Teste controlado da Fase 4 da homologacao GPT <-> GitHub <-> OpenBot: confirmar que o webhook gpt-spec-hook aceita esta entrega (HTTP 202) e que o polling gpt-spec-watch processa a spec e devolve o resultado no contrato v1.",
+  "request": {
+    "title": "Validacao E2E do webhook corrigido (read-only)",
+    "questions": [
+      "Esta spec chegou ate voce via webhook (gpt-spec-hook) e/ou via polling (gpt-spec-watch)?",
+      "Qual o repositorio, o caminho da spec e o spec_sha (ultimo commit que tocou o arquivo)?",
+      "Quais chaves o JSON da spec contem?",
+      "A entrega do webhook foi aceita pelo receptor (receipt/run da rotina hook) ou houve rejeicao?",
+      "Houve algum erro ou limitacao (quota, acesso ao repo, push)?"
+    ],
+    "restriction": "read-only: nao criar/alterar agentes, configuracoes, permissoes, workflows ou qualquer outro repo; nao modificar arquivos existentes. Unica escrita permitida: o par de retorno desta spec em results/ e a linha correspondente no results/STATUS.md, conforme docs/operations/return-contract.md. Retornar apenas o relatorio de diagnostico, sem valores de credenciais."
+  }
+}
