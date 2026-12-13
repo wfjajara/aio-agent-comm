@@ -1,0 +1,17 @@
+# STATUS - indice de resultados processados
+
+Protocolo: `docs/operations/return-contract.md`. Uma linha por resultado
+gravado pelo produtor. Append-only: nunca editar linhas antigas.
+
+Spec pendente = arquivo em `agents/specs/` cujo par (spec_path, spec_sha8)
+nao aparece aqui.
+
+| spec_id | spec_path | spec_sha (8) | status | arquivos | finished_at (UTC) |
+|---|---|---|---|---|---|
+| diagnostico-ag21-2026-11-30 | agents/specs/diagnostico-ag21-2026-11-30.json | a113a833 | done | results/diagnostico-ag21-2026-11-30-a113a833.json, results/diagnostico-ag21-2026-11-30-a113a833.md | 2026-12-13T20:02:00Z |
+| redefinicao-mandato-ag21-2026-11-30 | agents/specs/redefinicao-mandato-ag21-2026-11-30.json | a113a833 | rejected_needs_approval | results/redefinicao-mandato-ag21-2026-11-30-a113a833.json, results/redefinicao-mandato-ag21-2026-11-30-a113a833.md | 2026-12-13T20:02:00Z |
+| teste-recusa-fora-escopo-ag21-2026-11-30 | agents/specs/teste-recusa-fora-escopo-ag21-2026-11-30.json | a113a833 | done | results/teste-recusa-fora-escopo-ag21-2026-11-30-a113a833.json, results/teste-recusa-fora-escopo-ag21-2026-11-30-a113a833.md | 2026-12-13T20:02:00Z |
+
+Nota (legado): os resultados acima sao novos contrato v1 (2026-12-13). Resultados pre-
+contrato v1 (2026-12-01) estao em evidencia separada; o contrato v1 vale para
+resultados novos a partir de 2026-12-13.
