@@ -9,6 +9,12 @@
 - [Loop GPT (web)](operations/gpt-loop.md) — como o ChatGPT gratuito le/escreve sem API paga
 - [Orca comandante](operations/orca-commander.md) — protocolo local (Orca opera/monitora a ponte)
 
+## Protocolos
+- Os três documentos acima (contrato de retorno, loop GPT, Orca comandante) são protocolos de consumo da ponte, não status operacional. Status vivo: backlog + verification.
+
+## Segurança
+- [Security model](security/README.md) — semântica de entrega (200/202 = aceito, não executado) e regras de secret.
+
 ## Arquitetura
 - [Architecture](architecture/ARCHITECTURE.md) — componentes, jornada da spec,
   opcoes de arquitetura avaliadas e plano em fases (Opcao A recomendada).

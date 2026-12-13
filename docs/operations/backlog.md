@@ -42,6 +42,16 @@ Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental se
 - **G4 (baixa, decisao)** Criterio de reuso na extracao Fase 1 do heredoc (`openbot-spec.yml`): o sender extraido (`scripts/notify-openbot.mjs`, ja planejado) deve receber env como parametro, sem ler `process.env` GitHub — mantem reusavel pela decisao de relay cross-bridge registrada no `ai-agent-bridge`. **Atendido** na Fase 1 (2026-12-13): `main(env, deps)` injeta IO; o core nao le `process.env`.
 - **G5 (baixa)** Renormalizacao EOL: 17 dos 39 arquivos proprios com CRLF (specs/results JSON, `openbot-webhook.mjs`, teste). Impacto em assinatura e nulo (corpo re-stringificado do JSON parseado). Commit dedicado `chore: renormalize EOL` + verify com testes existentes.
 
-## Baseline
+## Estado atual
 
-- 2026-12-12: inspecao somente-leitura + este backlog. Suites proprias rodam via workflow `test-openbot-bridge.yml`; gate local `verify` inexistente (finding MEDIA). Nenhuma logica de produto alterada.
+- 2026-12-13: gate local `scripts/verify.mjs` existe (`npm run verify`); ver secao "Finalizacao ponte GPT-OpenBot 2026-12-13" acima. A linha "verify inexistente" abaixo e historica (2026-12-12).
+
+## Baseline (historica, 2026-12-12)
+
+- 2026-12-12: inspecao somente-leitura + este backlog. Suites proprias rodam via workflow `test-openbot-bridge.yml`; gate local `verify` inexistente (finding MEDIA). Nenhuma logica de produto alterada. (Superado pela estruturacao do mesmo dia — ver Estado atual.)
+
+## Registro 2026-12-13 (onda estate - manutencao)
+
+- [x] **Secret scanning + push protection + Dependabot security updates habilitados** no GitHub (security_and_analysis = enabled nos tres) e Dependabot alerts ativados - ver padrao em aio-setup-playbook/aiox/repo-structure-standard.md (secao seguranca de repositorio).
+- [x] **PRs draft obsoletos de 2026-11-27 fechados como superseded** quando aplicavel (conteudo ja incorporado em main); nenhum merge forcado.
+- [x] **Correcoes seguras desta onda** aplicadas e verificadas localmente (verify ALL OK onde existe).
