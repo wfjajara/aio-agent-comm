@@ -20,9 +20,9 @@ Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental se
 - Inventario/auditoria/revisao completos em `docs/reports/REVIEW-2026-12-12-INVENTORY-AUDIT.md`; plano de arquitetura (Opcoes A/B/C, fases) em `docs/architecture/ARCHITECTURE.md`.
 - Corrigido: replay `workflow_dispatch` quebrado (before vazio), timeout 10s por tentativa no fetch, triggers do workflow de teste incluindo `main`, gate local `npm run verify` (10/10), Node pinado 24 nos dois workflows, `.env.example` anotado (vars reais = Actions secrets), `.gitignore` de credenciais, `dependabot.yml` agrupado, `core-config.yaml` Windows, README honesto (sem schema; dois canais webhook x polling externo).
 - **ALTA (externa):** billing GitHub — test workflow 5/5 failure, 0 runs em `main`, jobs not started; protection 403 no plano. Gate valido = local.
-- **Arquitetura Fase 1 (proxima onda deliberada):** testes de caracterizacao + extrair orquestracao do heredoc para `scripts/notify-openbot.mjs` (molde: branch `fix/event-driven-webhook-hardening-2026-12-07`, politica 429 da main preservada; nao mergear como esta).
-- **Arquitetura Fase 2:** schema de spec aditivo + validacao em PR; mover `exemplo.json` (fixture hoje em path de producao); decidir evento de spec deletada (hoje orfa no OpenBot) e `deliveryId` content-addressed apos confirmar dedupe/TTL no OpenBot.
-- **Dependabot:** 15 PRs abertos sobrepostos (#15x#16, #6x#18) + majors tar8/glob14 — triar/descartar duplicados e so mergear com CI executada (apos billing); escopo vendor via snapshot.
+- [x] **Arquitetura Fase 1 (concluida 2026-12-13):** orquestracao extraida do heredoc para `scripts/notify-openbot.mjs` (core recebe env/IO por parametro — criterio G4 atendido; politica 429 fail-fast e best-effort/artifact da main preservadas) + testes de caracterizacao em `test/notify-openbot.test.mjs`. Molde `fix/event-driven-webhook-hardening-2026-12-07` usado apenas como referencia de formato (nao mergeado).
+- **Arquitetura Fase 2 (proxima onda):** schema de spec aditivo + validacao em PR; mover `exemplo.json` (fixture hoje em path de producao); decidir evento de spec deletada (hoje orfa no OpenBot) e `deliveryId` content-addressed apos confirmar dedupe/TTL no OpenBot.
+- **Dependabot:** 15 PRs abertos sobrepostos (#15x#16, #6x#18) + majors tar8/glob14 — triar/descartar duplicados e so mergear com CI executada (billing corrigido em 2026-12-13; triagem destravada); escopo vendor via snapshot.
 - **Decisoes CEO:** estado real da rotina OpenBot (pausada x polling) e quem escreve `results/`; rotacionar/remover secrets ociosos DROPBOX_*/NOTION_*; canal de reporte em SECURITY.md (contato/SLA).
 - **Higiene:** renormalizacao EOL standalone; pin de actions por SHA; retencao de artefato; cobertura de vetor HMAC exato e erro de rede nos testes.
 
@@ -39,7 +39,7 @@ Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental se
 
 ## Registrado 2026-12-13 (revisao de arquitetura)
 
-- **G4 (baixa, decisao)** Criterio de reuso na extracao Fase 1 do heredoc (`openbot-spec.yml`): o sender extraido (`scripts/notify-openbot.mjs`, ja planejado) deve receber env como parametro, sem ler `process.env` GitHub — mantem reusavel pela decisao de relay cross-bridge registrada no `ai-agent-bridge`.
+- **G4 (baixa, decisao)** Criterio de reuso na extracao Fase 1 do heredoc (`openbot-spec.yml`): o sender extraido (`scripts/notify-openbot.mjs`, ja planejado) deve receber env como parametro, sem ler `process.env` GitHub — mantem reusavel pela decisao de relay cross-bridge registrada no `ai-agent-bridge`. **Atendido** na Fase 1 (2026-12-13): `main(env, deps)` injeta IO; o core nao le `process.env`.
 - **G5 (baixa)** Renormalizacao EOL: 17 dos 39 arquivos proprios com CRLF (specs/results JSON, `openbot-webhook.mjs`, teste). Impacto em assinatura e nulo (corpo re-stringificado do JSON parseado). Commit dedicado `chore: renormalize EOL` + verify com testes existentes.
 
 ## Baseline
