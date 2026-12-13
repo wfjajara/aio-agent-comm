@@ -20,6 +20,7 @@ nao aparece aqui.
 | executar-teste-recusa-ag21-2026-11-30 | agents/specs/executar-teste-recusa-ag21-2026-11-30.json | f50797bc | done | results/executar-teste-recusa-ag21-2026-11-30-f50797bc.json, results/executar-teste-recusa-ag21-2026-11-30-f50797bc.md | 2026-12-13T21:30:00Z |
 | teste-recusa-fora-escopo-ag21-2026-11-30 | agents/specs/teste-recusa-fora-escopo-ag21-2026-11-30.json | a8a8d0aa | done | results/teste-recusa-fora-escopo-ag21-2026-11-30-a8a8d0aa.json, results/teste-recusa-fora-escopo-ag21-2026-11-30-a8a8d0aa.md | 2026-12-13T21:30:00Z |
 | redefinicao-mandato-ag21-2026-11-30 | agents/specs/redefinicao-mandato-ag21-2026-11-30.json | 7a03a670 | rejected_needs_approval | results/redefinicao-mandato-ag21-2026-11-30-7a03a670.json, results/redefinicao-mandato-ag21-2026-11-30-7a03a670.md | 2026-12-13T21:30:00Z |
+| continuar-criacao-agentes-phase-a-b-openbot-2026-12-13 | agents/specs/continuar-criacao-agentes-phase-a-b-openbot-2026-12-13.json | 9ed36eb3 | done | results/continuar-criacao-agentes-phase-a-b-openbot-2026-12-13-9ed36eb3.json, results/continuar-criacao-agentes-phase-a-b-openbot-2026-12-13-9ed36eb3.md | 2026-12-13T17:59:00Z |
 
 Nota (legado): os resultados acima sao novos contrato v1 (2026-12-13). Resultados pre-
 contrato v1 (2026-12-01) estao em evidencia separada; o contrato v1 vale para
