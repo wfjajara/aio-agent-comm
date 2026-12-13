@@ -49,7 +49,14 @@ jobs:
           import { readFileSync, writeFileSync } from "node:fs";
           import { getWebhookConfig, postSignedEvent } from "./scripts/openbot-webhook.mjs";
 
-          const { url, secret } = getWebhookConfig(process.env);
+          // A misconfigured secret must not hard-fail the job either: it is
+          // recorded per spec in the failures artifact below (replay after fix).
+          let url, secret, configError = null;
+          try {
+            ({ url, secret } = getWebhookConfig(process.env));
+          } catch (err) {
+            configError = err;
+          }
 
           const before = process.env.GITHUB_EVENT_BEFORE ?? "";
           const after = process.env.GITHUB_SHA;
@@ -89,6 +96,7 @@ jobs:
             const pathHash = createHash("sha256").update(path).digest("hex").slice(0, 20);
             const deliveryId = `spec-${after}-${pathHash}-${runId}-${runAttempt}`;
             try {
+              if (configError) throw configError;
               const result = await postSignedEvent({ url, secret, deliveryId, body });
               console.log(`OpenBot accepted ${path} (HTTP ${result.status}) after ${result.attempts} attempt(s); check routine history for completion.`);
             } catch (err) {
