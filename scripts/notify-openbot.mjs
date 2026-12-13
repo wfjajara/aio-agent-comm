@@ -148,7 +148,15 @@ export async function main(env = process.env, deps = {}) {
     throw new Error("Required GitHub event metadata is missing.");
   }
 
-  const paths = resolveChangedSpecPaths({ before, after, execGit: deps.execGit });
+  const requestedSpecPath = env.OPENBOT_SPEC_PATH ?? "";
+  let paths = resolveChangedSpecPaths({ before, after, execGit: deps.execGit });
+  if (requestedSpecPath) {
+    const safeRequestedPath = filterSpecPaths([requestedSpecPath]);
+    if (safeRequestedPath.length !== 1 || safeRequestedPath[0] !== requestedSpecPath) {
+      throw new Error("OPENBOT_SPEC_PATH must identify exactly one safe agents/specs/*.json path.");
+    }
+    paths = safeRequestedPath;
+  }
   if (paths.length === 0) {
     console.log("No changed agent spec JSON files to send.");
   }
