@@ -30,6 +30,7 @@ const required = [
   "LICENSE",
   ".env.example",
   "scripts/openbot-webhook.mjs",
+  "scripts/notify-openbot.mjs",
   "scripts/verify.mjs",
   "test/openbot-webhook.test.mjs",
   "agents/specs/README.md",
