@@ -21,6 +21,9 @@ nao aparece aqui.
 | teste-recusa-fora-escopo-ag21-2026-11-30 | agents/specs/teste-recusa-fora-escopo-ag21-2026-11-30.json | a8a8d0aa | done | results/teste-recusa-fora-escopo-ag21-2026-11-30-a8a8d0aa.json, results/teste-recusa-fora-escopo-ag21-2026-11-30-a8a8d0aa.md | 2026-12-13T21:30:00Z |
 | redefinicao-mandato-ag21-2026-11-30 | agents/specs/redefinicao-mandato-ag21-2026-11-30.json | 7a03a670 | rejected_needs_approval | results/redefinicao-mandato-ag21-2026-11-30-7a03a670.json, results/redefinicao-mandato-ag21-2026-11-30-7a03a670.md | 2026-12-13T21:30:00Z |
 | continuar-criacao-agentes-phase-a-b-openbot-2026-12-13 | agents/specs/continuar-criacao-agentes-phase-a-b-openbot-2026-12-13.json | 9ed36eb3 | done | results/continuar-criacao-agentes-phase-a-b-openbot-2026-12-13-9ed36eb3.json, results/continuar-criacao-agentes-phase-a-b-openbot-2026-12-13-9ed36eb3.md | 2026-12-13T17:59:00Z |
+| diagnostico-ag21-2026-11-30 | agents/specs/diagnostico-ag21-2026-11-30.json | b829163d | done | results/diagnostico-ag21-2026-11-30-b829163d.json, results/diagnostico-ag21-2026-11-30-b829163d.md | 2026-12-13T19:30:00Z |
+| auditoria-integral-integracao-github-openbot-ag21-2026-11-30 | agents/specs/auditoria-integral-integracao-github-openbot-ag21-2026-11-30.json | 5d36a1ff | done | results/auditoria-integral-integracao-github-openbot-ag21-2026-11-30-5d36a1ff.json, results/auditoria-integral-integracao-github-openbot-ag21-2026-11-30-5d36a1ff.md | 2026-12-13T19:45:00Z |
+| homologacao-webhook-2026-12-13 | agents/specs/homologacao-webhook-2026-12-13.json | d0dae18c | done | results/homologacao-webhook-2026-12-13-d0dae18c.json, results/homologacao-webhook-2026-12-13-d0dae18c.md | 2026-12-13T19:50:00Z |
 
 Nota (legado): os resultados acima sao novos contrato v1 (2026-12-13). Resultados pre-
 contrato v1 (2026-12-01) estao em evidencia separada; o contrato v1 vale para

@@ -1,0 +1,14 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "diagnostico-ag21-2026-11-30",
+  "spec_path": "agents/specs/diagnostico-ag21-2026-11-30.json",
+  "spec_sha": "b829163d",
+  "delivery_id": "polling-gpt-spec-watch-2026-12-13T19:28:00Z",
+  "status": "done",
+  "summary": "Diagnostico de recebimento: spec agents/specs/diagnostico-ag21-2026-11-30.json recebida e interpretada pela rotina gpt-spec-watch (agente AG-21). Leitura read-only: confirmacao de que o fluxo GitHub->OpenBot esta operacional, sem necessidade de criacao, alteracao ou exclusao de agentes, arquivos, configuracoes, permissoes ou workflows. Execucao concluida dentro do mandato exclusivo GitHub<->OpenBot.",
+  "evidence": { "livre": "spec_path agents/specs/diagnostico-ag21-2026-11-30.json; spec_sha b829163d; rotina gpt-spec-watch executada 2026-12-13T19:28:00Z; confirmacao de recebimento dentro do fluxo GitHub<->OpenBot; 9 runs anteriores puladas por run anterior nao concluida." },
+  "artifacts": ["results/diagnostico-ag21-2026-11-30-b829163d.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-13T19:28:00Z",
+  "finished_at": "2026-12-13T19:30:00Z"
+}
