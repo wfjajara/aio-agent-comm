@@ -246,6 +246,55 @@ test("main requires GitHub event metadata before touching git", async () => {
   );
 });
 
+test("main replays only the explicitly selected safe spec path", async () => {
+  const sent = [];
+  const result = await main(
+    {
+      OPENBOT_WEBHOOK_URL: WEBHOOK.url,
+      OPENBOT_WEBHOOK_SECRET: WEBHOOK.secret,
+      OPENBOT_SPEC_PATH: "agents/specs/roster-openbot-inventory-2026-12-13.json",
+      GITHUB_EVENT_BEFORE: "",
+      GITHUB_SHA: META.commit,
+      GITHUB_REPOSITORY: META.repository,
+      GITHUB_RUN_ID: META.runId,
+      GITHUB_RUN_ATTEMPT: META.runAttempt,
+    },
+    {
+      execGit: () => "agents/specs/other.json\\0",
+      readSpec: (path) => ({ id: path }),
+      postEvent: async (event) => {
+        sent.push(event);
+        return { status: 202, attempts: 1 };
+      },
+      writeFailures: () => {},
+      log: () => {},
+      now: FIXED_NOW,
+    },
+  );
+  assert.equal(result.accepted, 1);
+  assert.equal(sent.length, 1);
+  assert.equal(JSON.parse(sent[0].body).data.path, "agents/specs/roster-openbot-inventory-2026-12-13.json");
+});
+
+test("main rejects an unsafe manually selected spec path", async () => {
+  await assert.rejects(
+    main(
+      {
+        OPENBOT_WEBHOOK_URL: WEBHOOK.url,
+        OPENBOT_WEBHOOK_SECRET: WEBHOOK.secret,
+        OPENBOT_SPEC_PATH: "../outside.json",
+        GITHUB_EVENT_BEFORE: "",
+        GITHUB_SHA: META.commit,
+        GITHUB_REPOSITORY: META.repository,
+        GITHUB_RUN_ID: META.runId,
+        GITHUB_RUN_ATTEMPT: META.runAttempt,
+      },
+      { execGit: () => "", log: () => {} },
+    ),
+    /OPENBOT_SPEC_PATH must identify exactly one safe/,
+  );
+});
+
 test("main wires env + injected IO end to end", async () => {
   const sent = [];
   const result = await main(
