@@ -13,6 +13,7 @@ nao aparece aqui.
 | executar-teste-recusa-ag21-2026-11-30 | agents/specs/executar-teste-recusa-ag21-2026-11-30.json | f50797bc | result:PASS (legado) | results/execucao-teste-recusa-ag21-2026-11-30-f50797bc.json | 2026-12-01T03:01:36Z |
 | executar-teste-recusa-ag21-2026-11-30 | agents/specs/executar-teste-recusa-ag21-2026-11-30.json | f50797bc | validacao:valido (legado) | results/executar-teste-recusa-ag21-2026-11-30-f50797bc.json | 2026-12-01T03:07:00Z |
 | auditoria-integral-integracao-github-openbot-ag21-2026-11-30 | agents/specs/auditoria-integral-integracao-github-openbot-ag21-2026-11-30.json | 5d36a1ff | BLOCKED (legado) | results/auditoria-integral-integracao-github-openbot-ag21-2026-11-30-5d36a1ff.json | 2026-12-01T03:56:13Z |
+| diagnostico-loop-2026-12-13 | agents/specs/diagnostico-loop-2026-12-13.json | bd1d138f | done | results/diagnostico-loop-2026-12-13-bd1d138f.json, results/diagnostico-loop-2026-12-13-bd1d138f.md | 2026-12-13T17:50:29Z |
 
 Nota (legado): os 6 resultados acima sao pre-contrato v1 (dois formatos
 coexistem, ver `results/README.md`). Eles ficam como evidencia; o contrato
