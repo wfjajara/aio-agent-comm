@@ -1,0 +1,21 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "roster-openbot-inventory-2026-12-13",
+  "spec_path": "agents/specs/roster-openbot-inventory-2026-12-13.json",
+  "spec_sha": "92f6b3c924b9164673f3fa26b56f59831f5426cc",
+  "delivery_id": "polling-2026-12-14T00:04:00Z",
+  "status": "done",
+  "summary": "Inventario read-only do OpenBot: 18 instancias de agente (8 do roster AIO + 5 utilitarios + 4 Stewards + Dr. Eggbot), todas as 8 presentes uma unica vez, sem duplicatas de agente. Rotinas gpt-spec-hook e gpt-spec-watch ambas ativas. Nenhum segredo lido; so metadados de modelo, skills, MCP e permissao.",
+  "evidence": {
+    "fontes": "openbot.list_agents (18 instancias) + openbot.read_agent por instancia (modelo, skills, MCP, acesso, Computer Use, nº de rotinas) + openbot.list_routines (estado das rotinas)",
+    "roster_aio_oito": "AG-01 agent-0512d340, AG-02 agent-9391058a, AG-04 agent-e6fbad16, AG-08 agent-ddc7b0dc, AG-09 agent-7ed10491, AG-17 agent-ebe72e02, AG-21 agent-86cc7020, AG-ORCH agent-421b6021 — os 8 presentes, 1 instancia cada",
+    "modelos": "opencode/big-pickle: Telegram Orchestrator, AG-17, AG-08, AG-04, AG-02, AG-ORCH, Google Drive Steward; opencode/mimo-v2.6-flash-free: AG-21; opencode/nemotron-3.5-lightning-free: AG-01; opencode/deepseek-v4-pro: Notion Steward; openrouter/free: Bug Fixer, Scope Writer, Change Reviewer, Research Desk, Box Steward, Dr. Eggbot, Dropbox Steward",
+    "permissoes": "todas as 18 com access=full, Computer Use ativo e os mesmos 5 MCP servers (dropbox, composio, notion, computer_use, github); sem leitura de tokens/secret/env",
+    "rotinas": "gpt-spec-watch ativa (intervalo 3 min, lastRun 2026-12-14T00:04:14Z) e gpt-spec-hook ativa (webhook agent.spec.updated, lastRun succeeded 2026-12-13T23:43:34Z); nenhuma alterada",
+    "duplicatas": "nenhum agente duplicado; skills duplicadas entre instancias (ex. 'Auditoria de tres drives' em AG-09 e Dr. Eggbot, 'Trilha de evidencias' em AG-04 e AG-02) — so metadado, nada alterado"
+  },
+  "artifacts": ["results/roster-openbot-inventory-2026-12-13-92f6b3c9.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-14T00:04:14Z",
+  "finished_at": "2026-12-14T00:10:17Z"
+}

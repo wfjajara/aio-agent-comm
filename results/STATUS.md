@@ -24,6 +24,8 @@ nao aparece aqui.
 | diagnostico-ag21-2026-11-30 | agents/specs/diagnostico-ag21-2026-11-30.json | b829163d | done | results/diagnostico-ag21-2026-11-30-b829163d.json, results/diagnostico-ag21-2026-11-30-b829163d.md | 2026-12-13T19:30:00Z |
 | auditoria-integral-integracao-github-openbot-ag21-2026-11-30 | agents/specs/auditoria-integral-integracao-github-openbot-ag21-2026-11-30.json | 5d36a1ff | done | results/auditoria-integral-integracao-github-openbot-ag21-2026-11-30-5d36a1ff.json, results/auditoria-integral-integracao-github-openbot-ag21-2026-11-30-5d36a1ff.md | 2026-12-13T19:45:00Z |
 | homologacao-webhook-2026-12-13 | agents/specs/homologacao-webhook-2026-12-13.json | d0dae18c | done | results/homologacao-webhook-2026-12-13-d0dae18c.json, results/homologacao-webhook-2026-12-13-d0dae18c.md | 2026-12-13T19:50:00Z |
+| corrigir-secret-webhook-openbot-2026-12-13 | agents/specs/corrigir-secret-webhook-openbot-2026-12-13.json | 2dc9cf44 | done | results/corrigir-secret-webhook-openbot-2026-12-13-2dc9cf44.json, results/corrigir-secret-webhook-openbot-2026-12-13-2dc9cf44.md | 2026-12-14T00:10:17Z |
+| roster-openbot-inventory-2026-12-13 | agents/specs/roster-openbot-inventory-2026-12-13.json | 92f6b3c9 | done | results/roster-openbot-inventory-2026-12-13-92f6b3c9.json, results/roster-openbot-inventory-2026-12-13-92f6b3c9.md | 2026-12-14T00:10:17Z |
 
 Nota (legado): os resultados acima sao novos contrato v1 (2026-12-13). Resultados pre-
 contrato v1 (2026-12-01) estao em evidencia separada; o contrato v1 vale para
