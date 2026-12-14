@@ -61,8 +61,16 @@ Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental se
 - [x] **Vigia local (Opção B):** `scripts/watch-bridge.mjs` + `npm run watch:bridge`; agendado no Orca a cada minuto; estado local ignorado (`.bridge-watch-state.json`); log append-only `bridge-watch-notifications.md` no Dropbox operacional. Primeira execução real semeou 18 results + 1 pendente (AG-05); segunda execução `new=0` (idempotente).
 - [x] **Notificação imediata preparada (Opção A):** workflow `notify-result.yml` posta no secret `BRIDGE_NOTIFY_WEBHOOK_URL` a cada push em `results/`; sem secret, warning e saída limpa. Ativação = configurá-lo uma vez (Telegram/Discord/Slack) — não bloqueia o loop.
 - [ ] **Intervalo do polling `gpt-spec-watch`:** spec aprovada `ajustar-interval-gpt-spec-watch-2026-12-14` pede o menor intervalo permitido (alvo 60 s), preservando instrução e demais rotinas; aguardar retorno com readback (antes/depois/active) no `results/`.
-- [ ] **AG-05:** spec `criar-ag05-enterprise-ecosystem-architect-2026-12-14` aceita pelo webhook (Notify success), ainda sem linha no `STATUS.md` na inspeção de 2026-12-14T02:07Z — execução pendente no lado OpenBot, não falha de configuração da ponte.
+- [x] **AG-05 (resolvido 2026-12-14):** spec `criar-ag05-enterprise-ecosystem-architect-2026-12-14` executada `done` pelo produtor OpenBot — par em `results/` (`criar-ag05-...-1cdfea63.{json,md}`) + linha 24 do STATUS (2026-12-14T01:05:00Z).
 - **Opção C (API direta) adiada** por decisão do CEO até haver saldo na API; assinatura ChatGPT não substitui a API para este loop (web não tem disparo/background).
+
+
+## Executor aguardando no Orca + ping Telegram (2026-12-14)
+
+- [x] **Executor Orca (guardrails):** automacao `Bridge executor (gpt-openbot-bridge)` a cada 5 min substitui o vigia horario read-only; read-only executa na hora, mutante aguarda 15 min (OpenBot primeiro) e sem `approved_by_ceo` vira `rejected_needs_approval`; anti-corrida via recheck do STATUS em origin/main. Doc: `docs/operations/orca-executor.md`.
+- [x] **STATUS.md normalizado (UTF-8):** linhas UTF-16LE do produtor anterior (1342 bytes \0) convertidas e linha colada separada; appends futuros sempre UTF-8 sem BOM (regra no doc do executor).
+- [x] **Canal Telegram pronto no workflow:** `notify-result.yml` envia via bot quando `TELEGRAM_BOT_TOKEN`+`TELEGRAM_CHAT_ID` existem (fallback webhook generico mantido); script seguro `scripts/setup-telegram-notify.ps1`.
+- [ ] **Ativacao Telegram (passo unico do CEO):** criar bot no @BotFather, enviar "oi" para ele e rodar `.\scripts\setup-telegram-notify.ps1`. Ate la o workflow sai limpo sem ping (STATUS segue fonte da verdade).
 
 ## Opção C implementada, aguardando ativação (2026-12-14)
 

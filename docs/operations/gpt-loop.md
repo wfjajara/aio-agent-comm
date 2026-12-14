@@ -77,5 +77,18 @@ Com saldo na OpenAI API, a leitura do retorno fica em tempo quase real: o vigia 
   spec e o GPT via connector na conversa aberta; a leitura do retorno
   acontece na proxima mensagem/conversa do CEO.
 - Se o connector de escrita do GPT nao estiver disponivel, o fallback e o
-  Orca-comandante (`docs/operations/orca-commander.md`) commitar a spec —
+  Orca-comandante (`docs/operations/orca-commander.md`) commitar a spec — 
   o caminho da volta e o mesmo.
+
+## Execucao aguardando (Orca) + ping no Telegram (2026-12-14)
+
+- Nao e mais preciso o CEO encaminhar o link da spec ao Orca: a automacao
+  **Bridge executor** do Orca (a cada 5 min) detecta spec nova, executa dentro
+  dos guardrails (read-only na hora; mutante apos 15 min se o OpenBot nao
+  executar; mutante sem aprovacao vira `rejected_needs_approval`) e grava o
+  retorno `result@1` em `results/` + STATUS. Detalhes em
+  `docs/operations/orca-executor.md`.
+- Cada conclusao tambem dispara ping no Telegram do CEO (workflow
+  `notify-result.yml` + secrets `TELEGRAM_*`; ativacao uma vez via
+  `scripts/setup-telegram-notify.ps1`). Recebido o ping, basta abrir o GPT e
+  pedir para ler o STATUS — o GPT web nao tem push proprio.
