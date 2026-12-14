@@ -55,3 +55,11 @@ Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental se
 - [x] **Secret scanning + push protection + Dependabot security updates habilitados** no GitHub (security_and_analysis = enabled nos tres) e Dependabot alerts ativados - ver padrao em aio-setup-playbook/aiox/repo-structure-standard.md (secao seguranca de repositorio).
 - [x] **PRs draft obsoletos de 2026-11-27 fechados como superseded** quando aplicavel (conteudo ja incorporado em main); nenhum merge forcado.
 - [x] **Correcoes seguras desta onda** aplicadas e verificadas localmente (verify ALL OK onde existe).
+
+## Otimização de latência A+B (autorizado pelo CEO em 2026-12-14)
+
+- [x] **Vigia local (Opção B):** `scripts/watch-bridge.mjs` + `npm run watch:bridge`; agendado no Orca a cada minuto; estado local ignorado (`.bridge-watch-state.json`); log append-only `bridge-watch-notifications.md` no Dropbox operacional. Primeira execução real semeou 18 results + 1 pendente (AG-05); segunda execução `new=0` (idempotente).
+- [x] **Notificação imediata preparada (Opção A):** workflow `notify-result.yml` posta no secret `BRIDGE_NOTIFY_WEBHOOK_URL` a cada push em `results/`; sem secret, warning e saída limpa. Ativação = configurá-lo uma vez (Telegram/Discord/Slack) — não bloqueia o loop.
+- [ ] **Intervalo do polling `gpt-spec-watch`:** spec aprovada `ajustar-interval-gpt-spec-watch-2026-12-14` pede o menor intervalo permitido (alvo 60 s), preservando instrução e demais rotinas; aguardar retorno com readback (antes/depois/active) no `results/`.
+- [ ] **AG-05:** spec `criar-ag05-enterprise-ecosystem-architect-2026-12-14` aceita pelo webhook (Notify success), ainda sem linha no `STATUS.md` na inspeção de 2026-12-14T02:07Z — execução pendente no lado OpenBot, não falha de configuração da ponte.
+- **Opção C (API direta) adiada** por decisão do CEO até haver saldo na API; assinatura ChatGPT não substitui a API para este loop (web não tem disparo/background).

@@ -58,6 +58,12 @@ Voce participa de um loop GPT -> GitHub -> OpenBot. Repo: wfjajara/gpt-openbot-b
 Nao invente resultados: se o STATUS nao tiver a spec atual, diga que ainda esta pendente.
 ```
 
+## Vigia local e notificação (latência, sem API paga)
+
+- **Vigia local (Opção B):** `scripts/watch-bridge.mjs` roda agendado no Orca a cada minuto no PC do CEO: faz `git fetch` (não toca na árvore), compara `agents/specs/` × `results/STATUS.md` em `origin/main` e só registra aviso quando há retorno novo ou pendência (com lembrete após 30 min). O log append-only fica no Dropbox operacional (`bridge-watch-notifications.md`); o estado local (ignorado pelo git) evita duplicar avisos. Ele não executa specs nem commita — só detecta e avisa.
+- **Notificação imediata (Opção A, preparada):** o workflow `notify-result.yml` dispara a cada push em `results/` e posta no webhook configurado no secret `BRIDGE_NOTIFY_WEBHOOK_URL` (Telegram/Discord/Slack). Sem o secret, ele apenas avisa no log do job e sai — o `STATUS.md` continua sendo a fonte da verdade.
+- A redução do intervalo do polling `gpt-spec-watch` (hoje 3 min) é tratada por spec aprovada ao AG-21 (`agents/specs/ajustar-interval-gpt-spec-watch-2026-12-14.json`): só o intervalo muda, instrução e demais rotinas ficam intactas, com readback no retorno.
+
 ## Limites honestos
 
 - GPT gratuito nao dispara webhooks nem roda em background: quem escreve a

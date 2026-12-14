@@ -1,0 +1,54 @@
+name: Notify bridge result
+
+# Option A (immediate notice): when the OpenBot producer commits a new
+# result to results/, POST a small JSON payload to a chat webhook
+# (Telegram/Discord/Slack incoming webhook) configured as the repository
+# secret BRIDGE_NOTIFY_WEBHOOK_URL. Without that secret the job warns and
+# exits 0 — the STATUS.md remains the source of truth either way.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "results/STATUS.md"
+      - "results/*.json"
+      - "results/*.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notify-result-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Post result notice to configured webhook (if any)
+        env:
+          BRIDGE_NOTIFY_WEBHOOK_URL: ${{ secrets.BRIDGE_NOTIFY_WEBHOOK_URL }}
+          GH_SHA: ${{ github.sha }}
+          GH_MESSAGE: ${{ github.event.head_commit.message }}
+          GH_ACTOR: ${{ github.actor }}
+          GH_COMPARE: ${{ github.event.compare }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if [ -z "$BRIDGE_NOTIFY_WEBHOOK_URL" ]; then
+            echo "::warning::BRIDGE_NOTIFY_WEBHOOK_URL not configured; skipping result notification (STATUS.md remains the source of truth)."
+            exit 0
+          fi
+          PAYLOAD=$(jq -n \
+            --arg event "bridge.result.committed" \
+            --arg repo "$GH_REPO" \
+            --arg sha "$GH_SHA" \
+            --arg actor "$GH_ACTOR" \
+            --arg message "$GH_MESSAGE" \
+            --arg compare "$GH_COMPARE" \
+            --arg statusUrl "https://raw.githubusercontent.com/$GH_REPO/main/results/STATUS.md" \
+            '{event:$event, repo:$repo, sha:$sha, actor:$actor, message:$message, compare:$compare, statusUrl:$statusUrl}')
+          curl -fsS --max-time 10 -X POST \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD" \
+            "$BRIDGE_NOTIFY_WEBHOOK_URL"
+          echo "Result notification posted."

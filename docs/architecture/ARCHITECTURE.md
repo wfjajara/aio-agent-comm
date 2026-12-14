@@ -21,6 +21,8 @@ de spec — eventos falhos viram artefato de run para replay).
 | Results (dados) | `results/*.json` + `STATUS.md` | Retornos gravados pelo lado OpenBot (produtor externo ao repo, unico escritor). Contrato v1 + indice append-only em `docs/operations/return-contract.md` (2026-12-13). |
 | Testes | `test/openbot-webhook.test.mjs` + `test/notify-openbot.test.mjs` (24 testes) | Config/HTTPS, 200/202, 429 fail-fast, retry 503, vetor HMAC exato, redirect nao seguido, orquestracao com IO injetado e scrub de URLs. |
 | Gate local | `scripts/verify.mjs` + `package.json` | Estrutura + parse das specs + testes (desde 2026-12-12). |
+| Vigia local | `scripts/watch-bridge.mjs` (agendado no Orca, 1 min) | Detecta retorno novo/pendência comparando specs × `results/STATUS.md` em `origin/main` (fetch só leitura); log append-only no Dropbox operacional. Não executa nem commita. |
+| Notificação de retorno | `.github/workflows/notify-result.yml` | Push em `results/` posta no webhook do secret `BRIDGE_NOTIFY_WEBHOOK_URL` se configurado; sem secret, só warning no job. |
 
 ## Jornada de uma spec (estado real observado)
 
