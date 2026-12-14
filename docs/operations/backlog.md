@@ -67,7 +67,7 @@ Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental se
 
 ## Executor aguardando no Orca + ping Telegram (2026-12-14)
 
-- [x] **Executor Orca (guardrails):** automacao `Bridge executor (gpt-openbot-bridge)` a cada 5 min substitui o vigia horario read-only; read-only executa na hora, mutante aguarda 15 min (OpenBot primeiro) e sem `approved_by_ceo` vira `rejected_needs_approval`; anti-corrida via recheck do STATUS em origin/main. Doc: `docs/operations/orca-executor.md`.
+- [x] **Executor Orca (guardrails):** automacao `Bridge executor (gpt-openbot-bridge)` a cada 10 min substitui o vigia horario read-only (5 min causou overlap que matou turnos antes do commit em 2026-12-14; 1 spec/run + regra de resgate de result interrompido); read-only executa na hora, mutante aguarda 15 min (OpenBot primeiro) e sem `approved_by_ceo` vira `rejected_needs_approval`; anti-corrida via recheck do STATUS em origin/main. Doc: `docs/operations/orca-executor.md`.
 - [x] **STATUS.md normalizado (UTF-8):** linhas UTF-16LE do produtor anterior (1342 bytes \0) convertidas e linha colada separada; appends futuros sempre UTF-8 sem BOM (regra no doc do executor).
 - [x] **Canal Telegram pronto no workflow:** `notify-result.yml` envia via bot quando `TELEGRAM_BOT_TOKEN`+`TELEGRAM_CHAT_ID` existem (fallback webhook generico mantido); script seguro `scripts/setup-telegram-notify.ps1`.
 - [ ] **Ativacao Telegram (passo unico do CEO):** criar bot no @BotFather, enviar "oi" para ele e rodar `.\scripts\setup-telegram-notify.ps1`. Ate la o workflow sai limpo sem ping (STATUS segue fonte da verdade).

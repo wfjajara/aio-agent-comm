@@ -83,7 +83,7 @@ Com saldo na OpenAI API, a leitura do retorno fica em tempo quase real: o vigia 
 ## Execucao aguardando (Orca) + ping no Telegram (2026-12-14)
 
 - Nao e mais preciso o CEO encaminhar o link da spec ao Orca: a automacao
-  **Bridge executor** do Orca (a cada 5 min) detecta spec nova, executa dentro
+  **Bridge executor** do Orca (a cada 10 min) detecta spec nova, executa dentro
   dos guardrails (read-only na hora; mutante apos 15 min se o OpenBot nao
   executar; mutante sem aprovacao vira `rejected_needs_approval`) e grava o
   retorno `result@1` em `results/` + STATUS. Detalhes em

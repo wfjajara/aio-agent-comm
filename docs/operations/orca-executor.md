@@ -1,7 +1,7 @@
 # Executor aguardando no Orca — specs executadas sem o CEO encaminhar link
 
 Desde 2026-12-14 o loop deixou de depender do CEO colar o link da spec no chat:
-uma automação do Orca (**Bridge executor (gpt-openbot-bridge)**, a cada 5 min)
+uma automação do Orca (**Bridge executor (gpt-openbot-bridge)**, a cada 10 min)
 fica aguardando novas specs em `agents/specs/`, executa dentro dos guardrails
 abaixo e grava o retorno `result@1` — o mesmo contrato do produtor OpenBot
 (`docs/operations/return-contract.md`). Antes, esse papel era do vigia horário
@@ -19,6 +19,15 @@ read-only (7434cffc), substituído por este executor.
 Anti-corrida: antes de escrever um result, o executor relê o `STATUS.md` de
 `origin/main` após novo fetch; se a spec já deixou de ser pendente (OpenBot
 executou), ele pula. Push rejeitado → fetch + ff-only + recheck + 1 retry.
+
+Cadência e overlap (lição de 2026-12-14): a 5 min, dispatches sobrepostos
+mataram turnos do executor antes do commit (`dispatch_failed`). Por isso a
+cadência atual é **10 min**, **1 spec por run** (a mais antiga) e commit
+imediato após gravar o result. Se um turno mesmo assim for interrompido, o
+próximo run encontra a árvore suja **somente** em `results/` (par + linha no
+STATUS de uma execução interrompida): nesse caso ele valida o par (JSON
+parseia, sem segredos, linha do STATUS confere) e completa o commit/push em
+vez de parar — qualquer outra sujeira continua sendo parada total.
 
 ## Guardrails do executor (resumo operacional)
 
