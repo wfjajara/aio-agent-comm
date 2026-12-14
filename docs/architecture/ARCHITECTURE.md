@@ -23,6 +23,7 @@ de spec — eventos falhos viram artefato de run para replay).
 | Gate local | `scripts/verify.mjs` + `package.json` | Estrutura + parse das specs + testes (desde 2026-12-12). |
 | Vigia local | `scripts/watch-bridge.mjs` (agendado no Orca, 1 min) | Detecta retorno novo/pendência comparando specs × `results/STATUS.md` em `origin/main` (fetch só leitura); log append-only no Dropbox operacional. Não executa nem commita. |
 | Notificação de retorno | `.github/workflows/notify-result.yml` | Push em `results/` posta no webhook do secret `BRIDGE_NOTIFY_WEBHOOK_URL` se configurado; sem secret, só warning no job. |
+| Camada API (Opção C) | `scripts/openai-bridge.mjs` + integração no vigia | Resumo em português de cada resultado novo via Responses API (1 chamada limitada por resultado); sem chave/saldo/falha → fallback transparente ao loop GitHub. Chave só no `.env` local ignorado. |
 
 ## Jornada de uma spec (estado real observado)
 

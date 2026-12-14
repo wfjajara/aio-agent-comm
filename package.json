@@ -7,7 +7,9 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "verify": "node scripts/verify.mjs",
-    "watch:bridge": "node scripts/watch-bridge.mjs"
+    "watch:bridge": "node scripts/watch-bridge.mjs",
+    "api:ping": "node scripts/openai-bridge.mjs ping",
+    "api:summarize-latest": "node scripts/openai-bridge.mjs summarize-latest"
   },
   "engines": {
     "node": ">=24"

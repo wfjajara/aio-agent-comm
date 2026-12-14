@@ -64,6 +64,13 @@ Nao invente resultados: se o STATUS nao tiver a spec atual, diga que ainda esta 
 - **Notificação imediata (Opção A, preparada):** o workflow `notify-result.yml` dispara a cada push em `results/` e posta no webhook configurado no secret `BRIDGE_NOTIFY_WEBHOOK_URL` (Telegram/Discord/Slack). Sem o secret, ele apenas avisa no log do job e sai — o `STATUS.md` continua sendo a fonte da verdade.
 - A redução do intervalo do polling `gpt-spec-watch` (hoje 3 min) é tratada por spec aprovada ao AG-21 (`agents/specs/ajustar-interval-gpt-spec-watch-2026-12-14.json`): só o intervalo muda, instrução e demais rotinas ficam intactas, com readback no retorno.
 
+## Camada API (Opção C — primária quando houver saldo, com fallback)
+
+Com saldo na OpenAI API, a leitura do retorno fica em tempo quase real: o vigia local chama `scripts/openai-bridge.mjs` **uma vez por resultado novo** (modelo padrão `gpt-6-luna`, saída limitada, sem tools/web search), grava `API_SUMMARY` (resumo em português + uso em tokens) no mesmo log do Dropbox e o loop GitHub segue intacto para a execução no OpenBot. Sem chave, com saldo esgotado (`429 credit_balance_exhausted`) ou qualquer falha, o vigia grava `API_FALLBACK reason=...` e o comportamento anterior (linha crua do resultado) é mantido — **o GitHub continua sendo a verdade e nada quebra**.
+- Chave só no `.env` local (ignorado) ou env do processo: `OPENAI_API_KEY`, `BRIDGE_API_MODEL`, `BRIDGE_API_MAX_OUTPUT_TOKENS`. Este repo é público: nunca commitar chave real.
+- Guardas recomendados na conta: créditos pré-pagos apenas, auto-recharge desligado, hard spend limit mensal (ex.: US$ 5) e alertas de gasto. Estimativa medida no uso real da ponte: rodada típica (4k in / 0,8k out) ≈ US$ 0,001–0,007 conforme o modelo econômico — US$ 5 pré-pagos duram de centenas a milhares de rodadas.
+- Teste manual rápido: `npm run api:ping` (sem chave imprime o fallback esperado, sem custo).
+
 ## Limites honestos
 
 - GPT gratuito nao dispara webhooks nem roda em background: quem escreve a

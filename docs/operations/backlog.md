@@ -63,3 +63,9 @@ Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental se
 - [ ] **Intervalo do polling `gpt-spec-watch`:** spec aprovada `ajustar-interval-gpt-spec-watch-2026-12-14` pede o menor intervalo permitido (alvo 60 s), preservando instrução e demais rotinas; aguardar retorno com readback (antes/depois/active) no `results/`.
 - [ ] **AG-05:** spec `criar-ag05-enterprise-ecosystem-architect-2026-12-14` aceita pelo webhook (Notify success), ainda sem linha no `STATUS.md` na inspeção de 2026-12-14T02:07Z — execução pendente no lado OpenBot, não falha de configuração da ponte.
 - **Opção C (API direta) adiada** por decisão do CEO até haver saldo na API; assinatura ChatGPT não substitui a API para este loop (web não tem disparo/background).
+
+## Opção C implementada, aguardando ativação (2026-12-14)
+
+- [x] **Camada API no repo:** `scripts/openai-bridge.mjs` (Responses API, zero-dep, `store:false`, teto de saída, timeout) integrado ao vigia: 1 chamada por resultado novo; sem chave, `429 credit_balance_exhausted`/insufficient_quota ou qualquer falha → `API_FALLBACK` no log e loop GitHub intacto. Testes unitários do fallback em `test/openai-bridge.test.mjs` (sem rede).
+- [ ] **Ativação (bloqueio de credencial/saldo, não de código):** navegador pareado offline na sessão de implementação (perfil com extensão browse não reconectou); `OPENAI_API_KEY` local existe como nome no `.env` mas vazia. Para ativar: colocar a chave real só no `.env` local deste repo (ignorado; nunca commitar — repo público), conferir saldo na OpenAI e configurar na conta: créditos pré-pagos, auto-recharge desligado, hard spend limit mensal. Depois: `npm run api:ping` e uma execução do vigia devem gravar `API_SUMMARY` no log do Dropbox.
+- Estimativa (medida no uso real, tabela oficial consultada em 2026-12-14): rodada típica 4k in/0,8k out ≈ US$ 0,0008 (`gpt-6-luna`) a US$ 0,0066 (`gpt-5.4-mini`); US$ 5 pré-pagos ≈ centenas a milhares de rodadas conforme o modelo.

@@ -17,6 +17,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadApiConfig, summarizeResult } from "./openai-bridge.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dryRun = process.argv.includes("--dry-run");
@@ -65,9 +66,15 @@ if (!dryRun) git(["fetch", "--quiet", "origin", "main"]);
 const statusText = git(["show", "origin/main:results/STATUS.md"]);
 const rows = [];
 for (const line of statusText.split(/\r?\n/)) {
-  const m = line.match(/^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/);
+  const m = line.match(/^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/);
   if (m && m[1] !== "spec_id" && !m[1].startsWith("---")) {
-    rows.push({ specId: m[1], specPath: m[2], specSha: m[3], status: m[4] });
+    rows.push({
+      specId: m[1],
+      specPath: m[2],
+      specSha: m[3],
+      status: m[4],
+      files: m[5].split(",").map((s) => s.trim()).filter(Boolean),
+    });
   }
 }
 const doneKeys = new Set(rows.map((r) => `${r.specPath}@${r.specSha}`));
@@ -87,6 +94,7 @@ for (const specPath of specPaths) {
 const state = loadState();
 const now = new Date();
 const lines = [];
+const apiConfig = loadApiConfig({ root });
 
 for (const row of rows) {
   const key = `${row.specPath}@${row.specSha}`;
@@ -95,6 +103,28 @@ for (const row of rows) {
     lines.push(
       `- [${now.toISOString()}] RESULT ${row.specId} status=${row.status} spec=${row.specPath}@${row.specSha}`,
     );
+    // Option C (primary when funded): one bounded API summary per new
+    // result. Missing key / exhausted balance / any failure falls back to
+    // the plain RESULT line above — the GitHub loop keeps working.
+    if (!dryRun && apiConfig.key) {
+      try {
+        const res = await summarizeResult({ root, row, config: apiConfig });
+        if (res.ok) {
+          const text = res.text.replace(/\s+/g, " ").slice(0, 500);
+          lines.push(
+            `- [${now.toISOString()}] API_SUMMARY ${row.specId} model=${res.model} in=${res.usage.inputTokens} out=${res.usage.outputTokens} :: ${text}`,
+          );
+        } else {
+          lines.push(
+            `- [${now.toISOString()}] API_FALLBACK ${row.specId} reason=${res.error} (loop GitHub atual segue)`,
+          );
+        }
+      } catch {
+        lines.push(
+          `- [${now.toISOString()}] API_FALLBACK ${row.specId} reason=exception (loop GitHub atual segue)`,
+        );
+      }
+    }
   }
 }
 
