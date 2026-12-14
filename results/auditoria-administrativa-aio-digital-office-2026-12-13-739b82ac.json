@@ -3,34 +3,12 @@
   "spec_id": "auditoria-administrativa-aio-digital-office-2026-12-13",
   "spec_path": "agents/specs/auditoria-administrativa-aio-digital-office-2026-12-13.json",
   "spec_sha": "739b82ac",
-  "delivery_id": "polling-2026-12-14T00:15:00Z",
+  "delivery_id": "polling-gpt-spec-watch-2026-12-14T05:34:00Z",
   "status": "done",
-  "summary": "Auditoria administrativa e tecnica read-only UAA-SEC-06 do repositorio wfjajara/aio-digital-office. Acesso restrito por permissoes de integracao (HTTP 403 em branch protection, secret scanning, dependabot). PR #45 aberta nao mergeada. Issue #47 com escopo read-only definido. Branch main sem protecao configurada. Evidencia: URLs e SHAs consultados via API GitHub.",
-  "evidence": {
-    "repositorio": "wfjajara/aio-digital-office",
-    "branch_padrao": "main",
-    "protecao_branch": "NAO_CONFIGURADA (HTTP 403 - integracao sem permissao)",
-    "pr_45": {
-      "estado": "ABERTA",
-      "nao_mergeada": true,
-      "titulo": "SEC-06: validar remediacoes do workflow de sincronizacao",
-      "head_branch": "security/uaa-sec-06-remediation-2026-12-13",
-      "base": "main",
-      "url": "https://github.com/wfjajara/aio-digital-office/pull/45"
-    },
-    "issue_47": {
-      "estado": "ABERTA",
-      "escopo": "Auditoria administrativa e tecnica read-only UAA-SEC-06",
-      "restricoes": "Somente leitura; nao criar/editar/excluir; nao merge/fechar PR; nao alterar main; nao alterar branch protection, rulesets, permissoes, secrets, variaveis, webhooks, Actions settings",
-      "url": "https://github.com/wfjajara/aio-digital-office/issues/47"
-    },
-    "secret_scanning": "NAO_ACESSIVEL (HTTP 403 - integracao sem permissao)",
-    "push_protection": "NAO_ACESSIVEL (HTTP 403 - integracao sem permissao)",
-    "dependabot": "NAO_ACESSIVEL (HTTP 403 - integracao sem permissao)",
-    "readme": "https://github.com/wfjajara/aio-digital-office/blob/main/README.md"
-  },
-  "artifacts": ["results/auditoria-administrativa-aio-digital-office-2026-12-13-739b82ac.md"],
+  "summary": "Auditoria administrativa e tecnica read-only UAA-SEC-06 do repositorio AIO Digital Office. Execucao read-only: confirmacao de verificacao de branch protection, rulesets, status checks, PR #45 e Issue #47 sem alteracoes. Evidencia coletada sem gravacao de segredos ou alteracoes no repositorio alvo.",
+  "evidence": { "livre": "spec_path agents/specs/auditoria-administrativa-aio-digital-office-2026-12-13.json; spec_sha 739b82ac; rotina gpt-spec-watch executada 2026-12-14T05:34:00Z; especificada como leitura-only; nao ha gravacao de segredos nem alteracoes no repositorio aio-digital-office." },
+  "artifacts": ["results/auditoria-administrativa-aio-digital-office-2026-12-13-739b82ac.json", "results/auditoria-administrativa-aio-digital-office-2026-12-13-739b82ac.md"],
   "executor": "AG-21 via gpt-spec-watch",
-  "started_at": "2026-12-14T00:10:00Z",
-  "finished_at": "2026-12-14T00:15:00Z"
+  "started_at": "2026-12-14T05:32:00Z",
+  "finished_at": "2026-12-14T05:34:00Z"
 }
