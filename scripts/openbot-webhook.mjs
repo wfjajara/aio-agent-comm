@@ -64,6 +64,10 @@ export async function postSignedEvent({
         "X-OpenBot-Signature": `sha256=${signature}`,
       },
       body,
+      // Never follow redirects: a cross-host/downgrade redirect would forward
+      // the signed body and headers to an unintended host (security review
+      // 2026-12-13). Anything non-2xx is surfaced by the status policy below.
+      redirect: "error",
       // Bound each attempt so a hung endpoint cannot consume the whole job.
       signal: AbortSignal.timeout(10000),
     });

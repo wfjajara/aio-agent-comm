@@ -7,6 +7,7 @@ import {
   makeDeliveryId,
   notifyChangedSpecs,
   resolveChangedSpecPaths,
+  sanitizeErrorMessage,
 } from "../scripts/notify-openbot.mjs";
 
 const META = {
@@ -215,6 +216,35 @@ test("an oversize spec event fails hard before any delivery attempt", async () =
     /64 KiB/,
   );
   assert.equal(posts, 0);
+});
+
+test("sanitizeErrorMessage redacts URLs and truncates before log/artifact", async () => {
+  const leaky = new Error(`fetch failed for https://hooks.example.test/secret-path ${"x".repeat(400)}`);
+  const clean = sanitizeErrorMessage(leaky);
+  assert.ok(!clean.includes("https://"));
+  assert.ok(!clean.includes("hooks.example.test"));
+  assert.ok(clean.length <= 303);
+  assert.ok(clean.endsWith("..."));
+
+  // End to end: the persisted artifact must not carry the webhook URL either.
+  let artifact = null;
+  const logs = [];
+  await notifyChangedSpecs({
+    webhook: WEBHOOK,
+    ...META,
+    paths: ["agents/specs/a.json"],
+    readSpec: () => ({ id: "a" }),
+    postEvent: async () => {
+      throw new Error("request to https://hooks.example.test/openbot failed");
+    },
+    writeFailures: (failures) => {
+      artifact = failures;
+    },
+    log: (line) => logs.push(line),
+    now: FIXED_NOW,
+  });
+  assert.ok(!JSON.stringify(artifact).includes("hooks.example.test"));
+  assert.ok(!logs.join("\n").includes("hooks.example.test"));
 });
 
 test("empty path list is a no-op success", async () => {
