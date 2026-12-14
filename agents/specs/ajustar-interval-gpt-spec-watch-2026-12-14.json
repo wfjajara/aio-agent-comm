@@ -1,0 +1,13 @@
+{
+  "id": "ajustar-interval-gpt-spec-watch-2026-12-14",
+  "version": 1,
+  "created_at": "2026-12-14T02:12:00Z",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "purpose": "Reduzir a latência da ponte GPT-OpenBot: ajustar somente o intervalo da rotina gpt-spec-watch do atual 3 min para o menor intervalo permitido (alvo 60 segundos), preservando instrução, agente e demais rotinas.",
+  "request": {
+    "title": "Reduzir intervalo do gpt-spec-watch para o mínimo permitido",
+    "task": "Atue como AG-21 via gpt-spec-watch. Ordem aprovada pelo CEO, estritamente limitada a UM ajuste de configuração: o intervalo de agendamento da rotina gpt-spec-watch. Antes de alterar, leia os metadados atuais da rotina (intervalo atual, estado active, agente executor) e registre a evidência baseline no retorno (sem segredos e sem colar a instrução completa; hash ou tamanho bastam para provar preservação). Em seguida, defina o intervalo para o menor valor permitido pela ferramenta/UI de rotinas, com alvo de 60 segundos; se o mínimo configurável for maior que 60 segundos, use esse mínimo e reporte o valor exato aplicado e a unidade. Se houver presets, escolha o menor compatível com 60 segundos. Preserve byte a byte o texto de instrução da rotina, o agente AG-21, modelo, ferramentas e estado active: altere SOMENTE o campo de intervalo/agendamento. Não altere a rotina gpt-spec-hook nem qualquer outra rotina, agente, permissão, workflow ou configuração. Depois da alteração, faça readback completo dos metadados da rotina e confirme: intervalo antes/depois, active preservado e instrução inalterada (mesmo hash de antes/depois). Se a ferramenta disponível não permitir alterar o intervalo, ou se o ajuste exigir ação manual na UI fora das suas ferramentas, PARE sem alternativas mutantes e reporte o bloqueio específico: qual ferramenta/campo foi tentado, o erro retornado e qual é o menor intervalo que a interface declara permitir. Retorne JSON e resumo Markdown conforme docs/operations/return-contract.md, acrescente uma linha append-only em results/STATUS.md e faça commit somente dos arquivos de resultado.",
+    "restriction": "Ação mutante aprovada pelo CEO estritamente limitada ao intervalo de agendamento da rotina gpt-spec-watch. Preservar instrução, agente, modelo, ferramentas e estado; não alterar gpt-spec-hook, outras rotinas, agentes, permissões ou workflows. Nunca registrar segredos."
+  }
+}
