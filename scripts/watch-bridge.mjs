@@ -1,0 +1,126 @@
+#!/usr/bin/env node
+// Local bridge watcher (Option B): zero-dep, read-only w.r.t. the repo.
+//
+// Each run fetches origin/main (remote-tracking only; never touches the
+// working tree), compares agents/specs/*.json against results/STATUS.md,
+// and appends a line to the notification log ONLY when something changed:
+// a new result row, a newly-seen pending spec, or a pending spec that has
+// been waiting over the reminder threshold. State is local and ignored
+// (.bridge-watch-state.json). Designed to be scheduled every minute by
+// Orca automation; safe to run by hand:
+//
+//   node scripts/watch-bridge.mjs [--dry-run]
+//
+// Log destination: $BRIDGE_WATCH_LOG or the Dropbox operations folder.
+import { execFileSync } from "node:child_process";
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const dryRun = process.argv.includes("--dry-run");
+const REMIND_MS = 30 * 60 * 1000;
+const statePath = path.join(root, ".bridge-watch-state.json");
+const defaultLog = path.join(
+  process.env.USERPROFILE || root,
+  "Dropbox",
+  "04 — AIO — Operação & Sistemas",
+  "05 — Governança Operacional",
+  "bridge-watch-notifications.md",
+);
+const logPath = process.env.BRIDGE_WATCH_LOG || defaultLog;
+
+function git(args) {
+  return execFileSync("git", args, { cwd: root, encoding: "utf8", timeout: 30000 });
+}
+
+function loadState() {
+  try {
+    return JSON.parse(fs.readFileSync(statePath, "utf8"));
+  } catch {
+    return { seenResults: {}, pendingNotified: {} };
+  }
+}
+
+function saveState(state) {
+  const tmp = `${statePath}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(state, null, 2) + "\n", "utf8");
+  fs.renameSync(tmp, statePath);
+}
+
+function appendLog(lines) {
+  if (dryRun || lines.length === 0) return;
+  const dir = path.dirname(logPath);
+  fs.mkdirSync(dir, { recursive: true });
+  const header = fs.existsSync(logPath)
+    ? ""
+    : "# Bridge watch — notificações locais (gpt-openbot-bridge)\n\n" +
+      "Gerado por scripts/watch-bridge.mjs (vigia local, Opção B). Append-only.\n\n";
+  fs.appendFileSync(logPath, header + lines.join("\n") + "\n", "utf8");
+}
+
+if (!dryRun) git(["fetch", "--quiet", "origin", "main"]);
+
+const statusText = git(["show", "origin/main:results/STATUS.md"]);
+const rows = [];
+for (const line of statusText.split(/\r?\n/)) {
+  const m = line.match(/^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/);
+  if (m && m[1] !== "spec_id" && !m[1].startsWith("---")) {
+    rows.push({ specId: m[1], specPath: m[2], specSha: m[3], status: m[4] });
+  }
+}
+const doneKeys = new Set(rows.map((r) => `${r.specPath}@${r.specSha}`));
+
+const specPaths = git(["ls-tree", "-r", "--name-only", "origin/main", "agents/specs"])
+  .split(/\r?\n/)
+  .filter((p) => p.endsWith(".json"))
+  .sort();
+
+const pending = [];
+for (const specPath of specPaths) {
+  const sha = git(["log", "-1", "--format=%H", "origin/main", "--", specPath]).trim();
+  const sha8 = sha.slice(0, 8);
+  if (!doneKeys.has(`${specPath}@${sha8}`)) pending.push({ specPath, sha8 });
+}
+
+const state = loadState();
+const now = new Date();
+const lines = [];
+
+for (const row of rows) {
+  const key = `${row.specPath}@${row.specSha}`;
+  if (!state.seenResults[key]) {
+    state.seenResults[key] = now.toISOString();
+    lines.push(
+      `- [${now.toISOString()}] RESULT ${row.specId} status=${row.status} spec=${row.specPath}@${row.specSha}`,
+    );
+  }
+}
+
+for (const item of pending) {
+  const key = `${item.specPath}@${item.sha8}`;
+  const last = state.pendingNotified[key] ? Date.parse(state.pendingNotified[key]) : NaN;
+  if (Number.isNaN(last) || now.getTime() - last >= REMIND_MS) {
+    state.pendingNotified[key] = now.toISOString();
+    lines.push(
+      `- [${now.toISOString()}] PENDING ${item.specPath}@${item.sha8} aguardando retorno do OpenBot (gpt-spec-watch)`,
+    );
+  }
+}
+
+// Forget pending entries that are no longer pending.
+for (const key of Object.keys(state.pendingNotified)) {
+  if (!pending.some((p) => `${p.specPath}@${p.sha8}` === key)) delete state.pendingNotified[key];
+}
+
+appendLog(lines);
+if (!dryRun) saveState(state);
+
+const statusHash = crypto.createHash("sha256").update(statusText).digest("hex").slice(0, 12);
+console.log(
+  `BRIDGE_WATCH ${dryRun ? "DRY-RUN " : ""}ok results=${rows.length} pending=${pending.length} ` +
+    `new=${lines.length} statusHash=${statusHash} log=${logPath}`,
+);
+for (const item of pending) console.log(`  pending: ${item.specPath}@${item.sha8}`);
+for (const line of lines) console.log(`  ${line}`);

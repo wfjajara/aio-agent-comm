@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "watch:bridge": "node scripts/watch-bridge.mjs"
   },
   "engines": {
     "node": ">=24"

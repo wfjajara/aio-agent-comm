@@ -23,8 +23,8 @@ Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental se
 - [x] **Arquitetura Fase 1 (concluida 2026-12-13):** orquestracao extraida do heredoc para `scripts/notify-openbot.mjs` (core recebe env/IO por parametro — criterio G4 atendido; politica 429 fail-fast e best-effort/artifact da main preservadas) + testes de caracterizacao em `test/notify-openbot.test.mjs`. Molde `fix/event-driven-webhook-hardening-2026-12-07` usado apenas como referencia de formato (nao mergeado).
 - [x] **Arquitetura Fase 2 (concluida 2026-12-13):** contrato aditivo de spec no gate `verify.mjs` (roda em PR via test workflow): `status` sempre obrigatorio; `id`/`version`/`purpose`/`created_at|createdAt` obrigatorios em specs novas (gaps legados allowlisted = WARN); `exemplo.json` movido para `test/fixtures/`. Decisoes: delecao nao emite evento (ausencia resolvida pelo polling; historico no STATUS) e `deliveryId` segue run-scoped ate confirmar dedupe/TTL no receptor — detalhes em `docs/architecture/ARCHITECTURE.md`.
 - [x] **Dependabot (triagem concluida 2026-12-13):** config reduzida a raiz (`npm` + `github-actions`, limite de 3 PRs abertos) em `.github/dependabot.yml`; `.aiox-core/` (copia congelada AIOX 5.4.1) fora de escopo — atualizacoes so via sync do framework. PRs de github-actions (#20-#22) mergeados; duplicados/vendor (#13-#19, #23-#30) fechados; ultimo remanescente #31 (tar 8.0.2 em `/.aiox-core`) fechado por escopo. Zero PRs abertos. Alertas do snapshot vendor permanecem no painel de seguranca ate o proximo sync do framework (sem edicao manual — ver item ALTA herdada acima).
-- **Decisoes CEO:** estado real da rotina OpenBot (pausada x polling) e quem escreve `results/`; rotacionar/remover secrets ociosos DROPBOX_*/NOTION_*; canal de reporte em SECURITY.md (contato/SLA).
-- **Higiene:** renormalizacao EOL standalone; pin de actions por SHA; retencao de artefato; cobertura de vetor HMAC exato e erro de rede nos testes.
+- [x] **Decisoes CEO resolvidas (autorizacao "autorizado a resolver", 2026-12-13):** estado real da rotina OpenBot = polling `gpt-spec-watch` ativa e quem escreve `results/` (ver linhas acima); secrets ociosos `DROPBOX_*` (4) e `NOTION_*` (2) **removidos** do GitHub Actions (zero referencias em workflows/scripts; restam apenas `OPENBOT_WEBHOOK_URL`/`OPENBOT_WEBHOOK_SECRET`) — recriar apenas quando a migracao Stewards (Box/Dropbox/Drive/Notion) para o Orca for executada; canal de reporte no `SECURITY.md` = GitHub Private Vulnerability Reporting (habilitado, `enabled:true`) + SLA de melhor esforco (confirmacao 7d, triagem inicial 14d).
+- [x] **Higiene (concluida):** renormalizacao EOL (ver G5 abaixo); pin de actions por SHA; retencao de artefato 7d; cobertura de vetor HMAC exato e erro de rede nos testes (hardening Fase 2).
 
 ## Finalizacao ponte GPT-OpenBot 2026-12-13 (lado repo)
 
@@ -40,7 +40,7 @@ Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental se
 ## Registrado 2026-12-13 (revisao de arquitetura)
 
 - **G4 (baixa, decisao)** Criterio de reuso na extracao Fase 1 do heredoc (`openbot-spec.yml`): o sender extraido (`scripts/notify-openbot.mjs`, ja planejado) deve receber env como parametro, sem ler `process.env` GitHub — mantem reusavel pela decisao de relay cross-bridge registrada no `ai-agent-bridge`. **Atendido** na Fase 1 (2026-12-13): `main(env, deps)` injeta IO; o core nao le `process.env`.
-- **G5 (baixa)** Renormalizacao EOL: 17 dos 39 arquivos proprios com CRLF (specs/results JSON, `openbot-webhook.mjs`, teste). Impacto em assinatura e nulo (corpo re-stringificado do JSON parseado). Commit dedicado `chore: renormalize EOL` + verify com testes existentes.
+- [x] **G5 (baixa, resolvido 2026-12-13)** Renormalizacao EOL: auditoria `git ls-files --eol` mostra os 1568 blobs do indice ja em LF (`i/lf`) e `git add --renormalize .` sem staged — nenhum commit de blob necessario. Os 8 arquivos proprios restantes com CRLF apenas na arvore de trabalho (`.github/CODEOWNERS`, `CONTRIBUTING.md`, `SECURITY.md` e 5 specs legados em `agents/specs/`) foram convertidos CRLF->LF em nivel de bytes (diff de conteudo vazio apos refresh). Vendor `.aiox-core/`/`.agents/` intocado (`*.ps1`/`*.cmd` com CRLF intencional via atributo). Impacto em assinatura segue nulo (corpo re-stringificado do JSON parseado).
 
 ## Estado atual
 
@@ -55,3 +55,11 @@ Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental se
 - [x] **Secret scanning + push protection + Dependabot security updates habilitados** no GitHub (security_and_analysis = enabled nos tres) e Dependabot alerts ativados - ver padrao em aio-setup-playbook/aiox/repo-structure-standard.md (secao seguranca de repositorio).
 - [x] **PRs draft obsoletos de 2026-11-27 fechados como superseded** quando aplicavel (conteudo ja incorporado em main); nenhum merge forcado.
 - [x] **Correcoes seguras desta onda** aplicadas e verificadas localmente (verify ALL OK onde existe).
+
+## Otimização de latência A+B (autorizado pelo CEO em 2026-12-14)
+
+- [x] **Vigia local (Opção B):** `scripts/watch-bridge.mjs` + `npm run watch:bridge`; agendado no Orca a cada minuto; estado local ignorado (`.bridge-watch-state.json`); log append-only `bridge-watch-notifications.md` no Dropbox operacional. Primeira execução real semeou 18 results + 1 pendente (AG-05); segunda execução `new=0` (idempotente).
+- [x] **Notificação imediata preparada (Opção A):** workflow `notify-result.yml` posta no secret `BRIDGE_NOTIFY_WEBHOOK_URL` a cada push em `results/`; sem secret, warning e saída limpa. Ativação = configurá-lo uma vez (Telegram/Discord/Slack) — não bloqueia o loop.
+- [ ] **Intervalo do polling `gpt-spec-watch`:** spec aprovada `ajustar-interval-gpt-spec-watch-2026-12-14` pede o menor intervalo permitido (alvo 60 s), preservando instrução e demais rotinas; aguardar retorno com readback (antes/depois/active) no `results/`.
+- [ ] **AG-05:** spec `criar-ag05-enterprise-ecosystem-architect-2026-12-14` aceita pelo webhook (Notify success), ainda sem linha no `STATUS.md` na inspeção de 2026-12-14T02:07Z — execução pendente no lado OpenBot, não falha de configuração da ponte.
+- **Opção C (API direta) adiada** por decisão do CEO até haver saldo na API; assinatura ChatGPT não substitui a API para este loop (web não tem disparo/background).
