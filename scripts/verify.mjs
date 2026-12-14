@@ -45,6 +45,8 @@ const required = [
   "docs/operations/gpt-loop.md",
   "docs/operations/orca-commander.md",
   "docs/architecture/ARCHITECTURE.md",
+  "docs/security/README.md",
+  "docs/reports/README.md",
   ".github/workflows/openbot-spec.yml",
   ".github/workflows/test-openbot-bridge.yml",
   ".github/dependabot.yml",
@@ -69,6 +71,8 @@ const livingDocs = [
   "docs/operations/gpt-loop.md",
   "docs/operations/orca-commander.md",
   "docs/architecture/ARCHITECTURE.md",
+  "docs/security/README.md",
+  "docs/reports/README.md",
   "agents/specs/README.md",
   "results/README.md",
   "results/STATUS.md",
@@ -93,20 +97,61 @@ for (const rel of livingDocs) {
   }
 }
 
-// 3) every agent spec must parse as JSON (syntax only — no schema validation yet)
+// 3) every agent spec must parse as JSON and satisfy the additive spec
+//    contract (Fase 2, 2026-12-13): status is always required; id/version/
+//    purpose/created are required for NEW specs. Legacy gaps are allowlisted
+//    per file+field below and reported as WARN instead of FAIL. additional
+//    properties stay allowed; there is deliberately no status enum and no
+//    date-format check (legacy specs use varied values -- survey 2026-12-13).
 const specsDir = path.join(root, "agents", "specs");
 const specs = fs.existsSync(specsDir)
   ? fs.readdirSync(specsDir).filter((f) => f.endsWith(".json"))
   : [];
 ok(`agent specs present (${specs.length})`, specs.length > 0);
+const legacySpecGaps = {
+  "diagnostico-ag21-2026-11-30.json": ["id", "version", "created_at"],
+  "teste-recusa-fora-escopo-ag21-2026-11-30.json": ["purpose"],
+};
+function specFieldOk(spec, field) {
+  const v = spec[field];
+  if (field === "version") return typeof v === "string" || typeof v === "number";
+  return typeof v === "string" && v.length > 0;
+}
 for (const f of specs) {
+  let data = null;
   let good = true;
   try {
-    JSON.parse(fs.readFileSync(path.join(specsDir, f), "utf8"));
+    data = JSON.parse(fs.readFileSync(path.join(specsDir, f), "utf8"));
   } catch {
     good = false;
   }
   ok(`spec JSON parses: agents/specs/${f}`, good);
+  if (!good) continue;
+  const isObject = data !== null && typeof data === "object" && !Array.isArray(data);
+  ok(`spec is a JSON object: agents/specs/${f}`, isObject);
+  if (!isObject) continue;
+  ok(`spec status required: agents/specs/${f}`, specFieldOk(data, "status"));
+  for (const field of ["id", "purpose"]) {
+    if (field in data) ok(`spec ${field} type when present: agents/specs/${f}`, specFieldOk(data, field));
+  }
+  if ("version" in data) ok(`spec version type when present: agents/specs/${f}`, specFieldOk(data, "version"));
+  for (const field of ["created_at", "createdAt"]) {
+    if (field in data) ok(`spec ${field} type when present: agents/specs/${f}`, specFieldOk(data, field));
+  }
+  const requiredNow = [
+    ["id", "id" in data],
+    ["version", "version" in data],
+    ["purpose", "purpose" in data],
+    ["created_at", "created_at" in data || "createdAt" in data],
+  ];
+  for (const [field, present] of requiredNow) {
+    if (present) continue;
+    if ((legacySpecGaps[f] || []).includes(field)) {
+      console.log(`WARN  spec legacy gap ${field} (allowlisted): agents/specs/${f}`);
+    } else {
+      ok(`spec ${field} required for new specs: agents/specs/${f}`, false);
+    }
+  }
 }
 
 // 4) .env must exist only as an untracked local file, never in git
@@ -138,6 +183,38 @@ for (const f of resultFiles) {
     const fieldsOk = requiredFields.every((k) => typeof data[k] === "string" && data[k].length > 0);
     const statusOk = ["done", "failed", "rejected_needs_approval"].includes(data.status);
     ok(`result@1 fields+status: results/${f}`, fieldsOk && statusOk);
+  }
+}
+
+// 5b) docs index integrity (estate P2): docs/README.md must link the living
+//     operations docs + SECURITY.md, and every relative link in it must
+//     resolve on disk (the 2026-12-12 reports link rotted silently). ADR
+//     numbers under docs/ must be unique (vacuous until the first ADR lands).
+const docsIndexPath = path.join(root, "docs", "README.md");
+const docsIndex = fs.existsSync(docsIndexPath) ? fs.readFileSync(docsIndexPath, "utf8") : "";
+for (const needle of ["operations/backlog.md", "operations/verification.md", "SECURITY.md"]) {
+  ok(`docs/README.md links ${needle}`, docsIndex.includes(needle));
+}
+const adrNumbers = new Map();
+function walkDocs(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkDocs(full);
+    else {
+      const m = entry.name.match(/^ADR-(\d+)/i);
+      if (m) adrNumbers.set(m[1], (adrNumbers.get(m[1]) || 0) + 1);
+    }
+  }
+}
+if (fs.existsSync(path.join(root, "docs"))) walkDocs(path.join(root, "docs"));
+for (const [num, count] of adrNumbers) ok(`ADR number ${num} unique`, count === 1, `${count} files`);
+{
+  const linkRe = /\]\(([^)\s]+)\)/g;
+  let match;
+  while ((match = linkRe.exec(docsIndex)) !== null) {
+    const target = match[1].split("#")[0];
+    if (!target || /^(https?:|mailto:)/.test(target)) continue;
+    ok(`docs/README.md link resolves: ${target}`, fs.existsSync(path.join(root, "docs", target)));
   }
 }
 

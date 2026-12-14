@@ -56,9 +56,9 @@ rotinas dos Stewards executavam com maioria de sucesso.
 
 - `results/STATUS.md`: uma linha por resultado gravado, append-only.
 - Spec pendente = par (spec_path, spec_sha8) ausente no STATUS.
-- Excecao fixture: `agents/specs/exemplo.json` esta no path de producao ate
-  a Fase 2 da arquitetura move-lo; produtor e watcher o excluem do criterio
-  de pendencia (nao executa-lo como tarefa).
+- Fixture: `exemplo.json` esta em `test/fixtures/` desde a Fase 2
+  (2026-12-13), fora de `agents/specs/` — nao entra no criterio de
+  pendencia nem dispara entrega (nao executa-lo como tarefa).
 - Consumidores (GPT web e Orca) leem o STATUS primeiro; nunca varrem o repo
   inteiro procurando results.
 

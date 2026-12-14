@@ -1,25 +1,25 @@
 # agents/specs — convencao e limitacoes
 
 JSONs que disparam entrega real: **todo arquivo `*.json` aqui incluido**
-(inclusive `exemplo.json`, fixture de teste) gera evento
-`agent.spec.updated` no OpenBot a cada push em `main` que o altere
-(`.github/workflows/openbot-spec.yml`). Nao coloque fixtures neste diretorio
-sem querer entrega.
+gera evento `agent.spec.updated` no OpenBot a cada push em `main` que o altere
+(`.github/workflows/openbot-spec.yml` -> `scripts/notify-openbot.mjs`).
+Nao coloque fixtures neste diretorio sem querer entrega — a fixture
+`exemplo.json` vive em `test/fixtures/` desde a Fase 2 (2026-12-13).
 
-## Convencao observada (nao imposta por schema — ainda)
+## Convencao / contrato aditivo (Fase 2, gate `verify.mjs`)
 
-- Nome: `<slug>-ag21-<AAAA-MM-DD>.json` (excecoes: `exemplo.json`).
-- Campos frequentes: `id`, `version`, `status`, `purpose`/`task` e timestamp
-  (`created_at` na maioria; `createdAt` em uma spec — drift conhecido).
-- 2 de 6 specs nao tem `id`/`version` (diagnostico e exemplo): hoje sao
-  aceitas porque a validacao do workflow e so **sintaxe JSON + limite de
-  64 KiB do envelope**. Quem valida semantica e o OpenBot, a jusante.
+- Nome: `<slug>-ag21-<AAAA-MM-DD>.json` (`id` pode divergir do nome em specs legadas).
+- Obrigatorio em toda spec: `status` (string nao vazia).
+- Obrigatorio em specs novas: `id`, `version` (string|number), `purpose` e
+  timestamp (`created_at` ou `createdAt`). Gaps legados allowlisted no
+  `verify.mjs` viram WARN, nao FAIL (`diagnostico-ag21-2026-11-30.json`,
+  `teste-recusa-fora-escopo-ag21-2026-11-30.json`).
+- Propriedades adicionais sao permitidas (schema aditivo); sem enum de
+  `status` nem formato de data impostos (drift legado conhecido).
 
 ## Limites honestos
 
 - Sem credenciais/API keys em spec: o payload vai ao provider do modelo.
-- Deletar uma spec **nao** gera evento (`--diff-filter=AMR` exclui `D`):
-  a copia no OpenBot pode ficar orfa. Decisao pendente na Fase 2
-  (ver `docs/architecture/ARCHITECTURE.md`).
-- Schema de spec e trabalho planejado (Fase 2): aditivo, com
-  grandfathering das specs atuais.
+- Deletar uma spec **nao** gera evento (`--diff-filter=AMR` exclui `D`) —
+  decisoes da Fase 2 em `docs/architecture/ARCHITECTURE.md` (delecao tratada
+  pelo polling; `deliveryId` segue run-scoped para o replay manual).

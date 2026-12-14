@@ -24,6 +24,16 @@ export function filterSpecPaths(paths) {
   );
 }
 
+// Error messages from fetch implementations can embed the request URL -- and
+// the webhook URL is treated as a secret. The failures artifact is uploaded
+// as a file (GitHub log masking does not apply to artifact contents), so
+// scrub URLs and bound the length before logging or persisting any message.
+export function sanitizeErrorMessage(err) {
+  const raw = String(err && err.message ? err.message : err);
+  const scrubbed = raw.replace(/https?:\/\/\S+/g, "<redacted-url>");
+  return scrubbed.length > 300 ? `${scrubbed.slice(0, 300)}...` : scrubbed;
+}
+
 export function makeDeliveryId({ commit, path, runId, runAttempt }) {
   const pathHash = createHash("sha256").update(path).digest("hex").slice(0, 20);
   return `spec-${commit}-${pathHash}-${runId}-${runAttempt}`;
@@ -112,11 +122,9 @@ export async function notifyChangedSpecs({
         path,
         commit,
         deliveryId,
-        error: String(err && err.message ? err.message : err),
+        error: sanitizeErrorMessage(err),
       });
-      log(
-        `::warning::OpenBot delivery failed for ${path}: ${err && err.message ? err.message : err}`,
-      );
+      log(`::warning::OpenBot delivery failed for ${path}: ${sanitizeErrorMessage(err)}`);
     }
   }
   if (failures.length > 0) {

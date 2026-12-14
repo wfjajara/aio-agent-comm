@@ -16,10 +16,10 @@ de spec — eventos falhos viram artefato de run para replay).
 | Componente | Onde | Papel |
 |---|---|---|
 | Transporte assinado | `scripts/openbot-webhook.mjs` (86l) | `getWebhookConfig` (HTTPS-only, sem credencial embutida, secrets so via env) + `postSignedEvent` (HMAC-SHA256 sobre `timestamp.deliveryId.body`, retry so em 503 com delays 1s/2s, 429 fail-fast para proteger quota, timeout 10s por tentativa). Testado com fetch/sleep/now injetados. |
-| Orquestracao de entrega | heredoc inline em `.github/workflows/openbot-spec.yml` (~62l) | Descoberta de specs alteradas (`git diff --diff-filter=AMR` ou `ls-files` em replay), parse JSON, envelope `{type, occurredAt, data:{repository,path,commit,spec}}`, limite 64 KiB, `deliveryId` por run, coleta de falhas → artefato. **Ponto fraco conhecido: nao testavel localmente (ver plano).** |
-| Specs (dados) | `agents/specs/*.json` (6) | Contratos de tarefa/teste para o OpenBot. Sem schema proprio ate a Fase 2. |
-| Results (dados) | `results/*.json` (6) + `STATUS.md` | Retornos gravados pelo lado OpenBot (produtor externo ao repo, unico escritor). Contrato v1 + indice append-only em `docs/operations/return-contract.md` (2026-12-13). |
-| Testes | `test/openbot-webhook.test.mjs` (104l, 10 testes) | Cobrem config, 200/202, 429, retry 503, 400. Nao cobrem o heredoc nem vetor HMAC exato. |
+| Orquestracao de entrega | `scripts/notify-openbot.mjs` + step fino em `.github/workflows/openbot-spec.yml` | Descoberta de specs alteradas (`git diff --diff-filter=AMR` ou `ls-files` em replay), parse JSON, envelope `{type, occurredAt, data:{repository,path,commit,spec}}`, limite 64 KiB, `deliveryId` por run, coleta de falhas → artefato com scrub de URLs. Extraido na Fase 1 (2026-12-13) e coberto por `test/notify-openbot.test.mjs`. |
+| Specs (dados) | `agents/specs/*.json` (11) | Contratos de tarefa/teste para o OpenBot. Contrato aditivo no gate `verify.mjs` desde a Fase 2 (2026-12-13); fixture em `test/fixtures/exemplo.json`. |
+| Results (dados) | `results/*.json` + `STATUS.md` | Retornos gravados pelo lado OpenBot (produtor externo ao repo, unico escritor). Contrato v1 + indice append-only em `docs/operations/return-contract.md` (2026-12-13). |
+| Testes | `test/openbot-webhook.test.mjs` + `test/notify-openbot.test.mjs` (24 testes) | Config/HTTPS, 200/202, 429 fail-fast, retry 503, vetor HMAC exato, redirect nao seguido, orquestracao com IO injetado e scrub de URLs. |
 | Gate local | `scripts/verify.mjs` + `package.json` | Estrutura + parse das specs + testes (desde 2026-12-12). |
 
 ## Jornada de uma spec (estado real observado)
@@ -60,13 +60,19 @@ de spec — eventos falhos viram artefato de run para replay).
   A branch remota `fix/event-driven-webhook-hardening-2026-12-07` tem um
   molde dessa extracao (`send-agent-specs.mjs`), mas com politica inferior
   (retenta 429) — usar como referencia, nao mergear como esta.
-- **Fase 2 — contrato de spec:** JSON Schema aditivo (`additionalProperties:
-  true`, obrigatorios em ondas com grandfathering das specs atuais sem
-  `id`), validacao em PR separada de erro de entrega, decisao documentada
-  sobre spec deletada (evento `agent.spec.deleted` vs ressincronizacao) e
-  sobre `deliveryId` content-addressed (so apos confirmar a chave/TTL de
-  dedupe do lado OpenBot — nao inventar semantica alheia). Mover fixture
-  `exemplo.json` para fora do path de producao.
+- **Fase 2 — contrato de spec (aplicada 2026-12-13):** contrato aditivo no
+  gate `verify.mjs` (valido em PR pelo workflow de teste): `status`
+  obrigatorio em toda spec; `id`/`version`/`purpose`/timestamp obrigatorios
+  em specs novas, com gaps legados allowlisted como WARN; propriedades
+  adicionais permitidas, sem enum de `status` nem formato de data.
+  **Decisoes:** (a) delecao NAO emite evento — mantido `--diff-filter=AMR`;
+  a ausencia e resolvida pelo polling (spec fora do diretorio nao e
+  pendente) e o historico fica no STATUS append-only; reavaliar
+  `agent.spec.deleted` so se o receptor confirmar suporte ao tipo de evento.
+  (b) `deliveryId` segue run-scoped (`spec-<sha>-<pathHash>-<runId>-<attempt>`)
+  porque o replay manual depende de IDs novos; content-addressed so apos
+  confirmar chave/TTL de dedupe no OpenBot. Fixture `exemplo.json` movida
+  para `test/fixtures/`.
 - **Fase 3 (condicional):** reavaliar a Opcao B somente com gatilho objetivo.
 
 ## Invariantes a preservar
@@ -76,4 +82,4 @@ de spec — eventos falhos viram artefato de run para replay).
   conclusao; correlacao spec->result = par (`spec_path`, `spec_sha`) no
   `results/STATUS.md` (o `deliveryId` so existe no log do job).
 - 429 nao se retenta (quota compartilhada); 503 retenta no maximo 2x.
-- Git e a verdade: apagar spec hoje nao notifica (conhecido; Fase 2 decide).
+- Git e a verdade: apagar spec nao notifica por desenho (decisao Fase 2; ausencia resolvida pelo polling, historico no STATUS).

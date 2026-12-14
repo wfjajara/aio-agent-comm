@@ -12,8 +12,8 @@ existentes.
    `C:\Users\WFJA\orca\projects\gpt-openbot-bridge`; ler
    `results/STATUS.md` e comparar cada `agents/specs/*.json` pelo par
    (spec_path, spec_sha = `git log -1 --format=%H -- <path>`), exceto
-   `agents/specs/exemplo.json` (fixture fora do criterio de pendencia ate
-   a Fase 2; ver contrato).
+   `exemplo.json` nao esta mais neste diretorio (fixture em
+   `test/fixtures/` desde a Fase 2; ver contrato).
 2. **Criar spec sob comando:** quando o CEO pedir no chat do Orca, redigir
    a spec nos campos de `docs/operations/gpt-loop.md`, commitar e pushar
    em `main`. Spec read-only: ok sob pedido. Spec mutante: so com

@@ -17,5 +17,5 @@
 
 - Nunca commitar valores de `OPENBOT_WEBHOOK_URL`/`OPENBOT_WEBHOOK_SECRET`
   nem copiar secrets entre ambientes sem rotação registrada.
-- `agents/specs/exemplo.json` é fixture conhecida em path de produção
-  (Fase 2 da arquitetura deve movê-la); não é dado operacional.
+- `test/fixtures/exemplo.json` é fixture de teste (movida para fora do path
+  de produção na Fase 2, 2026-12-13); não é dado operacional nem dispara entrega.

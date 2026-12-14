@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
 import { getWebhookConfig, postSignedEvent } from "../scripts/openbot-webhook.mjs";
 
 const SECRET = "unit-test-only-secret";
@@ -101,4 +102,35 @@ test("signs requests without exposing the secret in headers", async () => {
   });
   assert.match(captured.headers["X-OpenBot-Signature"], /^sha256=[a-f0-9]{64}$/);
   assert.equal(JSON.stringify(captured.headers).includes(SECRET), false);
+  // Signed bodies must never be forwarded across a redirect.
+  assert.equal(captured.redirect, "error");
+  assert.ok(captured.signal instanceof AbortSignal);
+});
+
+test("signs the exact timestamp.deliveryId.body payload", async () => {
+  let captured;
+  const result = await postSignedEvent({
+    url: URL, secret: SECRET, deliveryId: DELIVERY_ID, body: BODY,
+    fetchImpl: async (_url, options) => { captured = options; return response(202); },
+    now: () => 1_700_000_000_000,
+  });
+  assert.equal(result.status, 202);
+  const expected = createHmac("sha256", SECRET)
+    .update(`1700000000.${DELIVERY_ID}.${BODY}`)
+    .digest("hex");
+  assert.equal(captured.headers["X-OpenBot-Timestamp"], "1700000000");
+  assert.equal(captured.headers["X-OpenBot-Signature"], `sha256=${expected}`);
+});
+
+test("network failures propagate immediately without retry", async () => {
+  let calls = 0;
+  await assert.rejects(
+    postSignedEvent({
+      url: URL, secret: SECRET, deliveryId: DELIVERY_ID, body: BODY,
+      fetchImpl: async () => { calls += 1; throw new Error("ECONNREFUSED"); },
+      sleep: async () => { throw new Error("sleep must not be called"); },
+    }),
+    /ECONNREFUSED/,
+  );
+  assert.equal(calls, 1);
 });
