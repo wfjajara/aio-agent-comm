@@ -123,7 +123,17 @@ export async function summarizeWithApi({ config, input, instructions, maxOutputT
       return { ok: false, error: "invalid_json" };
     }
     const text = extractOutputText(json);
-    if (!text) return { ok: false, error: "empty_output" };
+    if (!text) {
+      return {
+        ok: false,
+        error: "empty_output",
+        apiStatus: json.status || "",
+        usage: {
+          inputTokens: json.usage?.input_tokens ?? 0,
+          outputTokens: json.usage?.output_tokens ?? 0,
+        },
+      };
+    }
     return {
       ok: true,
       text,
@@ -183,12 +193,13 @@ async function main() {
       config,
       instructions: "Reply with exactly OK.",
       input: "ping",
-      maxOutputTokens: 16,
+      maxOutputTokens: Math.max(config.maxOutputTokens, 256),
     });
     if (res.ok) {
       console.log(`API_OK model=${res.model} in=${res.usage.inputTokens} out=${res.usage.outputTokens} text=${res.text.replace(/\s+/g, " ").slice(0, 80)}`);
     } else {
-      console.log(`API_FALLBACK reason=${res.error} (configure saldo/chave; sistema atual segue via GitHub)`);
+      const detail = res.apiStatus ? ` apiStatus=${res.apiStatus} outTokens=${res.usage?.outputTokens ?? 0}` : "";
+      console.log(`API_FALLBACK reason=${res.error}${detail} (configure saldo/chave; sistema atual segue via GitHub)`);
     }
     return 0;
   }
