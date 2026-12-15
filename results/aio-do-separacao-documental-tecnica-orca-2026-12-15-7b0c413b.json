@@ -1,0 +1,31 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "aio-do-separacao-documental-tecnica-orca-2026-12-15",
+  "spec_path": "agents/specs/aio-do-separacao-documental-tecnica-orca-2026-12-15.json",
+  "spec_sha": "7b0c413b2ef6b0007e0b8d885ab3fe9c0305b3b9",
+  "delivery_id": "polling-orca-executor-2026-12-15T22:37:44Z",
+  "status": "done",
+  "summary": "Revalidacao tecnica read-only T01-T06 via gh (2026-12-15): PRs #45/#48/#49 draft unit-tests SUCCESS, PR #7 merged; main de aio-digital-office em movimento por sessao paralela (d5c44ecd) e branch N4 divergente ahead5/behind4. Nenhuma mutacao fora do bridge, merge, deploy, Notion ou secret; itens tecnicos seguem ABERTO/BLOQUEADO com evidencia.",
+  "evidence": {
+    "cutoff_utc": "2026-12-15T22:37:44Z",
+    "method": "git fetch/pull --ff-only no clone do bridge + gh api/pr view read-only em wfjajara/aio-digital-office; nenhum checkout local de outro repo tocado ou testado",
+    "approved_by_ceo": true,
+    "execution_target": "ORCA_LOCAL",
+    "T01_security": "PR45 fdff3ea7cbc9, PR48 46c606ebd76f, PR49 de5db1a366a8: OPEN draft, checks unit-tests COMPLETED/SUCCESS nos tres heads; mergeable UNKNOWN na leitura (GitHub computando); PR7 MERGED 2026-12-11 (merge c74e67e, head c2203662) [DRAFT] Harden Dropbox sync; security_and_analysis: secret_scanning enabled, push_protection enabled, dependabot_security_updates enabled, non_provider_patterns disabled, validity_checks disabled; vulnerability-alerts GET HTTP 204; dependabot alerts GET HTTP 200 (sem leitura individual detalhada neste run); branch protection main: required unit-tests, 1 approval, dismiss_stale_reviews",
+    "T02_n4_baseline": "14 repos do dono listados via gh (incl. aio-digital-office public pushed 2026-12-15T22:25:07Z, gpt-openbot-bridge, aio-setup-playbook private); nenhum repo portal/Base44 identificado na lista; commits e00502739369 e b851b2ee9738 existem e estao nos 5 commits ahead da branch n4-baseline-revalidation-2026-12-15 vs main (5b6175d4, e0050273, b851b2ee, 3c6285ac, c3ac54a9); compare main...branch diverged ahead_by=5 behind_by=4; main atual d5c44ecdfbf475d181d04eea2e21cc8d6b7402e3 (movendo em sessao paralela - nao presumir merge); mapa M01-M14 mantido NAO MAPEADO/NAO VERIFICADO conforme retorno N4 c2e6df53, sem nova atribuicao comprovada",
+    "T03_mmi": "Sem edicao de bancos/scorecards/Notion. Arvore da branch N4 contem docs/sources/notion/AIO-DO-Global-MMI_2026-11-24.md e dashboard MMI; camadas separadas 210 celulas de evidencia vs 98 scorecards/490 criterios mantidas do retorno anterior; NOT VERIFIED nao convertido; nenhuma pontuacao atribuida",
+    "T04_imic001": "Arvore da branch N4 contem docs/sources/notion/IMIC-001_indice..._v0.1.md (fonte documental); nenhuma implementacao executavel de ingestao/indexacao comprovada neste run; status ABERTO/NAO VERIFICADO tecnicamente, sem edicao documental",
+    "T05_contracts": "Arvore main contem docs/architecture/API-EVENT-INTERFACE-SPECIFICATION-v1.0.md, CROSS-MODULE-CONTRACTS-AND-HANDOFF-MATRIX-v1.0.md, SHARED-PLATFORM-OWNERSHIP-AND-CONTRACTS-v1.0.md; inspecao limitada a evidencia N4 anterior + listagem de arvores; nenhum contrato alterado; correcao tecnica nao identificada como segura neste run",
+    "T06_ci_tests": "Workflows ADO active: document-sync, test-sync (unit-tests), upload-dropbox-report + dynamics Dependabot/Dependency Graph; runs recentes: Test sync runner success em main 2026-12-15T22:25:10Z e 22:20:37Z (2 cancelled intercalados), Synchronize documentation sources failure 2026-12-14T23:36:57Z em main (consistente com bloqueio GH006 ja evidenciado no retorno N4); testes locais NAO reexecutados neste run (checkout ADO nao tocado por estar em uso paralelo) - nao afirmar TESTED local; evidencia TESTED limitada aos checks remotos unit-tests SUCCESS",
+    "layers": "IMPLEMENTED neste run: apenas este par results/ no bridge. TESTED: somente checks remotos pre-existentes lidos (unit-tests SUCCESS PRs 45/48/49). VERIFIED: leituras gh read-only conferem estado atual. SYNCED: nada sincronizado/mergeado; branch N4 continua nao mergeada e divergente; main ADO nao tocada",
+    "mutations_outside_bridge": "none",
+    "notion": "none (spec proibe; nenhuma pagina indicada para anexar pelo executor Orca neste run)"
+  },
+  "artifacts": [
+    "results/aio-do-separacao-documental-tecnica-orca-2026-12-15-7b0c413b.md",
+    "results/aio-do-separacao-documental-tecnica-orca-2026-12-15-7b0c413b.json"
+  ],
+  "executor": "Orca/OpenCode bridge executor",
+  "started_at": "2026-12-15T22:32:00Z",
+  "finished_at": "2026-12-15T22:37:44Z"
+}
