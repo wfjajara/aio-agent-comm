@@ -141,3 +141,10 @@ Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental se
 - **R3-6 `verify.mjs` no CI:** workflow roda `npm test`, nao o gate completo; adicionar etapa `node scripts/verify.mjs`.
 - **R3-7 Batch de leitura de specs:** `collectPending` ainda faz 1 `git show` por spec (30+ spawns); `git cat-file --batch` elimina o gargalo restante.
 - **R3-8 S8/claude-mem:** Bun 1.4.5 existe mas responde `--version` em ~9s sob carga (probe do claude-mem e 5s); re-tentar restart com maquina ociosa ou investigar env do probe.
+
+### Registro datado — revisao estate 2026-12-15 (sessao Orca)
+
+- **result@1 fora do enum:** results `aio-digital-office-resolucao-integral-pendencias-orca-2026-12-15-8d52b0b1` e `openbot-finalizar-runtime-dispatch-multiagente-2026-12-15-c2d58f17` usavam status `completed`; corrigido para `done` nos JSONs (contrato `return-contract.md`). Linhas do `STATUS.md` NAO editadas (append-only): a divergencia historica `completed` (linhas 14-16 e 60-61) fica registrada aqui; produtores devem gravar `done` desde a origem.
+- **Spec sem execution_target:** `uaa-sec-06-execucao-integral-orca-2026-12-15.json` allowlisted no `verify.mjs` (edita-la mudaria o SHA e re-enfileiraria a adjudicacao ja concluida `rejected_needs_approval`). Sugestao ao produtor GPT: specs novas sempre com `execution_target` e, quando mutantes, `approved_by_ceo:true`.
+- **Scratch removidos:** `find_pending.py`, `current-shas-full.txt`, `status-pairs-full.txt` (nao rastreados, nao referenciados; dados derivados do STATUS.md).
+- **Verify completo:** ALL OK apos as correcoes (unico WARN = allowlist acima).

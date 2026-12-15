@@ -124,6 +124,10 @@ const legacySpecGaps = {
   "distribuir-rotinas-diarias-dez-agentes-sem-sobreposicao-2026-12-15.json": ["execution_target"],
   "fase2-especializar-atribuir-agentes-openbot-2026-12-15.json": ["execution_target"],
   "validacao-funcional-individual-dez-agentes-aio-2026-12-15.json": ["execution_target"],
+  // Authored 2026-12-15T12:15Z without execution_target; already adjudicated
+  // rejected_needs_approval (result c4b8d773, executed=false). Editing the
+  // spec would change its sha and re-queue adjudication, so allowlisted.
+  "uaa-sec-06-execucao-integral-orca-2026-12-15.json": ["execution_target"],
 };
 function specFieldOk(spec, field) {
   const v = spec[field];
