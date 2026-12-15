@@ -78,6 +78,12 @@ for (const line of statusText.split(/\r?\n/)) {
   }
 }
 const doneKeys = new Set(rows.map((r) => `${r.specPath}@${r.specSha}`));
+// Hardening: comma-separated rows and UTF-16LE-garbled appends in STATUS
+// history do not match the pipe regex above; scan tolerantly so an
+// already-returned spec is not reported pending forever.
+for (const m of statusText.replace(/\0/g, "").matchAll(/(agents\/specs\/[A-Za-z0-9._-]+\.json)\s*[,|]\s*([0-9a-f]{8})(?![0-9a-f])/g)) {
+  doneKeys.add(`${m[1]}@${m[2]}`);
+}
 
 const specPaths = git(["ls-tree", "-r", "--name-only", "origin/main", "agents/specs"])
   .split(/\r?\n/)
