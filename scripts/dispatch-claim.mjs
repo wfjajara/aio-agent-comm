@@ -30,6 +30,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseDoneKeys, parseSpecCommitLog } from "./status-lib.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dryRun = process.argv.includes("--dry-run");
@@ -68,22 +69,7 @@ function saveState(state) {
   fs.renameSync(tmp, statePath);
 }
 
-// Done pairs from STATUS.md: strict pipe rows (watcher-compatible) plus a
-// tolerant scan so comma rows / UTF-16LE-garbled appends also close a pair.
-function parseDoneKeys(statusText) {
-  const clean = String(statusText).replace(/\0/g, "");
-  const keys = new Set();
-  for (const line of clean.split(/\r?\n/)) {
-    const m = line.match(/^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/);
-    if (m && m[1] !== "spec_id" && !m[1].startsWith("---")) {
-      keys.add(`${m[2].trim()}@${m[3].trim()}`);
-    }
-  }
-  for (const m of clean.matchAll(/(agents\/specs\/[A-Za-z0-9._-]+\.json)\s*[,|]\s*([0-9a-f]{8})(?![0-9a-f])/g)) {
-    keys.add(`${m[1]}@${m[2]}`);
-  }
-  return keys;
-}
+// parseDoneKeys: shared parser in scripts/status-lib.mjs (S2 refactor).
 
 function originStatusText() {
   return git(["show", "origin/main:results/STATUS.md"]);
@@ -97,19 +83,10 @@ function collectPending() {
     .filter((p) => p.endsWith(".json") && path.basename(p) !== "exemplo.json")
     .sort();
   const now = Date.now();
-  // Batched newest-commit lookup (ADR-0004): ONE git log instead of two
-  // spawns per spec. Log is newest-first; first occurrence of a path wins.
-  const specCommit = new Map();
-  let curCommit = null;
-  for (const line of git(["log", "--pretty=format:%H|%ct", "--name-only", "origin/main", "--", "agents/specs"]).split(/\r?\n/)) {
-    const h = line.match(/^([0-9a-f]{40})\|(\d+)$/);
-    if (h) {
-      curCommit = { shaFull: h[1], commitSec: Number(h[2]) };
-      continue;
-    }
-    const p = line.trim();
-    if (p && curCommit && !specCommit.has(p)) specCommit.set(p, curCommit);
-  }
+  // Batched newest-commit lookup (ADR-0004 + S2 shared parser): ONE git
+  // log instead of two spawns per spec. Log is newest-first; the first
+  // occurrence of a path wins.
+  const specCommit = parseSpecCommitLog(git(["log", "--pretty=format:%H|%ct", "--name-only", "origin/main", "--", "agents/specs"]));
   const orca = [];
   const openbotDirect = [];
   for (const specPath of specPaths) {
@@ -208,7 +185,18 @@ async function runExecutor(item) {
   };
   child.stdout.on("data", onData);
   child.stderr.on("data", onData);
-  const timer = setTimeout(() => child.kill(), MAX_RUN_MS);
+  const timer = setTimeout(() => {
+    // Windows: child.kill() leaves opencode grandchildren (serve/MCPs)
+    // orphaned; taskkill /T terminates the whole tree (review S3).
+    if (process.platform === "win32" && child.pid) {
+      try {
+        spawnSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore", timeout: 30000 });
+      } catch {}
+    }
+    try {
+      child.kill();
+    } catch {}
+  }, MAX_RUN_MS);
   const exitCode = await new Promise((resolve) => {
     child.on("close", (code) => resolve(code ?? -1));
     child.on("error", () => resolve(-1));

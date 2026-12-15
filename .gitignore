@@ -24,6 +24,7 @@ secrets.json
 openbot-failed-events.json
 .bridge-watch-state.json
 .bridge-dispatch-state.json
+.bridge-ops-state.json
 bridge_report.md
 coverage/
 *.tmp

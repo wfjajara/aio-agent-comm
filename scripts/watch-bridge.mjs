@@ -18,6 +18,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadApiConfig, summarizeResult } from "./openai-bridge.mjs";
+import { parseDoneKeys, parseSpecCommitLog } from "./status-lib.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dryRun = process.argv.includes("--dry-run");
@@ -88,13 +89,11 @@ for (const line of statusText.split(/\r?\n/)) {
     });
   }
 }
-const doneKeys = new Set(rows.map((r) => `${r.specPath}@${r.specSha}`));
-// Hardening: comma-separated rows and UTF-16LE-garbled appends in STATUS
-// history do not match the pipe regex above; scan tolerantly so an
-// already-returned spec is not reported pending forever.
-for (const m of statusText.replace(/\0/g, "").matchAll(/(agents\/specs\/[A-Za-z0-9._-]+\.json)\s*[,|]\s*([0-9a-f]{8})(?![0-9a-f])/g)) {
-  doneKeys.add(`${m[1]}@${m[2]}`);
-}
+// Done keys via shared tolerant parser (status-lib.mjs): strict pipe rows
+// plus comma/UTF-16LE-garbled appends, so an already-returned spec is not
+// reported pending forever.
+const doneKeys = parseDoneKeys(statusText);
+for (const r of rows) doneKeys.add(`${r.specPath}@${r.specSha}`);
 
 const specPaths = git(["ls-tree", "-r", "--name-only", REF, "agents/specs"])
   .split(/\r?\n/)
@@ -106,19 +105,10 @@ const specPaths = git(["ls-tree", "-r", "--name-only", REF, "agents/specs"])
 // on this host and pile up behind the scheduler (ADR-0004). The webhook
 // (agent.spec.updated) remains the ack-primary channel; this polling is
 // reconciliation/notification only (ADR-0006).
-const specSha = new Map();
-let curSha = null;
-for (const line of git(["log", "--pretty=format:%H", "--name-only", REF, "--", "agents/specs"]).split(/\r?\n/)) {
-  const t = line.trim();
-  if (/^[0-9a-f]{40}$/.test(t)) {
-    curSha = t;
-    continue;
-  }
-  if (t && curSha && !specSha.has(t)) specSha.set(t, curSha);
-}
+const specCommit = parseSpecCommitLog(git(["log", "--pretty=format:%H", "--name-only", REF, "--", "agents/specs"]));
 const pending = [];
 for (const specPath of specPaths) {
-  const sha8 = (specSha.get(specPath) || "").slice(0, 8);
+  const sha8 = (specCommit.get(specPath)?.shaFull || "").slice(0, 8);
   if (sha8 && !doneKeys.has(`${specPath}@${sha8}`)) pending.push({ specPath, sha8 });
 }
 

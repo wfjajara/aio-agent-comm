@@ -4,9 +4,10 @@
 // Answers in one screen what used to require manual log archaeology:
 // pending specs by queue with ages, indexed results, recent scheduler /
 // DB-lock / quota failures from the OpenCode log, and live opencode
-// process count. Exit 2 when an alert threshold trips (pending ORCA spec
+// process count. Exit 2 only when an alert TRANSITIONS (pending ORCA spec
 // older than 30 min, or a pair last recorded as `failed` within 7 days)
-// so schedulers surface it as a failed run.
+// so the hourly scheduler surfaces it once, not every hour for 7 days
+// (dedupe state: .bridge-ops-state.json; BRIDGE_OPS_NO_STATE=1 skips it).
 //
 //   node scripts/ops-status.mjs [--offline] [--json]
 import { execFileSync, spawnSync } from "node:child_process";
@@ -14,6 +15,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parsePairStatuses, parseSpecCommitLog } from "./status-lib.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const offline = process.argv.includes("--offline");
@@ -34,19 +36,9 @@ if (!offline) gitOk(["fetch", "--quiet", "origin", "main"]);
 const statusText = gitOk(["show", "origin/main:results/STATUS.md"]) || "";
 const clean = statusText.replace(/\0/g, "");
 
-// Tolerant pair extraction (pipe rows + comma rows + garbled appends).
+// Tolerant pair extraction via shared parser (status-lib.mjs, S2):
 // key -> { statuses: [...] in file order, lastDate: ISO string|null }
-const pairStatuses = new Map();
-for (const line of clean.split(/\r?\n/)) {
-  const m = line.match(/(agents\/specs\/[\w.\-]+\.json)\s*[,|]\s*([0-9a-f]{8})(?![0-9a-f])\s*[,|]?\s*(done|failed|rejected_needs_approval)?/);
-  if (!m) continue;
-  const key = `${m[1]}@${m[2]}`;
-  if (!pairStatuses.has(key)) pairStatuses.set(key, { statuses: [], lastDate: null });
-  const rec = pairStatuses.get(key);
-  if (m[3]) rec.statuses.push(m[3]);
-  const dates = line.match(/\d{4}-\d{2}-\d{2}T[\d:\.Z+-]+/g);
-  if (dates && dates.length) rec.lastDate = dates[dates.length - 1];
-}
+const pairStatuses = parsePairStatuses(clean);
 
 const specPaths = (gitOk(["ls-tree", "-r", "--name-only", "origin/main", "agents/specs"]) || "")
   .split(/\r?\n/)
@@ -59,17 +51,7 @@ const queues = { orca_local: [], openbot_direct: [] };
 // (log is newest-first, so the first occurrence of a path wins) + ONE
 // git grep for OPENBOT_DIRECT specs. Per-spec git spawns (~3/spec) made
 // this panel take >90s on this host.
-const specCommit = new Map();
-let curCommit = null;
-for (const line of (gitOk(["log", "--pretty=format:%H|%ct", "--name-only", "origin/main", "--", "agents/specs"]) || "").split(/\r?\n/)) {
-  const h = line.match(/^([0-9a-f]{40})\|(\d+)$/);
-  if (h) {
-    curCommit = { sha: h[1], sec: Number(h[2]) };
-    continue;
-  }
-  const p = line.trim();
-  if (p && curCommit && !specCommit.has(p)) specCommit.set(p, curCommit);
-}
+const specCommit = parseSpecCommitLog(gitOk(["log", "--pretty=format:%H|%ct", "--name-only", "origin/main", "--", "agents/specs"]) || "");
 const openbotSet = new Set();
 {
   const r = spawnSync("git", ["grep", "-l", "execution_target.*OPENBOT_DIRECT", "origin/main", "--", "agents/specs"], {
@@ -86,10 +68,10 @@ const openbotSet = new Set();
 for (const specPath of specPaths) {
   const commit = specCommit.get(specPath);
   if (!commit) continue;
-  const sha8 = commit.sha.slice(0, 8);
+  const sha8 = commit.shaFull.slice(0, 8);
   if (pairStatuses.has(`${specPath}@${sha8}`)) continue;
   const target = openbotSet.has(specPath) ? "openbot_direct" : "orca_local";
-  queues[target].push({ specPath, sha8, ageMin: Math.round((now - commit.sec * 1000) / 60000) });
+  queues[target].push({ specPath, sha8, ageMin: Math.round((now - (commit.commitSec || 0) * 1000) / 60000) });
 }
 queues.orca_local.sort((a, b) => b.ageMin - a.ageMin);
 queues.openbot_direct.sort((a, b) => b.ageMin - a.ageMin);
@@ -147,6 +129,30 @@ for (const [key, rec] of pairStatuses) {
   }
 }
 
+// Alert dedupe (review S4): an hourly exit-2 for a 7-day failed pair is
+// noise. Alert ONLY on transitions (new/resolved) vs the previous run's
+// persisted alert-key set (.bridge-ops-state.json, gitignored). Manual
+// runs set BRIDGE_OPS_NO_STATE=1 to avoid consuming a transition.
+// The full current alert set is always reported as panel.allAlerts.
+const statePath = path.join(root, ".bridge-ops-state.json");
+let prevAlertKeys = null;
+try {
+  const prev = JSON.parse(fs.readFileSync(statePath, "utf8"));
+  if (Array.isArray(prev.alertKeys)) prevAlertKeys = new Set(prev.alertKeys);
+} catch {}
+const currentAlertKeys = new Set(alerts);
+const newAlerts = prevAlertKeys === null
+  ? alerts
+  : alerts.filter((a) => !prevAlertKeys.has(a));
+const resolvedAlerts = prevAlertKeys === null
+  ? []
+  : [...prevAlertKeys].filter((a) => !currentAlertKeys.has(a));
+if (!process.env.BRIDGE_OPS_NO_STATE && !asJson) {
+  try {
+    fs.writeFileSync(statePath, JSON.stringify({ alertKeys: [...currentAlertKeys], updatedAt: new Date().toISOString() }, null, 2) + "\n", "utf8");
+  } catch {}
+}
+
 const originMainShort = (gitOk(["rev-parse", "--short", "origin/main"]) || "").trim() || "-";
 const panel = {
   generatedAt: new Date().toISOString(),
@@ -156,7 +162,9 @@ const panel = {
   failedPairs,
   logLast60m: { schedulerFailed: sched, databaseLocked: locks, quota: quota },
   opencodeProcesses: procCount,
-  alerts,
+  alerts: newAlerts,
+  allAlerts: alerts,
+  resolvedAlerts,
 };
 
 if (asJson) {
@@ -168,7 +176,9 @@ if (asJson) {
     for (const it of queues[q]) console.log(`  pending[${q}]: ${it.specPath}@${it.sha8} age=${it.ageMin}min`);
   }
   console.log(`  log60m: scheduler_failed=${sched.n} (last ${sched.last || "-"}) database_locked=${locks.n} quota=${quota.n} (last ${quota.last || "-"})`);
-  for (const a of alerts) console.log(`  ALERT: ${a}`);
+  for (const a of newAlerts) console.log(`  ALERT: ${a}`);
+  for (const a of resolvedAlerts) console.log(`  RESOLVED: ${a}`);
+  if (!newAlerts.length && alerts.length) console.log(`  alerts: none new (${alerts.length} persistent, deduped by transition)`);
   if (!alerts.length) console.log("  alerts: none");
 }
-process.exit(alerts.length ? 2 : 0);
+process.exit(newAlerts.length ? 2 : 0);
