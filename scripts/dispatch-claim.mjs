@@ -97,13 +97,28 @@ function collectPending() {
     .filter((p) => p.endsWith(".json") && path.basename(p) !== "exemplo.json")
     .sort();
   const now = Date.now();
+  // Batched newest-commit lookup (ADR-0004): ONE git log instead of two
+  // spawns per spec. Log is newest-first; first occurrence of a path wins.
+  const specCommit = new Map();
+  let curCommit = null;
+  for (const line of git(["log", "--pretty=format:%H|%ct", "--name-only", "origin/main", "--", "agents/specs"]).split(/\r?\n/)) {
+    const h = line.match(/^([0-9a-f]{40})\|(\d+)$/);
+    if (h) {
+      curCommit = { shaFull: h[1], commitSec: Number(h[2]) };
+      continue;
+    }
+    const p = line.trim();
+    if (p && curCommit && !specCommit.has(p)) specCommit.set(p, curCommit);
+  }
   const orca = [];
   const openbotDirect = [];
   for (const specPath of specPaths) {
-    const shaFull = git(["log", "-1", "--format=%H", "origin/main", "--", specPath]).trim();
+    const entry = specCommit.get(specPath);
+    if (!entry) continue;
+    const shaFull = entry.shaFull;
     const sha8 = shaFull.slice(0, 8);
     if (doneKeys.has(`${specPath}@${sha8}`)) continue;
-    const commitSec = Number(git(["log", "-1", "--format=%ct", "origin/main", "--", specPath]).trim());
+    const commitSec = entry.commitSec;
     let spec = {};
     try {
       spec = JSON.parse(git(["show", `origin/main:${specPath}`]));
