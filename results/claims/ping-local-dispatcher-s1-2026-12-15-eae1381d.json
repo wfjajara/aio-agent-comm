@@ -4,7 +4,7 @@
   "spec_sha": "eae1381da9d3dbbae99dea1a6957ad98f0ffb0ee",
   "spec_sha8": "eae1381d",
   "producer": "local-dispatcher",
-  "status": "abandoned",
-  "claimed_at": "2026-12-15T06:29:00.118Z",
-  "updated_at": "2026-12-15T08:00:04.208Z"
+  "status": "claimed",
+  "claimed_at": "2026-12-15T09:39:42.715Z",
+  "updated_at": "2026-12-15T09:39:42.715Z"
 }
