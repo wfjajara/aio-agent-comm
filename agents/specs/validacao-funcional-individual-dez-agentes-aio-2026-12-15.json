@@ -1,6 +1,8 @@
 {
   "id": "validacao-funcional-individual-dez-agentes-aio-2026-12-15",
-  "version": 1,
+  "version": 2,
+  "execution_target": "ORCA_LOCAL",
+  "retry_note": "v2 (retentativa 2026-12-15, decisao S5): o par v1@91c373ad falhou porque o AG-21/gpt-spec-watch consumiu uma spec destinada ao Orca Bridge executor e recusou corretamente. Bump de versao gera novo sha; execution_target explicito ORCA_LOCAL roteia ao dispatcher local (ADR-0001). Execucao continua read-only, sem mutacoes.",
   "created_at": "2026-12-15T20:00:00-04:00",
   "status": "requested",
   "approved_by_ceo": true,

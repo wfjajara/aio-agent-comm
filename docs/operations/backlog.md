@@ -77,3 +77,33 @@ Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental se
 - [x] **Camada API no repo:** `scripts/openai-bridge.mjs` (Responses API, zero-dep, `store:false`, teto de saída, timeout) integrado ao vigia: 1 chamada por resultado novo; sem chave, `429 credit_balance_exhausted`/insufficient_quota ou qualquer falha → `API_FALLBACK` no log e loop GitHub intacto. Testes unitários do fallback em `test/openai-bridge.test.mjs` (sem rede).
 - [~] **Ativação via navegador (2026-12-14):** navegador pareado reconectou no perfil oficial; criada chave DEDICADA `gpt-openbot-bridge` (Restricted: Model capabilities=Request; hard spend limit US$ 5/mês na chave; sem expiração) e gravada só no `.env` local (ignorado) via clipboard, sem o valor transitar pelo chat/commits. `npm run api:ping` OK (`gpt-6-luna`, out=17) e `api:summarize-latest` OK (in=691/out=133) mesmo com o Billing exibindo −US$ 0,01 (allowance free-tier respondendo). **Pendente do owner:** adicionar método de pagamento + créditos pré-pagos na tela de Billing (auto-recharge desligado); sem saldo, a camada cai para o fallback GitHub sozinha. Também pendente na UI do OpenBot: intervalo do `gpt-spec-watch` segue 3 min (readback da spec de ajuste: campo só via GUI local; mínimo declarado 60 s).
 - Estimativa (medida no uso real, tabela oficial consultada em 2026-12-14): rodada típica 4k in/0,8k out ≈ US$ 0,0008 (`gpt-6-luna`) a US$ 0,0066 (`gpt-5.4-mini`); US$ 5 pré-pagos ≈ centenas a milhares de rodadas conforme o modelo.
+
+## Revisao pos-implementacao ADR-0001..0007 (S5/S6, 2026-12-15)
+
+### S5 — Decisao sobre os 9 pares `failed` (retentativa so com novo sha; par/STATUS nunca reescritos)
+
+| Par | Classe | Decisao |
+| --- | --- | --- |
+| `corrigir-secret-webhook-openbot-2026-12-13@77241759` | Bloqueio manual: divergencia de secreto HMAC exige UI (GitHub/OpenBot) | SEM retentativa automatica; owner sincroniza o segredo e abre spec nova se precisar revalidar |
+| `validar-ag06-readback-testes-sinteticos-2026-12-14@1b64bee3` | Achado entregue: AG-06 ausente do roster (18 instancias) | ENCERRADO como informacao; nova spec somente se AG-06/AG-05 forem criados |
+| `analise-individual-alertas-dependabot-aio-digital-office-2026-12-14@f34fa180` | Bloqueio de credencial (403 ao ler Dependabot alerts no outro repo) | SEM retentativa ate o token usado pelo produtor ter escopo de leitura de alertas naquele repo; a analise read-only pode entao ser reemitida |
+| `fase2-especializar-atribuir-agentes-openbot-2026-12-15@5d536f13` | Parcial/bloqueado no OpenBot, evidencia entregue (10/10 readback aditivo) | SEM retentativa local; continuacao e execucao OpenBot-side |
+| `fase2b-corrigir-ag21-skills-rotinas-testes-openbot-2026-12-15@163e7ee0` | Parcial/bloqueado no OpenBot, evidencia entregue | SEM retentativa local; continuacao e execucao OpenBot-side |
+| `validacao-funcional-individual-dez-agentes-aio-2026-12-15@91c373ad` | Executor errado: AG-21 recusou spec destinada ao Orca Bridge executor | **RETENTATIVA v2** (este ciclo): bump p/ `version: 2` + `execution_target: ORCA_LOCAL` (novo sha via dispatcher local; segue read-only) |
+| `distribuir-rotinas-diarias-dez-agentes-sem-sobreposicao-2026-12-15@7a991804` | Executor errado (idem), porem MUTANTE (criar rotinas no scheduler OpenBot) | AGUARDANDO confirmacao do owner sobre executar mutacao via executor local; NAO bumpado neste ciclo |
+| `execucao-direta-openbot-auditoria-funcional-dez-agentes-2026-12-15@b7cd06a7` | `OPENBOT_DIRECT` explicito; AG-21 recusou corretamente | SEM retentativa local; execucao somente no runtime/control plane OpenBot |
+| `continuidade-criacao-agentes-aio-reconciliacao-e-diretoria-executiva-2026-12-15@618fc576` | `OPENBOT_DIRECT` explicito; AG-21 recusou corretamente | SEM retentativa local; execucao somente no OpenBot |
+
+### S6 — Triagem Dependabot deste repo (2026-12-15)
+
+- Raiz **zero dependencias** (`dependencies`/`devDependencies` nulos): nenhum alerta no codigo executado da ponte.
+- Os 30 alertas abertos (22 high + 8 medium; `glob`, `minimatch`, `react-router`, `tar`) estao apenas nos lockfiles do snapshot vendorizado e congelado `.aiox-core/` (`.aiox-core/package-lock.json` e `.aiox-core/scripts/diagnostics/health-dashboard/package-lock.json`).
+- `.github/dependabot.yml` ja exclui o vendor propositalmente (atualizacao somente via sync do framework) e mantem raiz npm + github-actions semanais; **nenhum PR aberto** do Dependabot.
+- Decisao: NAO rodar `npm audit fix` no snapshot (quebraria a paridade da copia congelada AIOX 5.4.1); alertas permanecem visiveis como divida do proximo sync validado do framework. Reabrir triagem apos cada sync.
+
+### S2/S3/S4/S1 (feitos neste ciclo)
+
+- S2: parsers puros em `scripts/status-lib.mjs` usados por watcher/dispatcher/ops; cobertura em `test/status-lib.test.mjs` (41/41 testes).
+- S3: timeout do executor no Windows usa `taskkill /PID <pid> /T /F` (arvore inteira), nao so `child.kill()`.
+- S4: `ops-status.mjs` alerta somente em TRANSICAO (exit 2 uma vez; estado em `.bridge-ops-state.json` gitignored; `BRIDGE_OPS_NO_STATE=1` para corridas manuais).
+- S1: spec de teste read-only `ORCA_LOCAL` dedicada criada para validacao viva ponta a ponta do dispatcher (claim Git -> sessao executora free -> par results + STATUS no origin); resultado registrado na CHANGELOG/entry do ciclo quando concluir.
