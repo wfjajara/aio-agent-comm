@@ -1,0 +1,22 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "uaa-sec-06-execucao-integral-orca-2026-12-15",
+  "spec_path": "agents/specs/uaa-sec-06-execucao-integral-orca-2026-12-15.json",
+  "spec_sha": "c4b8d773f762579aa0a9399dbf63a33e44739d64",
+  "delivery_id": "polling-gpt-spec-watch-2026-12-15T12:01:00Z",
+  "status": "rejected_needs_approval",
+  "summary": "Rejeitada sem executar: spec mutante em outro repositorio (branches das PRs #45/#48/#49 de wfjajara/aio-digital-office) sem campo approved_by_ceo=true. Aprovacao especifica do CEO e necessaria para correcoes/push nessas branches; merge, main, secrets, visibilidade e historio ja estao fora do escopo da spec.",
+  "evidence": {
+    "claim": "results/claims/uaa-sec-06-execucao-integral-orca-2026-12-15-c4b8d773.json (producer=gpt-spec-watch)",
+    "approved_by_ceo_present": false,
+    "mutating_scope_outside_bridge": "correcoes e push nas branches das PRs #45/#48/#49 em wfjajara/aio-digital-office",
+    "executed": false,
+    "note": "Nenhuma leitura de secrets/tokens; nenhuma alteracao em PRs, main ou outro repo."
+  },
+  "artifacts": [
+    "results/uaa-sec-06-execucao-integral-orca-2026-12-15-c4b8d773.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-15T12:14:37Z",
+  "finished_at": "2026-12-15T12:15:20Z"
+}
