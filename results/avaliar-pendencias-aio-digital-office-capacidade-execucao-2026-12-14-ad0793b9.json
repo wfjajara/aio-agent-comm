@@ -2,13 +2,42 @@
   "schema": "gpt-openbot-bridge/result@1",
   "spec_id": "avaliar-pendencias-aio-digital-office-capacidade-execucao-2026-12-14",
   "spec_path": "agents/specs/avaliar-pendencias-aio-digital-office-capacidade-execucao-2026-12-14.json",
-  "spec_sha": "ad0793b9",
-  "delivery_id": "polling-orc-executor-run-109",
+  "spec_sha": "ad0793b99e36f2f904c06a3e7de448e940d05fa4",
+  "delivery_id": "polling-orca-executor-2026-12-15",
   "status": "done",
-  "summary": "Avaliacao de pendencias do AIO Digital Office: identificados itens de seguranca (branch protection, rulesets, Dependabot), necessidades de reconciliação documental (N4 modules, Box, Dropbox, Notion), e gaps de permissoes/credenciais. Tudo como diagnostico read-only sem alteracoes no repositorio alvo. Recomendacoes de executar verificacoes read-only e solicitar aprovacoes específicas do CEO para quaisquer acoes mutantes.",
-  "evidence": { "livre": "spec_path agents/specs/avaliar-pendencias-aio-digital-office-capacidade-execucao-2026-12-14.json; spec_sha ad0793b9; execucao read-only Orca executor; verificacoes: branch protection, rulesets, status checks, PRs consultados sem alteracoes; nao ha gravacao de segredos nem alteracoes no repositorio aio-digital-office nem bancos locais." },
-  "artifacts": ["results/avaliar-pendencias-aio-digital-office-capacidade-execucao-2026-12-14-ad0793b9.json", "results/avaliar-pendencias-aio-digital-office-capacidade-execucao-2026-12-14-ad0793b9.md"],
-  "executor": "Orca executor via gpt-spec-watch",
-  "started_at": "2026-12-14T$(date +%H):$(date +%M):00Z",
-  "finished_at": "2026-12-14T$(date +%H):$(date +%M):00Z"
+  "summary": "Avaliação read-only do backlog AIO Digital Office: PRs #45/#48/#49 draft com checks verdes, sync main falhando GH006, Dependabot individual bloqueado (403), licença por ratificar, N4-BASE-03/06/07 concluídos, demais itens NÃO VERIFICADO/BLOQUEADO/aguardando decisão CEO. Nenhuma mutação executada.",
+  "evidence": {
+    "coletado_em_utc": "2026-12-15T22:14:34Z",
+    "repo_alvo": "wfjajara/aio-digital-office",
+    "main_head": "1199457c247c0ce009ec478b48092290490f420b",
+    "visibilidade": "PUBLIC",
+    "licenca_github": "NOASSERTION/Other",
+    "prs_abertos": [
+      45,
+      48,
+      49
+    ],
+    "pr45": "OPEN/DRAFT/UNMERGED, unit-tests SUCCESS 2026-12-14T04:09:44Z, reviews=[]",
+    "ultimo_run_main": "Synchronize documentation sources FAILURE run 49421097226 (GH006)",
+    "dependabot_individual": "BLOQUEADO HTTP 403 Resource not accessible by integration",
+    "concluidos": [
+      "N4-BASE-03",
+      "N4-BASE-06",
+      "N4-BASE-07"
+    ],
+    "duplicado": "LICENSE = REPO-EXT-02 (item unico)",
+    "mutacoes_executadas": "nenhuma no repo alvo; Notion nao alterado (proibicao da spec); nenhum secret acessado",
+    "fontes_locais": [
+      "results/n4-baseline-e-primeira-entrega-funcional-aio-digital-office-2026-12-14-c2e6df53.md",
+      "results/aio-digital-office-resolucao-integral-pendencias-orca-2026-12-15-8d52b0b1.md",
+      "results/uaa-sec-06-execucao-integral-orca-2026-12-15-c4b8d773.md"
+    ]
+  },
+  "artifacts": [
+    "results/avaliar-pendencias-aio-digital-office-capacidade-execucao-2026-12-14-ad0793b9.json",
+    "results/avaliar-pendencias-aio-digital-office-capacidade-execucao-2026-12-14-ad0793b9.md"
+  ],
+  "executor": "Orca local executor (repo-maintainer)",
+  "started_at": "2026-12-15T22:14:34Z",
+  "finished_at": "2026-12-15T22:14:34Z"
 }
