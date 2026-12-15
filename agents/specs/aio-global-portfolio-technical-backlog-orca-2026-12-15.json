@@ -1,0 +1,56 @@
+{
+  "id": "aio-global-portfolio-technical-backlog-orca-2026-12-15",
+  "version": 1,
+  "created_at": "2026-12-15T18:30:00-04:00",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "execution_target": "ORCA_LOCAL",
+  "priority": "URGENTE",
+  "owner": "Orca Dev / OpenCode",
+  "purpose": "Executar a parte técnica das pendências abertas de TODOS os projetos e capacidades transversais do ecossistema AIO, usando os registros canônicos existentes como fonte. Não limitar o escopo ao AIO Digital Office.",
+  "request": {
+    "title": "AIO GLOBAL — inventário técnico, triagem e execução de pendências de todos os projetos e transversais",
+    "context": "Autorização explícita do CEO em 2026-12-15: ChatGPT resolve imediatamente a parte documental; toda parte técnica deve ser enviada ao Orca, que aciona o agente OpenCode para resolver as pendências. Esta spec é global e complementar à spec específica AIO Digital Office aio-do-separacao-documental-tecnica-orca-2026-12-15 (commit/blob existente). Ler primeiro results/STATUS.md e retornos existentes; não duplicar trabalho já concluído.",
+    "ceo_authorization": "APPROVED: auditorias técnicas read-only, inventários, diagnósticos, testes não destrutivos, scanners gratuitos, correções reversíveis em branches isoladas, commits rastreáveis, push somente em branches de trabalho e readback. Não autoriza merge em main, deploy/produção/publicação, alteração de visibilidade/permissões/secrets/tokens/branch protection, gastos, upgrades, serviços pagos, integrações externas, sincronizações externas, exclusões ou ações irreversíveis. Não usar Neon.",
+    "source_of_truth": [
+      "Notion: REGISTRO MESTRE DO ECOSSISTEMA AIO — AIO-ECOSYSTEM-MASTER-REGISTER-001 v1.1",
+      "Notion: AIO-GOV-PENDING-001 — Global Pending Approvals & Open Items Registry v1.0 e Deduplicated Backlog v1.1",
+      "Notion: AIO GLOBAL WORKSPACE — Índice Executivo Global v1.0",
+      "Notion: centros e páginas canônicas de cada projeto; registros de auditoria/checkpoints mais recentes",
+      "GitHub: repositórios e resultados/STATUS.md correspondentes"
+    ],
+    "work_instructions": [
+      "Executar primeiro descoberta e deduplicação técnica: ler fontes Notion e GitHub listadas; identificar todos os projetos, produtos, módulos, capacidades e transversais com pendências técnicas abertas; separar status atuais de registros históricos/stale.",
+      "Criar matriz técnica por item com projeto/frente, ID original preservado, natureza técnica, prioridade justificada, dependências, owner (ou A DEFINIR), status, evidência atual, lacuna, próxima ação e critério de conclusão.",
+      "Inspecionar os repositórios canônicos identificados para cada projeto. Não presumir que repositório não existe porque não aparece em uma listagem parcial; registrar limite de cobertura.",
+      "Executar em paralelo frentes independentes. Priorizar bloqueadores de segurança/dados, MVPs aprovados e dependências compartilhadas. Respeitar gates e decisões reservadas em cada projeto.",
+      "Para cada pendência técnica, executar o que estiver autorizado: inventário, diagnóstico, scanner gratuito, testes não destrutivos e correção reversível em branch isolada. Se a resolução exigir aprovação específica, credencial, acesso do usuário, gasto, mudança administrativa ou ação proibida, parar e registrar BLOCKED / AGUARDANDO APROVAÇÃO.",
+      "Não tratar trabalho documental como tarefa técnica. ChatGPT manterá os documentos institucionais e registros Notion; o executor deve produzir apenas evidências técnicas mínimas no repositório conforme contrato da bridge.",
+      "Projetos conhecidos a reconciliar incluem AIO Digital Office (M01–M14), HUMANOVA, AI Business Studio, Autonomous Genesis Network, AIO Money, AIO Prop Intelligence, AIO Prop Trade, BizCompass AI, Venture Builder, ORB/Second Brain, Visual Atlas e demais entidades do Registro Mestre. Essa lista é indicativa; a fonte é o Registro Mestre integral e não deve limitar a descoberta.",
+      "Transversais a avaliar: OpenBot/Orca/OpenCode/GitHub Bridge; segurança e risco; identidade/acesso/segredos; armazenamento e compartilhamento; proveniência e qualidade de dados; integração e contratos; CI/workflows/testes; observabilidade/continuidade/backup; conhecimento e recuperação; governança técnica; dependências de plataforma; maturidade/telemetria/indicadores.",
+      "Separar claramente projetos/ventures, produtos, módulos, processos, infraestrutura, capacidades e transversais. Não fundir contextos ou aplicar correção compartilhada sem análise de impacto."
+    ],
+    "execution_rules": {
+      "parallelism": "Executar frentes independentes em paralelo; avançar para a próxima pendência enquanto uma aguarda terceiro ou decisão.",
+      "permitted": "Read-only, análise, testes não destrutivos, scanners gratuitos, correções reversíveis em branches isoladas, commits e push somente em branches de trabalho, readback.",
+      "prohibited_without_separate_approval": "Merge/promoção main, deploy/produção/publicação, alteração de visibilidade/permissões/secrets/tokens/branch protection, exclusão/reescrita de histórico, sync externo, compra/upgrade/serviço pago, novas integrações, ações irreversíveis.",
+      "agents": "Orca deve acionar OpenCode pelo mecanismo operacional existente. Não criar/excluir/reconfigurar agentes nem reduzir capacidades/permissões.",
+      "documents": "Não criar ou editar páginas Notion, não reorganizar pastas/documentos, não alterar backlog institucional. Gerar retorno técnico mínimo em results/ e STATUS.md."
+    },
+    "deliverables": [
+      "Inventário global de cobertura: projetos/entidades encontrados, repositórios examinados, fontes examinadas, limites e lacunas.",
+      "Matriz técnica deduplicada com IDs originais, prioridades, status, dependências, responsáveis e critérios de conclusão.",
+      "Execução das correções técnicas autorizadas e reversíveis, em branches isoladas, com commits rastreáveis.",
+      "Saídas reais de testes/scanners/builds, comandos, ambiente, commit, exit code e links de runs.",
+      "Lista explícita do que ficou BLOCKED / AGUARDANDO TERCEIRO / AGUARDANDO APROVAÇÃO e motivo.",
+      "Retorno JSON + Markdown em results/ e linha append-only em results/STATUS.md, conforme return-contract.md.",
+      "Separar APPROVED, IMPLEMENTED, TESTED, VERIFIED e SYNCED; não declarar conclusão global sem evidência item a item."
+    ],
+    "completion_criteria": "Cobertura de todas as entidades do Registro Mestre com classificação explícita; cada pendência técnica aberta identificada e vinculada à fonte; execução de toda ação técnica dentro do escopo aprovado; todas as demais classificadas com bloqueio/razão/owner/próxima ação; evidências de testes e readback reais; nenhum gate proibido ultrapassado. Pendências documentais serão tratadas separadamente pelo ChatGPT.",
+    "reporting": {
+      "spec_id": "aio-global-portfolio-technical-backlog-orca-2026-12-15",
+      "return_path": "results/",
+      "status_index": "results/STATUS.md"
+    }
+  }
+}
