@@ -1,0 +1,19 @@
+{
+  "id": "ping-local-dispatcher-s1-2026-12-15",
+  "version": 1,
+  "created_at": "2026-12-15T09:00:00-03:00",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "approval_source": "Autorizacao explicita do usuario em 2026-12-15 ('Aplicar todas sugestao autorizado aprovado acao imediata') para a sugestao S1 da revisao pos-ADR-0001..0007: validacao viva ponta a ponta do dispatcher local com spec de teste read-only dedicada.",
+  "purpose": "Teste vivo S1 do caminho completo do dispatcher local fallback: claim ledger Git (ADR-0001) -> sessao executora opencode run (modelo free padronizado) -> par results + linha STATUS via helper (ADR-0002) commitado e pushed em origin/main. Tarefa trivial e somente leitura.",
+  "execution_target": "ORCA_LOCAL",
+  "mode": "read_only",
+  "request": {
+    "task": "Leia results/STATUS.md no clone executor e responda: (1) quantos pares unicos (spec_path, spec_sha8) estao indexados; (2) qual e a ultima linha do STATUS (spec_id, status, finished_at); (3) confirme que o arquivo results/claims/ping-local-dispatcher-s1-2026-12-15-<spec_sha8>.json existe neste clone (claim ja pushed pelo dispatcher antes da sessao). Nao execute nenhuma outra tarefa.",
+    "constraints": [
+      "Somente leitura alem do par de resultado exigido pelo contrato (results/<basename>-<spec_sha8>.json/.md) e da linha de STATUS via scripts/append-status.mjs.",
+      "Nunca editar linhas existentes do STATUS; nunca push --force; nunca criar branch.",
+      "Nenhum segredo, token ou conteudo de .env no resultado ou na conversa."
+    ]
+  }
+}
