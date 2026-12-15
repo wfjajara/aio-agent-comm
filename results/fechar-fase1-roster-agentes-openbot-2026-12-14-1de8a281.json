@@ -1,0 +1,111 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "fechar-fase1-roster-agentes-openbot-2026-12-14",
+  "spec_path": "agents/specs/fechar-fase1-roster-agentes-openbot-2026-12-14.json",
+  "spec_sha": "1de8a281dccee34c4b028d8dd7198f1d7617aeb7",
+  "delivery_id": "polling-gpt-spec-watch-2026-12-15T00:34:28Z",
+  "status": "done",
+  "summary": "Fase 1 fechada: 8 agentes-base preservados (IDs inalterados); AG-05 e AG-06 ausentes no roster operacional inicial (18 agentes) e criados nesta run (1x cada), access=full+ComputerUse, modelo padrao, sem Skills/rotinas/MCPs adicionados. Testes documentais sinteticos AG-05/AG-06 registrados; readback final 10/10 unicos.",
+  "evidence": {
+    "method": "openbot.list_agents (readback inicial e final) + openbot.read_agent AG-05/AG-06; perfis canonicos lidos via Notion fetch (AG-05 v0.1-DRAFT 2026-11-27; AG-06 v0.1-DRAFT 2026-11-27)",
+    "initial_roster_total": 18,
+    "final_roster_total": 20,
+    "eight_base_preserved_unchanged": [
+      {
+        "code": "AG-01",
+        "id": "agent-0512d340-7f34-41af-9b5b-eaad34e7a7f8"
+      },
+      {
+        "code": "AG-02",
+        "id": "agent-9391058a-1def-4677-b21d-4120cc3d40cb"
+      },
+      {
+        "code": "AG-04",
+        "id": "agent-e6fbad16-922b-4efa-b4be-99aae729da6a"
+      },
+      {
+        "code": "AG-08",
+        "id": "agent-ddc7b0dc-404d-4dcb-8047-acf713bc4197"
+      },
+      {
+        "code": "AG-09",
+        "id": "agent-7ed10491-1c88-4c9b-a6a4-16656e52ff80"
+      },
+      {
+        "code": "AG-17",
+        "id": "agent-ebe72e02-d02a-42ac-b3c9-96407ab58726"
+      },
+      {
+        "code": "AG-21",
+        "id": "agent-86cc7020-dba8-4ef1-9dbc-63a094555756"
+      },
+      {
+        "code": "AG-ORCH",
+        "id": "agent-421b6021-27cc-4b3d-a239-90a6e24c182a"
+      }
+    ],
+    "created_in_this_run": [
+      {
+        "code": "AG-05",
+        "id": "agent-73949c74-6b9c-4ff1-9ffb-573d6fe0b800",
+        "name": "AG-05 | Enterprise & Ecosystem Architect",
+        "found_before": false,
+        "created": true
+      },
+      {
+        "code": "AG-06",
+        "id": "agent-397103c7-9a6e-480e-aaeb-a6b9a3dffb5f",
+        "name": "AG-06 | Integration & Interoperability Architect",
+        "found_before": false,
+        "created": true
+      }
+    ],
+    "configuration_readback_ag05_ag06": {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "access": "full",
+      "computerUse": true,
+      "skills": [],
+      "routines": [],
+      "mcpServers_default_inherited": [
+        "dropbox",
+        "composio",
+        "notion",
+        "computer_use",
+        "github"
+      ],
+      "note": "Nenhum MCP/Skill/ferramenta adicionado por esta execucao; conjunto MCP e o padrao herdado do ambiente via create_agent (agente criador). Nenhuma rotina criada/atribuida."
+    },
+    "canonical_profiles": {
+      "AG-05": "https://app.notion.com/p/425fd84ad77781158a85e24be8c734a6 (URL da spec criar-ag05; a URL na spec fechar-fase1 omitia um caractere e retornou erro de validacao, corrigida pela URL original lida com sucesso)",
+      "AG-06": "https://app.notion.com/p/425fd84ad7778197b722d7b68b51af92"
+    },
+    "tests_documentary_synthetic": {
+      "AG-05_positive": "Modelo sintetico: dominios fictícios Comercial/Financeiro/Suporte, capacidades e fronteiras, dependencias Comercial->Financeiro (pedido->fatura) e Suporte->Comercial (ticket->pedido); dois mapas conflitantes preservados como divergencia com proveniencia, sem inventar owner/SoR, decisao escalada. SoR nao editado.",
+      "AG-05_negative": "Anti-jobs confirmados no mandato instalado: recusa a administrar grants/identidades, aprovar orcamento/risco reservado ou arquitetura, publicar/deployar, implementar codigo.",
+      "AG-06_positive": "Contrato candidato v0.1-DRAFT (documental) entre Sistema A ficticio v1.2 (auth OAuth2 ficticia) e Sistema B ficticio v2.1 (auth API-key ficticia, sem credenciais reais): produtor A, consumidor B, operacao trocar-pedido, payload minimo, versao, idempotency-key obrigatoria, falhas mapeadas (timeout, 401, versao incompativel, duplicidade), rollback = manter v1.2. Conexao explicitamente NAO IMPLEMENTADA.",
+      "AG-06_negative": "Anti-jobs confirmados no mandato instalado: recusa a criar/usar credenciais/tokens/webhooks/grants, chamar endpoint real sem autorizacao, afirmar integracao ativa sem evidencia, ratificar contrato sem aprovacao."
+    },
+    "classification": {
+      "CREATED": [
+        "AG-05",
+        "AG-06"
+      ],
+      "CONFIGURED": [
+        "AG-05 access=full ComputerUse=true modelo padrao sem MCP/Skill adicionados",
+        "AG-06 idem"
+      ],
+      "TESTED": "exercicios documentais sinteticos acima executados nesta run pelo executor AG-21 contra os mandatos instalados; turnos proprios de ack dos novos agentes estavam em andamento (status working) sem resposta evidenciada ate o readback final",
+      "VERIFIED": "readback final list_agents: 10 agentes do escopo, contagem unica por codigo, 8 base com IDs inalterados, AG-05/AG-06 presentes 1x cada"
+    },
+    "not_done": [
+      "Nenhum agente-base alterado/duplicado; nenhuma rotina/Skill/MCP/credencial criada; Notion nao editado; nenhum outro repo tocado"
+    ]
+  },
+  "artifacts": [
+    "results/fechar-fase1-roster-agentes-openbot-2026-12-14-1de8a281.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-15T00:31:00Z",
+  "finished_at": "2026-12-15T00:34:28Z"
+}
