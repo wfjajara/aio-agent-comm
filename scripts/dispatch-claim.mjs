@@ -21,8 +21,8 @@
 //
 //   node scripts/dispatch-claim.mjs [--dry-run]
 //
-// Model: $BRIDGE_DISPATCH_MODEL or openrouter/openrouter/free. Any model
-// whose id does not contain "free" is refused (free-only policy).
+// Model: standardized exact "openrouter/openrouter/free" for all
+// automations/sessions (free-only). Env override attempts are refused.
 import { spawn } from "node:child_process";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -31,15 +31,18 @@ import { fileURLToPath } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dryRun = process.argv.includes("--dry-run");
-const MODEL = process.env.BRIDGE_DISPATCH_MODEL || "openrouter/openrouter/free";
+// Standardized free-only policy: EVERY automation/session uses this exact
+// free model. Not parameterizable via env (prevents drift to a paid model
+// or to the opencode/*-free pool, whose quota was exhausted on 2026-12-15).
+const MODEL = "openrouter/openrouter/free";
 const MIN_PENDING_AGE_MS = 30 * 60 * 1000;
 const STALE_RUNNING_MS = 2 * 60 * 60 * 1000;
 const MAX_RUN_MS = 90 * 60 * 1000;
 const MAX_ATTEMPTS = 5;
 const statePath = path.join(root, ".bridge-dispatch-state.json");
 
-if (!/free/i.test(MODEL)) {
-  console.error(`BRIDGE_DISPATCH refused: model "${MODEL}" is not a free model (free-only policy)`);
+if (process.env.BRIDGE_DISPATCH_MODEL && process.env.BRIDGE_DISPATCH_MODEL !== MODEL) {
+  console.error(`BRIDGE_DISPATCH refused: model "${process.env.BRIDGE_DISPATCH_MODEL}" != standardized "${MODEL}"`);
   process.exit(2);
 }
 
