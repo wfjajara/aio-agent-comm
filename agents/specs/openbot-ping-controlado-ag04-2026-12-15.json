@@ -1,0 +1,40 @@
+{
+  "id": "openbot-ping-controlado-ag04-2026-12-15",
+  "version": 1,
+  "created_at": "2026-12-15",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "approval_source": "Autorização explícita do CEO nesta conversa para um único ping sintético ao AG-04, sem qualquer outra alteração.",
+  "execution_target": "ORCA_LOCAL",
+  "purpose": "Executar e comprovar um único envio de mensagem nativo ao AG-04 pelo runtime OpenBot, usando openbot.send_message.",
+  "references": {
+    "previous_spec": "agents/specs/openbot-identificar-mecanismo-nativo-turno-agente-e-validar-dispatch-2026-12-15.json",
+    "previous_result_json": "results/openbot-identificar-mecanismo-nativo-turno-agente-e-validar-dispatch-2026-12-15-d7220461.json",
+    "previous_result_md": "results/openbot-identificar-mecanismo-nativo-turno-agente-e-validar-dispatch-2026-12-15-d7220461.md",
+    "status": "results/STATUS.md"
+  },
+  "request": {
+    "title": "Ping sintético único ao AG-04 via API nativa OpenBot",
+    "task": "Leia primeiro results/STATUS.md e o resultado de diagnóstico referenciado. No ambiente local já existente do OpenBot, execute EXATAMENTE um único teste sintético de mensagem ao agente AG-04, ID agent-e6fbad16-922b-4efa-b4be-99aae729da6a, usando o mecanismo nativo documentado openbot.send_message. Mensagem: 'PING DE HOMOLOGAÇÃO AIO — responda somente com: PONG | AG-04 | <seu agent_id> | <timestamp UTC>'. Use openbot.list_agents somente para confirmar que o ID corresponde ao AG-04 e está ready; não envie se o ID/estado divergir. Capture a resposta real do próprio agente, agent_id, timestamp UTC, identificador retornado pela chamada (request/message/delivery ID, conforme disponível) e qualquer run/turn ID exposto pelo runtime. Se a resposta for assíncrona, aguarde/consulte apenas o mecanismo nativo documentado para coletar o resultado; não reenvie a mensagem. Não use Orca, OpenCode ou AG-21 para responder, simular ou produzir o PONG. Não altere configuração, dispatcher, agentes, permissões, access=full, credenciais, modelos, provedores, Skills/MCPs, ferramentas, watch/hook, rede ou qualquer outro componente. Se a API não estiver acessível ou houver divergência, pare sem tentar alternativa e registre o erro exato.",
+    "allowed_mutations": [
+      "Um único envio de mensagem sintética ao AG-04 pelo mecanismo nativo OpenBot.",
+      "Consulta read-only do estado do agente e da resposta correlacionada.",
+      "Relatório de resultado no contrato existente results/ e atualização append-only de results/STATUS.md."
+    ],
+    "prohibited": [
+      "Não enviar mais de uma mensagem.",
+      "Não permitir que Orca/OpenCode/AG-21 simule ou execute o turno do AG-04.",
+      "Não alterar configuração, dispatcher, agentes, permissões, access=full, credenciais, modelos, provedores, Skills/MCPs, ferramentas, gpt-spec-watch ou gpt-spec-hook.",
+      "Não criar endpoints, integrações, rotinas agendadas, serviços, custos, deploy ou mudanças de rede.",
+      "Não ler, imprimir, copiar ou alterar secrets/tokens."
+    ],
+    "acceptance_criteria": [
+      "Confirmação read-only de que o ID informado corresponde ao AG-04 e está ready antes do envio.",
+      "Evidência de exatamente uma chamada nativa openbot.send_message.",
+      "Resposta PONG originada do próprio agente AG-04, correlacionada ao envio; não basta ACK/receipt HTTP.",
+      "Captura dos IDs e timestamps disponíveis, ou registro explícito dos campos que o runtime não fornece.",
+      "Nenhuma alteração adicional e nenhuma simulação pelo Orca/AG-21."
+    ]
+  },
+  "restriction": "Execução limitada ao ping único aprovado. Não é autorização para alterar o runtime nem para executar qualquer tarefa de domínio."
+}
