@@ -1,0 +1,24 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "openbot-ping-controlado-ag04-2026-12-15",
+  "spec_path": "agents/specs/openbot-ping-controlado-ag04-2026-12-15.json",
+  "spec_sha": "2cfd7138ebd6104f7a8b92e5a9fdead82ddb75be",
+  "delivery_id": "polling-gpt-spec-watch-2026-12-15T14:58:00Z",
+  "status": "done",
+  "summary": "Ping sintetico unico via openbot.send_message ao AG-04 executado e respondido pelo proprio agente: PONG | AG-04 | agent-e6fbad16-922b-4efa-b4be-99aae729da6a | 2026-12-15T14:58:54Z. Sem reenvio, sem simulacao por Orca/OpenCode/AG-21 e sem alteracao de configuracao.",
+  "evidence": {
+    "livre": "openbot.list_agents confirmou AG-04 agent-e6fbad16-922b-4efa-b4be-99aae729da6a ready antes do envio. Exatamente uma chamada openbot.send_message: message f7e35810-002c-4da5-9baa-19bd1c8212ab, delivery 3bcee09d-d229-493e-8559-7af2184c7d queued. Resposta assincrona do proprio AG-04 recebida em turno posterior, message de reply 808b82f3-b606-4ca5-90ab-f3ad42086e0a replying to f7e35810-002c-4da5-9baa-19bd1c8212ab: 'PONG | AG-04 | agent-e6fbad16-922b-4efa-b4be-99aae729da6a | 2026-12-15T14:58:54Z' (evidencia do agente: bash date -u retornou o mesmo timestamp). Run/turn ID sincrono nao exposto pela chamada assincrona; nao reenviado. Claim results/claims/openbot-ping-controlado-ag04-2026-12-15-2cfd7138.json (claimed_at 2026-12-15T14:58:37.019Z).",
+    "pong": "PONG | AG-04 | agent-e6fbad16-922b-4efa-b4be-99aae729da6a | 2026-12-15T14:58:54Z",
+    "target_agent_id": "agent-e6fbad16-922b-4efa-b4be-99aae729da6a",
+    "send_message_id": "f7e35810-002c-4da5-9baa-19bd1c8212ab",
+    "delivery_id_send": "3bcee09d-d229-493e-8559-7af2184c7d",
+    "reply_message_id": "808b82f3-b606-4ca5-90ab-f3ad42086e0a",
+    "run_turn_id": "nao exposto pelo runtime na chamada assincrona"
+  },
+  "artifacts": [
+    "results/openbot-ping-controlado-ag04-2026-12-15-2cfd7138.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-15T14:58:37Z",
+  "finished_at": "2026-12-15T14:59:37Z"
+}
