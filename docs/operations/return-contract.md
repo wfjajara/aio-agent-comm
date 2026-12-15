@@ -92,6 +92,17 @@ Os 6 results pre-v1 (2026-12-01) estao semeados no STATUS como evidencia e
 nao sao reescritos. O gate local (`scripts/verify.mjs`) confere: todo
 `results/*.json` parseia e todo nome de arquivo de result aparece no STATUS.
 
+## Retentativa (par com status `failed`)
+
+- Um par (spec_path, spec_sha8) com `failed` no STATUS **nunca** volta a
+  pendencia por si so, e nem o resultado nem a linha sao reescritos
+  (append-only; o helper recusa par duplicado).
+- Para retentar: um commit NOVO tocando a spec (ex.: bump de
+  `version`/metadata) gera um novo sha — e o novo par entra como
+  pendente normalmente (claim via `claim-spec.mjs`).
+- O painel `scripts/ops-status.mjs` lista os pares `failed` dos ultimos
+  7 dias (exit 2 = alerta); fora dessa janela, consultar o STATUS.
+
 ## Apendice — instrucao pronta para a rotina `gpt-spec-watch`
 
 Cole o bloco abaixo no campo de instrucao da rotina no OpenBot e ative a

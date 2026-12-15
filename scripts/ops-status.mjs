@@ -72,7 +72,7 @@ for (const line of (gitOk(["log", "--pretty=format:%H|%ct", "--name-only", "orig
 }
 const openbotSet = new Set();
 {
-  const r = spawnSync("git", ["grep", "-l", "OPENBOT_DIRECT", "origin/main", "--", "agents/specs"], {
+  const r = spawnSync("git", ["grep", "-l", "execution_target.*OPENBOT_DIRECT", "origin/main", "--", "agents/specs"], {
     cwd: root,
     encoding: "utf8",
     timeout: 60000,
@@ -147,8 +147,10 @@ for (const [key, rec] of pairStatuses) {
   }
 }
 
+const originMainShort = (gitOk(["rev-parse", "--short", "origin/main"]) || "").trim() || "-";
 const panel = {
   generatedAt: new Date().toISOString(),
+  originMain: originMainShort,
   queues: { orca_local: queues.orca_local, openbot_direct: queues.openbot_direct },
   indexedPairs: pairStatuses.size,
   failedPairs,
@@ -160,7 +162,7 @@ const panel = {
 if (asJson) {
   console.log(JSON.stringify(panel, null, 2));
 } else {
-  console.log("BRIDGE_OPS generated_at=" + panel.generatedAt);
+  console.log("BRIDGE_OPS generated_at=" + panel.generatedAt + " origin_main=" + originMainShort);
   console.log(`  queue_orca_local=${queues.orca_local.length} queue_openbot_direct=${queues.openbot_direct.length} indexed_pairs=${pairStatuses.size} failed_pairs=${failedPairs.length} opencode_processes=${procCount ?? "-"}`);
   for (const q of ["orca_local", "openbot_direct"]) {
     for (const it of queues[q]) console.log(`  pending[${q}]: ${it.specPath}@${it.sha8} age=${it.ageMin}min`);

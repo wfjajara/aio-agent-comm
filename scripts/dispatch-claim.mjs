@@ -149,7 +149,20 @@ function ensureExecutorClone() {
       execFileSync("git", ["clone", "--quiet", url, EXECUTOR_DIR], opts);
     } else {
       execFileSync("git", ["fetch", "--quiet", "origin", "main"], { cwd: EXECUTOR_DIR, ...opts });
-      execFileSync("git", ["pull", "--ff-only", "--quiet", "origin", "main"], { cwd: EXECUTOR_DIR, ...opts });
+      try {
+        execFileSync("git", ["pull", "--ff-only", "--quiet", "origin", "main"], { cwd: EXECUTOR_DIR, ...opts });
+      } catch (pullErr) {
+        // Diverged executor (e.g. orphan claim commit from a lost push
+        // race): ff-only would fail forever. The executor clone is
+        // machine-owned (ADR-0006) — reset it, but ONLY when every dirty
+        // path is under results/ (never discard other work).
+        const porcelain = execFileSync("git", ["status", "--porcelain"], { cwd: EXECUTOR_DIR, encoding: "utf8", timeout: 60000, stdio: ["ignore", "pipe", "pipe"] });
+        const dirtyPaths = porcelain.split(/\r?\n/).filter(Boolean).map((l) => l.slice(3).trim().split(" -> ").pop());
+        const onlyResults = dirtyPaths.every((p) => p.startsWith("results/"));
+        if (!onlyResults) throw pullErr;
+        execFileSync("git", ["reset", "--hard", "--quiet", "origin/main"], { cwd: EXECUTOR_DIR, ...opts });
+        execFileSync("git", ["clean", "-fd", "--quiet", "--", "results"], { cwd: EXECUTOR_DIR, ...opts });
+      }
     }
     return { ok: true };
   } catch (e) {
@@ -309,12 +322,15 @@ console.log(`${summary()} claiming ${pick.key} spec_id=${pick.item.specId} attem
 
 const { exitCode, output } = await runExecutor(pick.item);
 
-// Re-check STATUS (origin after fetch; local file covers unpushed commits).
+// Re-check STATUS (origin after fetch; executor-clone file covers
+// unpushed commits). NEVER throw here: a crash after execution would
+// strand the claim in "running" for the stale window (review 2026-12-15).
 let outcome;
 try { git(["fetch", "--quiet", "origin", "main"]); } catch {}
-const originDone = parseDoneKeys(originStatusText());
+let originDone = new Set();
+try { originDone = parseDoneKeys(originStatusText()); } catch {}
 let localDone = false;
-try { localDone = parseDoneKeys(fs.readFileSync(path.join(root, "results/STATUS.md"), "utf8")).has(pick.key); } catch {}
+try { localDone = parseDoneKeys(fs.readFileSync(path.join(EXECUTOR_DIR, "results/STATUS.md"), "utf8")).has(pick.key); } catch {}
 if (originDone.has(pick.key)) {
   outcome = "done";
   state.claims[pick.key] = { ...state.claims[pick.key], status: "done", finishedAt: new Date().toISOString() };

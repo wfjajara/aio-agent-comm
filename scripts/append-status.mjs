@@ -78,6 +78,15 @@ try {
   specId = spec.spec_id || spec.id || specId;
 } catch {}
 
+if (/[|\r\n]/.test(files)) {
+  fail(2, "--files must not contain '|' or newlines (it becomes a STATUS pipe-table cell)");
+}
+const finishedAtArg = argVal("--finished-at") || "";
+if (/[|\r\n]/.test(finishedAtArg)) {
+  fail(2, "--finished-at must not contain '|' or newlines");
+}
+specId = String(specId).replace(/[|\r\n]+/g, "-");
+
 const statusText = fs.existsSync(statusPath) ? fs.readFileSync(statusPath, "utf8") : "";
 const clean = statusText.replace(/\0/g, "");
 const pairRe = new RegExp(
@@ -86,8 +95,19 @@ const pairRe = new RegExp(
 if (pairRe.test(clean)) {
   fail(3, `duplicate pair already in STATUS: ${specPath}@${sha8}`);
 }
+// Also refuse pairs already on origin/main: a stale local STATUS must not
+// re-add a row another producer already pushed (review 2026-12-15).
+try {
+  const originClean = git(["show", "origin/main:results/STATUS.md"]).replace(/\0/g, "");
+  if (pairRe.test(originClean)) {
+    fail(3, `duplicate pair already in origin/main STATUS: ${specPath}@${sha8}`);
+  }
+} catch {
+  // origin/main ref unavailable locally: local check above already ran.
+  // (fail(3) above exits the process directly, so it never lands here.)
+}
 
-const finishedAt = argVal("--finished-at") || new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+const finishedAt = finishedAtArg || new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
 const row = `| ${specId} | ${specPath} | ${sha8} | ${status} | ${files} | ${finishedAt} |`;
 if (dryRun) {
   console.log(`APPEND_STATUS dry-run ok row=${row}`);

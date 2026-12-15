@@ -54,6 +54,10 @@ if (!specPath || !/^agents\/specs\/[\w.\-]+\.json$/.test(specPath)) {
 if (updateStatus !== null && !["done", "abandoned"].includes(updateStatus)) {
   fail(2, "--status must be done|abandoned when given");
 }
+// producer is recorded in a PUBLIC repo file: pin its shape.
+if (!/^[\w.\- ]{1,64}$/.test(producer)) {
+  fail(2, "--producer must match /^[\\w.\\- ]{1,64}$/ (recorded publicly in the claim file)");
+}
 
 if (!dryRun) git(["fetch", "--quiet", "origin", "main"]);
 // --spec-sha is a test override (producers omit it; sha then comes from git).
@@ -72,9 +76,7 @@ const key = `${specPath}@${sha8}`;
 // Already done? (STATUS pair present => result already recorded.)
 let statusText = "";
 try {
-  statusText = dryRun
-    ? git(["show", "origin/main:results/STATUS.md"])
-    : git(["show", "origin/main:results/STATUS.md"]);
+  statusText = git(["show", "origin/main:results/STATUS.md"]);
 } catch {}
 const cleanStatus = statusText.replace(/\0/g, "");
 const pairRe = new RegExp(`${specPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*[,|]\\s*${sha8}(?![0-9a-f])`);
@@ -120,6 +122,15 @@ if (dryRun) {
 fs.mkdirSync(path.dirname(claimAbs), { recursive: true });
 fs.writeFileSync(claimAbs, JSON.stringify(claim, null, 2) + "\n", "utf8");
 git(["add", "--", claimRel]);
+if (!(gitOk(["diff", "--cached", "--name-only"]) || "").trim()) {
+  // Nothing staged: identical claim already local (same-second retry) or
+  // an orphan from a failed push. Never crash on an empty commit.
+  if (!updateStatus) {
+    fail(4, `claim file unchanged locally for ${key} (orphan or same-second retry); reset the executor clone to origin/main`);
+  }
+  console.log(`CLAIM_SPEC ok ${claim.status} ${key} producer=${claim.producer} file=${claimRel} (already up to date)`);
+  process.exit(0);
+}
 git(["commit", "--quiet", "-m", `chore(claims): ${basename} ${sha8} ${claim.status}`]);
 
 function tryPush() {
@@ -134,6 +145,9 @@ if (!tryPush()) {
   gitOk(["fetch", "--quiet", "origin", "main"]);
   const winner = readOriginClaim();
   if (winner && !updateStatus) {
+    // Discard our orphan claim commit: keeping it would diverge the
+    // executor clone and break every future ff-only sync (review bug).
+    gitOk(["reset", "--hard", "--quiet", "origin/main"]);
     fail(4, `already-claimed ${key} by=${winner.producer} status=${winner.status} at=${winner.claimed_at || winner.updated_at} (push race lost)`);
   }
   gitOk(["pull", "--rebase", "--quiet", "origin", "main"]);

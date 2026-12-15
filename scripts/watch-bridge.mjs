@@ -63,7 +63,18 @@ function appendLog(lines) {
 
 if (!dryRun) git(["fetch", "--quiet", "origin", "main"]);
 
-const statusText = git(["show", "origin/main:results/STATUS.md"]);
+// Dry-run on a never-fetched clone has no origin/main ref: fall back to
+// HEAD so --dry-run stays usable offline (review 2026-12-15).
+const REF = (() => {
+  try {
+    git(["rev-parse", "--verify", "--quiet", "origin/main"]);
+    return "origin/main";
+  } catch {
+    return "HEAD";
+  }
+})();
+
+const statusText = git(["show", `${REF}:results/STATUS.md`]);
 const rows = [];
 for (const line of statusText.split(/\r?\n/)) {
   const m = line.match(/^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/);
@@ -85,7 +96,7 @@ for (const m of statusText.replace(/\0/g, "").matchAll(/(agents\/specs\/[A-Za-z0
   doneKeys.add(`${m[1]}@${m[2]}`);
 }
 
-const specPaths = git(["ls-tree", "-r", "--name-only", "origin/main", "agents/specs"])
+const specPaths = git(["ls-tree", "-r", "--name-only", REF, "agents/specs"])
   .split(/\r?\n/)
   .filter((p) => p.endsWith(".json"))
   .sort();
@@ -97,7 +108,7 @@ const specPaths = git(["ls-tree", "-r", "--name-only", "origin/main", "agents/sp
 // reconciliation/notification only (ADR-0006).
 const specSha = new Map();
 let curSha = null;
-for (const line of git(["log", "--pretty=format:%H", "--name-only", "origin/main", "--", "agents/specs"]).split(/\r?\n/)) {
+for (const line of git(["log", "--pretty=format:%H", "--name-only", REF, "--", "agents/specs"]).split(/\r?\n/)) {
   const t = line.trim();
   if (/^[0-9a-f]{40}$/.test(t)) {
     curSha = t;

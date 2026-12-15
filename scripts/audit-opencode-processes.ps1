@@ -34,6 +34,11 @@ $all = Get-CimInstance Win32_Process -Filter "Name='opencode.exe'"
 if (-not $all) { Write-Host "AUDIT_OPCODE no opencode processes"; exit 0 }
 
 $svcParent = ($all | Where-Object { $_.ProcessId -eq $svcPid }).ParentProcessId
+if ($KillIdle -and -not $svcPid) {
+  # Without the service pid we cannot protect its tree: refuse to kill.
+  Write-Host "AUDIT_OPENCODE ABORT: service pid unknown (opencode api get /api/info failed); refusing -KillIdle without service protection"
+  exit 2
+}
 $chain = @(); $p = $PID
 while ($p -and $p -ne 0) {
   $chain += $p
@@ -71,6 +76,14 @@ foreach ($root in $roots) {
     if ($age -gt $maxAge) { $maxAge = $age }
   }
   $bad = @($tree | Where-Object { $protected -contains $_ })
+  # Belt-and-suspenders: a non-stdio `serve` (background service shape)
+  # is protected even if pid-based protection missed it (review bug).
+  $hasServe = $false
+  foreach ($pidTree in $tree) {
+    $cl = ($all | Where-Object { $_.ProcessId -eq $pidTree }).CommandLine
+    if ($cl -match '\bserve\b' -and $cl -notmatch '--stdio') { $hasServe = $true }
+  }
+  if ($hasServe -and $bad.Count -eq 0) { $bad = @('serve-cmd') }
   $rootCmd = $root.CommandLine; if ($rootCmd.Length -gt 90) { $rootCmd = $rootCmd.Substring(0, 90) + '...' }
   $idle = ($delta -lt 0.5 -and $maxAge -ge $MinAgeMinutes -and $bad.Count -eq 0)
   $flag = if ($bad.Count -gt 0) { 'PROTECTED' } elseif ($idle) { 'IDLE-CANDIDATE' } else { 'active/recent' }
@@ -84,5 +97,12 @@ foreach ($root in $roots) {
 if ($KillIdle) {
   Start-Sleep -Seconds 2
   Write-Host "AUDIT_OPENCODE killed_trees=$killed remaining_opencode=$((Get-Process opencode -ErrorAction SilentlyContinue).Count)"
-  Write-Host "service_status=$(opencode service status 2>&1)"
+  # `opencode service status` reported stale 'stopped' while the daemon
+  # was alive (2026-12-15): the API pid is the ground truth.
+  $alive = $false
+  try {
+    $info2 = opencode api get /api/info 2>$null | ConvertFrom-Json
+    $alive = [bool](Get-Process -Id $info2.pid -ErrorAction SilentlyContinue)
+  } catch {}
+  Write-Host "service_api_pid_alive=$alive"
 }

@@ -14,6 +14,10 @@ Nao coloque fixtures neste diretorio sem querer entrega — a fixture
   timestamp (`created_at` ou `createdAt`). Gaps legados allowlisted no
   `verify.mjs` viram WARN, nao FAIL (`diagnostico-ag21-2026-11-30.json`,
   `teste-recusa-fora-escopo-ag21-2026-11-30.json`).
+- `execution_target` (ADR-0001, obrigatorio em specs novas desde 2026-12-15):
+  `ORCA_LOCAL` (roteamento local padrao) ou `OPENBOT_DIRECT` (somente o
+  OpenBot executa; o dispatcher local nunca clama). Specs legadas sem o
+  campo equivalem a `ORCA_LOCAL` (WARN allowlisted no gate).
 - Propriedades adicionais sao permitidas (schema aditivo); sem enum de
   `status` nem formato de data impostos (drift legado conhecido).
 
