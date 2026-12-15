@@ -1,0 +1,83 @@
+{
+  "id": "continuidade-criacao-agentes-aio-reconciliacao-e-diretoria-executiva-2026-12-15",
+  "version": 1,
+  "created_at": "2026-12-15T20:00:00-04:00",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "approval_source": "Autorização explícita do CEO nesta conversa para continuar a criação dos agentes; autorização permanente para solicitar diretamente ao OpenBot levantamentos, reconciliações, diagnósticos e documentação.",
+  "purpose": "Dar continuidade ao programa de criação/evolução dos agentes AIO sem duplicar trabalhos pendentes, reconciliando os resultados existentes e preparando o pacote executivo necessário à próxima etapa de materialização.",
+  "execution_target": "OPENBOT_DIRECT",
+  "mode": "read_only",
+  "scope": {
+    "project": "AIO Digital Office",
+    "front": "Agent Ecosystem & Multiplatform Operations",
+    "operational_agents": [
+      "AG-01",
+      "AG-02",
+      "AG-04",
+      "AG-05",
+      "AG-06",
+      "AG-08",
+      "AG-09",
+      "AG-17",
+      "AG-21",
+      "AG-ORCH"
+    ],
+    "executive_roles": [
+      "CEO",
+      "CTO",
+      "COO",
+      "CFO",
+      "CMO",
+      "CPO"
+    ],
+    "existing_requests": [
+      "agents/specs/execucao-direta-openbot-auditoria-funcional-dez-agentes-2026-12-15.json",
+      "agents/specs/distribuir-rotinas-diarias-dez-agentes-sem-sobreposicao-2026-12-15.json",
+      "agents/specs/estado-atual-e-proxima-fase-criacao-agentes-aio-2026-12-15.json"
+    ],
+    "canonical_sources": [
+      "Notion: AIO_HUB_AGENT_ORGANIZATION_v3.0",
+      "Notion: AIO-AGENT-REGISTRY-001",
+      "Notion: AIO-ORG-BASE-001",
+      "Notion: ARQ-001",
+      "Notion: AIO-OPS-CONTRACT-001",
+      "Notion: AG-02 Chief of Staff profile",
+      "Notion: AG-12 Engineering Director profile",
+      "Notion: AG-20 Financial & Resource Intelligence profile",
+      "Notion: AG-14 Product & Experience Architect profile",
+      "Notion: existing individual profiles and current OpenBot roster"
+    ],
+    "instructions": [
+      "Execute diretamente pelo runtime/control plane do OpenBot. Não usar Orca local, Bridge executor, AG-21 nem executor externo como substituto.",
+      "Primeiro consulte os estados e resultados efetivos das três solicitações existentes acima. Não repetir testes, auditorias, leituras ou distribuição de rotinas já executados; apenas consolidar status, evidências, bloqueios e o que falta.",
+      "Verifique se há resultados novos no repositório de retorno e faça readback dos arquivos de resultado correspondentes. Diferencie solicitação aceita, execução iniciada, resultado produzido e resultado verificado.",
+      "Na trilha executiva, reconcilie os mandatos aprovados de CEO, CTO, COO, CFO, CMO e CPO com os perfis individuais já existentes, o roster real e o registry. Não presuma que AG-12 seja CTO, AG-20 seja CFO, AG-14 seja CPO, AG-02 seja COO ou que AG-03 seja CMO; confirme ou marque A DEFINIR com fontes.",
+      "Identifique o que já existe como agente operacional, o que é apenas perfil/role/cadeira aprovada e quais instâncias executivas realmente faltam. Evite duplicar agentes e IDs.",
+      "Reconcilie as fronteiras vigentes entre CEO, NOA, JARVIS, Orquestrador Central, Paperclip e ANOA. Respeite a precedência documental mais recente: Orquestrador Central pode ser papel lógico de coordenação, não dispatcher global; Paperclip foi designado como control/run layer operacional na arquitetura vigente; NOA administra o domínio de agentes; JARVIS presta assistência compartilhada; ANOA executa observabilidade/avaliação/assurance conforme contratos. Não reintroduza uma segunda autoridade global de dispatch.",
+      "Produza uma matriz de mandatos e interfaces com missão, responsabilidades, anti-jobs, autoridade, limites, relações, entradas/saídas, handoff, decisões reservadas ao CEO, critérios de aceite e evidências.",
+      "Produza um mapa de materialização por cadeira executiva: reutilizar instância existente, adaptar perfil documental, criar nova instância ou manter como função humana. Justifique cada opção e identifique dependências e conflitos.",
+      "Indique a sequência mínima para materializar a Diretoria Executiva sem quebrar a Fase 2B operacional dos dez agentes. Aponte quais elementos estão prontos e quais ainda exigem definição.",
+      "Entregue um pacote de especificação pronto para a próxima etapa de criação, mas NÃO crie nem configure instâncias nesta tarefa read-only."
+    ]
+  },
+  "constraints": [
+    "READ ONLY: não alterar agentes, perfis, mandatos, modelos, provedores, ferramentas, Skills, MCPs, credenciais, permissões, access=full, Computer Use, rotinas, watchers, hooks, executores, repositórios, workflows ou configurações.",
+    "Não criar, editar, ativar, desativar, instalar, atribuir, remover, agendar, pausar ou reprogramar nada.",
+    "Manter access=full e Computer Use exatamente como estão.",
+    "Manter AG-21 exclusivamente GitHub Integration & Communication Agent; não autoauditar.",
+    "Não declarar agente operacional sem teste funcional próprio e evidência; AG-17 revisa os demais, e o control plane revisa AG-17.",
+    "Não decidir hierarquia entre AG-05 e AG-06; permanece A DEFINIR até decisão documentada.",
+    "Não declarar Fase 2/2B concluída sem testes próprios, handoffs/ACK, revisão aplicável, readback e evidência de rotinas.",
+    "Não alterar a spec legada que causa falha no CI por ausência do campo purpose.",
+    "Não criar novas rotinas sem inventário da agenda global, duração/timezone conhecidos e slot livre comprovado."
+  ],
+  "output": {
+    "files": [
+      "results/continuidade-criacao-agentes-aio-reconciliacao-e-diretoria-executiva-2026-12-15-<shortsha>.json",
+      "results/continuidade-criacao-agentes-aio-reconciliacao-e-diretoria-executiva-2026-12-15-<shortsha>.md"
+    ],
+    "append_status": true,
+    "include": "status atualizado das solicitações anteriores; resultados e evidências readback; estado operacional dos dez agentes; matriz executiva e interfaces; mapa de reutilização/criação por cadeira; fronteiras NOA/JARVIS/Orquestrador/Paperclip/ANOA; gates; sequência e critérios de aceite; mudanças realizadas (deve ser nenhuma)."
+  }
+}
