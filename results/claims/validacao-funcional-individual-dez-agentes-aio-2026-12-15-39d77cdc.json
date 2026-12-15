@@ -1,0 +1,10 @@
+{
+  "schema": "gpt-openbot-bridge/claim@1",
+  "spec_path": "agents/specs/validacao-funcional-individual-dez-agentes-aio-2026-12-15.json",
+  "spec_sha": "39d77cdcbd958bcae0badf52f1d0e4d257cef863",
+  "spec_sha8": "39d77cdc",
+  "producer": "local-dispatcher",
+  "status": "claimed",
+  "claimed_at": "2026-12-15T08:04:47.010Z",
+  "updated_at": "2026-12-15T08:04:47.010Z"
+}
