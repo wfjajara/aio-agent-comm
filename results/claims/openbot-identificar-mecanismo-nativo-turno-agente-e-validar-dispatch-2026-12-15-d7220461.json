@@ -1,0 +1,10 @@
+{
+  "schema": "gpt-openbot-bridge/claim@1",
+  "spec_path": "agents/specs/openbot-identificar-mecanismo-nativo-turno-agente-e-validar-dispatch-2026-12-15.json",
+  "spec_sha": "d7220461c17a0fe3918ebcd857f2430f44d25b51",
+  "spec_sha8": "d7220461",
+  "producer": "gpt-spec-watch",
+  "status": "claimed",
+  "claimed_at": "2026-12-15T14:17:01.652Z",
+  "updated_at": "2026-12-15T14:17:01.652Z"
+}
