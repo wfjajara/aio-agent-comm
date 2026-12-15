@@ -18,6 +18,13 @@
 ## Arquitetura
 - [Architecture](architecture/ARCHITECTURE.md) — componentes, jornada da spec,
   opcoes de arquitetura avaliadas e plano em fases (Opcao A recomendada).
+- [ADR-0001](architecture/ADR-0001-claim-ledger-git.md) — claim ledger no git: um unico produtor por spec; `execution_target` obrigatorio em specs novas
+- [ADR-0002](architecture/ADR-0002-status-single-writer.md) — STATUS.md com escritor unico (`append-status.mjs`)
+- [ADR-0003](architecture/ADR-0003-single-scheduler-owner.md) — um scheduler dono por location (background service)
+- [ADR-0004](architecture/ADR-0004-operational-visibility.md) — painel operacional (`ops-status.mjs`), git em lote, MCP stdio com `-NoProfile`
+- [ADR-0005](architecture/ADR-0005-free-model-standard.md) — modelo free padronizado: `openrouter/openrouter/free` em tudo
+- [ADR-0006](architecture/ADR-0006-execution-classes-checkpoint.md) — classes de execucao separadas; manutencao diaria com checkpoint por repo
+- [ADR-0007](architecture/ADR-0007-webhook-first-workspace-pinned.md) — webhook primeiro, polling reconcilia; workspace pinado por repo
 
 ## Reports (historicos, ponto-no-tempo)
 - [Reports](reports/README.md) — evidencia datada; a auditoria de 2026-12-12 foi movida para vault privado (fora da arvore publica)

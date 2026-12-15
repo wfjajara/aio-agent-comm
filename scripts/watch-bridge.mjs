@@ -90,11 +90,25 @@ const specPaths = git(["ls-tree", "-r", "--name-only", "origin/main", "agents/sp
   .filter((p) => p.endsWith(".json"))
   .sort();
 
+// Batched sha lookup: ONE git log (--name-only, newest first) instead of
+// one git spawn per spec — per-spec spawns made each 1-min tick take >60s
+// on this host and pile up behind the scheduler (ADR-0004). The webhook
+// (agent.spec.updated) remains the ack-primary channel; this polling is
+// reconciliation/notification only (ADR-0006).
+const specSha = new Map();
+let curSha = null;
+for (const line of git(["log", "--pretty=format:%H", "--name-only", "origin/main", "--", "agents/specs"]).split(/\r?\n/)) {
+  const t = line.trim();
+  if (/^[0-9a-f]{40}$/.test(t)) {
+    curSha = t;
+    continue;
+  }
+  if (t && curSha && !specSha.has(t)) specSha.set(t, curSha);
+}
 const pending = [];
 for (const specPath of specPaths) {
-  const sha = git(["log", "-1", "--format=%H", "origin/main", "--", specPath]).trim();
-  const sha8 = sha.slice(0, 8);
-  if (!doneKeys.has(`${specPath}@${sha8}`)) pending.push({ specPath, sha8 });
+  const sha8 = (specSha.get(specPath) || "").slice(0, 8);
+  if (sha8 && !doneKeys.has(`${specPath}@${sha8}`)) pending.push({ specPath, sha8 });
 }
 
 const state = loadState();

@@ -4,10 +4,12 @@
 // Primary producer remains the OpenBot routine `gpt-spec-watch` (AG-21),
 // per docs/operations/return-contract.md ("unico produtor", polling 3 min).
 // This script is a FALLBACK: it only claims a spec after the primary has
-// had a quiet window (MIN_PENDING_AGE_MS) without producing a result, opens
-// exactly one executor session (`opencode run`, FREE model only), and lets
+// had a quiet window (MIN_PENDING_AGE_MS) without producing a result, takes
+// the git claim ledger (scripts/claim-spec.mjs, ADR-0001) inside a DEDICATED
+// executor clone (never the shared working tree), opens exactly one
+// executor session (`opencode run`, standardized FREE model only), and lets
 // that session execute the spec under the return contract (results pair +
-// STATUS row + commit of results/ only + push to main).
+// STATUS row via scripts/append-status.mjs + commit of results/ + push).
 //
 // Pending definition mirrors scripts/watch-bridge.mjs, with one deliberate
 // hardening: STATUS.md rows are also matched tolerantly (comma-separated
@@ -23,7 +25,7 @@
 //
 // Model: standardized exact "openrouter/openrouter/free" for all
 // automations/sessions (free-only). Env override attempts are refused.
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -40,6 +42,8 @@ const STALE_RUNNING_MS = 2 * 60 * 60 * 1000;
 const MAX_RUN_MS = 90 * 60 * 1000;
 const MAX_ATTEMPTS = 5;
 const statePath = path.join(root, ".bridge-dispatch-state.json");
+const EXECUTOR_DIR =
+  process.env.BRIDGE_EXECUTOR_DIR || path.join(path.dirname(root), "gpt-openbot-bridge-executor");
 
 if (process.env.BRIDGE_DISPATCH_MODEL && process.env.BRIDGE_DISPATCH_MODEL !== MODEL) {
   console.error(`BRIDGE_DISPATCH refused: model "${process.env.BRIDGE_DISPATCH_MODEL}" != standardized "${MODEL}"`);
@@ -120,6 +124,34 @@ function collectPending() {
   return { orca, openbotDirect };
 }
 
+// Dedicated executor clone: created from origin on first use, fast-forwarded
+// on every dispatch. Never dispatch from the shared working tree (ADR-0001).
+function ensureExecutorClone() {
+  const opts = { encoding: "utf8", timeout: 180000, stdio: ["ignore", "pipe", "pipe"] };
+  try {
+    if (!fs.existsSync(path.join(EXECUTOR_DIR, ".git"))) {
+      const url = git(["remote", "get-url", "origin"]).trim();
+      execFileSync("git", ["clone", "--quiet", url, EXECUTOR_DIR], opts);
+    } else {
+      execFileSync("git", ["fetch", "--quiet", "origin", "main"], { cwd: EXECUTOR_DIR, ...opts });
+      execFileSync("git", ["pull", "--ff-only", "--quiet", "origin", "main"], { cwd: EXECUTOR_DIR, ...opts });
+    }
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: String(e.stderr || e.message || e).replace(/\s+/g, " ").slice(-300) };
+  }
+}
+
+function claimLedger(claimArgs) {
+  const r = spawnSync(process.execPath, [path.join(EXECUTOR_DIR, "scripts", "claim-spec.mjs"), ...claimArgs], {
+    cwd: EXECUTOR_DIR,
+    encoding: "utf8",
+    timeout: 300000,
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  return { status: r.status ?? -1, output: `${r.stdout || ""}${r.stderr || ""}` };
+}
+
 function executorPrompt(item) {
   return [
     `Voce e o produtor LOCAL FALLBACK da ponte GPT-OpenBot (repo gpt-openbot-bridge). Execute exatamente UMA spec pendente e pare.`,
@@ -129,8 +161,8 @@ function executorPrompt(item) {
     `2. Leia results/STATUS.md e docs/operations/return-contract.md inteiros. Recalcule a pendencia: se ja existir linha no STATUS com (${item.specPath}, ${item.sha8}), pare sem gravar nada (anti-duplicidade).`,
     `3. Leia a spec canonica com git show origin/main:${item.specPath}. Obedeça integralmente execution_authority/constraints/restricoes da spec. Se a spec pedir acao mutante e approved_by_ceo nao for true, grave rejected_needs_approval conforme o contrato e nao execute a parte mutante.`,
     `4. Execute a spec no escopo dela (read-only quando a spec assim exigir). Fonte inacessivel = registrar NAO VERIFICADO com endpoint/status/limitacao. Nunca emita segredos, tokens ou .env. Revalide contagens historicas antes de afirmar qualquer estado atual.`,
-    `5. Grave o retorno do contrato v1: results/<basename>-<spec_sha8>.json (schema gpt-openbot-bridge/result@1, status done|failed|rejected_needs_approval, evidence sem segredos) e .md (Resultado/Resumo/Evidencias/Pendencias). Adicione UMA linha ao results/STATUS.md no formato pipe-table exato: | spec_id | spec_path | spec_sha8 | status | arquivos (virgula) | finished_at UTC ISO |. Nunca edite linhas antigas; arquivo em UTF-8.`,
-    `6. Commit SOMENTE dos arquivos results/ desta spec: feat(results): ${item.specId} ${item.sha8}. Push em origin main; se falhar, fetch e tente mais uma vez; persistindo, pare e reporte.`,
+    `5. Grave o retorno do contrato v1: results/<basename>-<spec_sha8>.json (schema gpt-openbot-bridge/result@1, status done|failed|rejected_needs_approval, evidence sem segredos) e .md (Resultado/Resumo/Evidencias/Pendencias). Adicione a linha ao results/STATUS.md SOMENTE via helper: node scripts/append-status.mjs --spec-path ${item.specPath} --status <done|failed|rejected_needs_approval> --files results/<basename>-<spec_sha8>.json,results/<basename>-<spec_sha8>.md . Nunca faca append manual no STATUS (exit 3 do helper = par duplicado: pare sem commitar). O arquivo de claim em results/claims/ ja foi commitado e pushed pelo dispatcher antes desta sessao: nao o altere.`,
+    `6. Commit SOMENTE do par de results desta spec + linha do STATUS: feat(results): ${item.specId} ${item.sha8}. Push em origin main; se falhar, fetch e tente mais uma vez; persistindo, pare e reporte.`,
     `7. Resposta final em ate 10 linhas: spec_id, status, arquivos gravados, sha do commit de retorno (ou bloqueio).`,
   ].join("\n");
 }
@@ -139,7 +171,7 @@ async function runExecutor(item) {
   const child = spawn(
     "opencode",
     ["run", "--auto", "--model", MODEL, "--title", `bridge-dispatch ${item.specId} ${item.sha8}`, executorPrompt(item)],
-    { cwd: root, encoding: "utf8" },
+    { cwd: EXECUTOR_DIR, encoding: "utf8" },
   );
   let output = "";
   const onData = (d) => {
@@ -210,6 +242,44 @@ if (dryRun) {
   process.exit(0);
 }
 
+// Take the git claim ledger in the executor clone BEFORE any execution.
+// Exit 3 = already done in STATUS; exit 4 = another producer holds the
+// claim. Both are clean skips (no executor session is opened).
+const cloneCheck = ensureExecutorClone();
+if (!cloneCheck.ok) {
+  console.log(`${summary()} outcome=failed:executor-clone claim=${pick.key} :: ${cloneCheck.error}`);
+  process.exit(1);
+}
+const ledger = claimLedger(["--spec-path", pick.item.specPath, "--producer", "local-dispatcher"]);
+if (ledger.status === 3 || ledger.status === 4) {
+  const oc = ledger.status === 3 ? "skip-already-done" : "skip-claimed-elsewhere";
+  state.claims[pick.key] = {
+    ...(pick.claim || {}),
+    status: ledger.status === 3 ? "done" : "claimed-elsewhere",
+    specId: pick.item.specId,
+    attempts: pick.claim?.attempts || 0,
+    nextRetryAt: ledger.status === 4 ? new Date(Date.now() + 30 * 60000).toISOString() : null,
+    lastError: ledger.output.replace(/\s+/g, " ").slice(-300),
+  };
+  saveState(state);
+  console.log(`${summary()} outcome=${oc} claim=${pick.key} :: ${ledger.output.replace(/\s+/g, " ").slice(-240)}`);
+  process.exit(0);
+}
+if (ledger.status !== 0) {
+  state.claims[pick.key] = {
+    ...(pick.claim || {}),
+    status: "failed",
+    specId: pick.item.specId,
+    attempts: (pick.claim?.attempts || 0) + 1,
+    nextRetryAt: new Date(Date.now() + 30 * 60000).toISOString(),
+    lastError: `claim-ledger exit=${ledger.status} :: ${ledger.output.replace(/\s+/g, " ").slice(-300)}`,
+  };
+  saveState(state);
+  console.log(`${summary()} outcome=failed:claim claim=${pick.key} exit=${ledger.status}`);
+  process.exit(1);
+}
+console.log(`claim ledger ok ${pick.key} (results/claims/ pushed from executor clone)`);
+
 // Claim before spawning so overlapping runs see the running lock.
 const prevAttempts = pick.claim?.attempts || 0;
 state.claims[pick.key] = {
@@ -248,6 +318,10 @@ if (originDone.has(pick.key)) {
     lastError: `${cls.kind} exit=${exitCode} :: ${output.replace(/\s+/g, " ").slice(-300)}`,
   };
 }
+// Best-effort claim lifecycle update in the ledger (done/abandoned).
+try {
+  claimLedger(["--spec-path", pick.item.specPath, "--status", outcome.startsWith("done") ? "done" : "abandoned"]);
+} catch {}
 saveState(state);
 console.log(`${summary()} outcome=${outcome} claim=${pick.key} exit=${exitCode}`);
 process.exit(outcome.startsWith("failed") ? 1 : 0);

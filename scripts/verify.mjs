@@ -111,6 +111,19 @@ ok(`agent specs present (${specs.length})`, specs.length > 0);
 const legacySpecGaps = {
   "diagnostico-ag21-2026-11-30.json": ["id", "version", "created_at"],
   "teste-recusa-fora-escopo-ag21-2026-11-30.json": ["purpose"],
+  // 2026-12-15 survey: executed before the additive contract fields
+  // existed. Editing them would change their spec sha and re-queue
+  // execution, so the gaps are allowlisted (WARN) instead of FAIL.
+  "avaliar-pendencias-aio-digital-office-capacidade-execucao-2026-12-14.json": ["status", "id", "version", "purpose", "created_at"],
+  "estado-atual-e-proxima-fase-criacao-agentes-aio-2026-12-15.json": ["status"],
+  "fase2b-corrigir-ag21-skills-rotinas-testes-openbot-2026-12-15.json": ["purpose", "execution_target"],
+  "n4-baseline-e-primeira-entrega-funcional-aio-digital-office-2026-12-14.json": ["status", "id", "version", "purpose"],
+  // Specs authored on 2026-12-15 before the execution_target rule landed:
+  "auditoria-camada-historico-observabilidade-openbot-orca-2026-12-14.json": ["execution_target"],
+  "fechar-fase1-roster-agentes-openbot-2026-12-14.json": ["execution_target"],
+  "distribuir-rotinas-diarias-dez-agentes-sem-sobreposicao-2026-12-15.json": ["execution_target"],
+  "fase2-especializar-atribuir-agentes-openbot-2026-12-15.json": ["execution_target"],
+  "validacao-funcional-individual-dez-agentes-aio-2026-12-15.json": ["execution_target"],
 };
 function specFieldOk(spec, field) {
   const v = spec[field];
@@ -130,7 +143,13 @@ for (const f of specs) {
   const isObject = data !== null && typeof data === "object" && !Array.isArray(data);
   ok(`spec is a JSON object: agents/specs/${f}`, isObject);
   if (!isObject) continue;
-  ok(`spec status required: agents/specs/${f}`, specFieldOk(data, "status"));
+  if (specFieldOk(data, "status")) {
+    ok(`spec status required: agents/specs/${f}`, true);
+  } else if ((legacySpecGaps[f] || []).includes("status")) {
+    console.log(`WARN  spec legacy gap status (allowlisted): agents/specs/${f}`);
+  } else {
+    ok(`spec status required: agents/specs/${f}`, false);
+  }
   for (const field of ["id", "purpose"]) {
     if (field in data) ok(`spec ${field} type when present: agents/specs/${f}`, specFieldOk(data, field));
   }
@@ -150,6 +169,27 @@ for (const f of specs) {
       console.log(`WARN  spec legacy gap ${field} (allowlisted): agents/specs/${f}`);
     } else {
       ok(`spec ${field} required for new specs: agents/specs/${f}`, false);
+    }
+  }
+  // execution_target (ADR-0001): mandatory for NEW specs (created on/after
+  // 2026-12-15). Absent on legacy specs = ORCA_LOCAL default (survey
+  // 2026-12-15: only 3/30 specs carry the field, all OPENBOT_DIRECT);
+  // editing legacy specs to add it would change their sha and re-queue
+  // execution, so those stay WARN-allowlisted.
+  if ("execution_target" in data) {
+    ok(
+      `spec execution_target value: agents/specs/${f}`,
+      ["ORCA_LOCAL", "OPENBOT_DIRECT"].includes(data.execution_target),
+    );
+  } else if ((legacySpecGaps[f] || []).includes("execution_target")) {
+    console.log(`WARN  spec legacy gap execution_target (allowlisted): agents/specs/${f}`);
+  } else {
+    const createdMs = Date.parse(data.created_at || data.createdAt || "");
+    const isNew = !Number.isNaN(createdMs) && createdMs >= Date.parse("2026-12-15T00:00:00Z");
+    if (isNew) {
+      ok(`spec execution_target required for new specs: agents/specs/${f}`, false);
+    } else {
+      console.log(`WARN  spec legacy gap execution_target (allowlisted): agents/specs/${f}`);
     }
   }
 }
