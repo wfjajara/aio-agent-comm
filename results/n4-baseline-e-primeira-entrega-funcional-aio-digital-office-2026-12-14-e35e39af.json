@@ -1,0 +1,43 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "n4-baseline-e-primeira-entrega-funcional-aio-digital-office-2026-12-14",
+  "spec_path": "agents/specs/n4-baseline-e-primeira-entrega-funcional-aio-digital-office-2026-12-14.json",
+  "spec_sha": "e35e39af565bf9103cc46f059977b5f75e1f40d0",
+  "delivery_id": "polling-gpt-spec-watch-2026-12-15T03:53:54Z",
+  "status": "rejected_needs_approval",
+  "summary": "NAO IMPLEMENTADO: spec pede implementacao mutante em branch de outro repo sem campo approved_by_ceo=true (ha authorization.status=APPROVED). Clone local aio-digital-office esta sujo em branch nao-main; nenhuma branch/merge/deploy feito. Baseline M01-M14 NAO VERIFICADA.",
+  "evidence": {
+    "motivo_rejeicao": "Regra do produtor: spec sem approved_by_ceo=true que peca acao mutante (implementar entrega em branch de repositorio canonico externo) nao e executada na parte mutante; gravar rejected_needs_approval. A spec traz authorization.status=APPROVED, nao o campo approved_by_ceo=true exigido pelo contrato de polling.",
+    "evidencia_readonly_local": {
+      "repositorio": "wfjajara/aio-digital-office",
+      "clone_inspecionado": "C:/Users/WFJA/orca/projects/aio-digital-office",
+      "remote": "https://github.com/wfjajara/aio-digital-office.git",
+      "branch_atual": "security/redact-pii-docs-sources-2026-12-13",
+      "head": "1199457c247c0ce009ec478b48092290490f420b",
+      "head_resumo": "Merge pull request #46 from wfjajara/chore/remove-dead-config-keys-2026-12-13 (2026-12-13T19:23:07-04:00)",
+      "arvore": "SUJA: arquivos modificados em docs/sources/.candidates/notion/*.candidate e docs/sources/box/* (leitura via git status --porcelain, sem fetch/pull/reset)",
+      "observacao": "Clone em branch nao-main e com alteracoes nao commitadas nao serve, sem saneamento, como base limpa para nova entrega; nao foi alterado por este run"
+    },
+    "nao_verificado": [
+      "Mapa M01-M14 associacao/confiana por modulo: NAO VERIFICADO neste run (nao e zero nem inexistencia)",
+      "Reavaliacao individual N4-BASE-01..07: NAO VERIFICADA neste run",
+      "Estado remoto atual (fetch/PRs/checks), prototipo Base44/exportacao e bloqueios Dependabot ao vivo: nao consultados via GitHub neste run",
+      "Primeira entrega funcional: nao selecionada/implementada; nenhuma branch criada"
+    ],
+    "alternativas": [
+      "A) Saneamento: clone limpo da fonte canonica confirmada + approved_by_ceo=true explicito para a entrega -> baseline completa e branch isolada com testes/readback",
+      "B) Somente diagnostico: fechar esta spec como diagnostico read-only completo (M01-M14 e N4-BASE-01..07 com evidencias remotas), sem implementacao",
+      "C) Adiar implementacao ate haver fonte canonica, ambiente nao produtivo e criterio de aceite comprovados por modulo"
+    ],
+    "testes": "git status/log read-only nos clones locais; validacao JSON dos results ao final do run; nenhum teste do aio-digital-office executado",
+    "mudancas": "nenhuma branch/commit/merge/deploy em aio-digital-office; nenhuma permissao/secret/credencial/producao alterada; apenas artefatos em results/ do bridge",
+    "decisao_necessaria": "CEO confirmar approved_by_ceo=true para a parte mutante, fonte canonica limpa e entrega escolhida; ou reescopar para diagnostico-only."
+  },
+  "artifacts": [
+    "results/n4-baseline-e-primeira-entrega-funcional-aio-digital-office-2026-12-14-e35e39af.json",
+    "results/n4-baseline-e-primeira-entrega-funcional-aio-digital-office-2026-12-14-e35e39af.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-15T03:53:54Z",
+  "finished_at": "2026-12-15T03:53:54Z"
+}
