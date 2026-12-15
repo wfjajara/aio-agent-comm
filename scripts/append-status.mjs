@@ -49,7 +49,7 @@ if (!["done", "failed", "rejected_needs_approval"].includes(status || "")) {
   fail(2, "--status must be done|failed|rejected_needs_approval");
 }
 const secretShape = /(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|(^|[;\s])(token|secret|password|api[_-]?key)\s*[:=])/i;
-if (secretShape.test(`${specPath} ${status} ${files}`)) {
+if (secretShape.test(`${specPath} ${status} ${files} ${argVal("--finished-at") || ""}`)) {
   fail(4, "argument matches a secret shape (never record credentials in STATUS)");
 }
 
@@ -97,6 +97,13 @@ if (pairRe.test(clean)) {
 }
 // Also refuse pairs already on origin/main: a stale local STATUS must not
 // re-add a row another producer already pushed (review 2026-12-15).
+// Refresh the ref first (best-effort): with --spec-sha given, no fetch has
+// happened yet and origin/main could be stale (round-2 review).
+if (!dryRun) {
+  try {
+    git(["fetch", "--quiet", "origin", "main"]);
+  } catch {}
+}
 try {
   const originClean = git(["show", "origin/main:results/STATUS.md"]).replace(/\0/g, "");
   if (pairRe.test(originClean)) {

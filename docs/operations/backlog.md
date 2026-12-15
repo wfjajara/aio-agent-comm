@@ -107,3 +107,37 @@ Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental se
 - S3: timeout do executor no Windows usa `taskkill /PID <pid> /T /F` (arvore inteira), nao so `child.kill()`.
 - S4: `ops-status.mjs` alerta somente em TRANSICAO (exit 2 uma vez; estado em `.bridge-ops-state.json` gitignored; `BRIDGE_OPS_NO_STATE=1` para corridas manuais).
 - S1: spec de teste read-only `ORCA_LOCAL` dedicada criada para validacao viva ponta a ponta do dispatcher (claim Git -> sessao executora free -> par results + STATUS no origin); resultado registrado na CHANGELOG/entry do ciclo quando concluir.
+
+## Revisao round-2 (2026-12-15) — erros encontrados e corrigidos
+
+### Resultado vivo do S1 (importante)
+
+- **Claim ledger OK em producao:** claim `eae1381d` criado e pushed pelo dispatcher (`ea26241`), e o ciclo de vida terminou em `abandoned` (`f3b113f`) apos a falha — ADR-0001 validado ponta a ponta ate a sessao executora.
+- **Sessao executora FALHOU por timeout sem saida:** 90 min (teto `MAX_RUN_MS`), zero bytes capturados, `outcome=failed:generic`. Sondagens supervisionadas seguintes mostraram que `opencode run` via pipe do Node **bufferiza a saida** ate uma saida graciosa (primeiro chunk so apos kill suave; probes curtos via PowerShell/PTY funcionam em 12–25s). Tarefas agenticas longas no modelo free sao lentas (multiplos turnos de ferramenta) e o `taskkill` direto do teto destruia o buffer — zero evidencia.
+- Apos a falha do ping, a automacao avancou sozinha para a validacao v2 (`39d77cdc`, claim `358021d`, attempt 1 desde 2026-12-15T08:04Z) — mesmo risco de timeout; monitorar o tee log.
+
+### Erros corrigidos neste lote
+
+1. **[ALTA] Reset do clone executor podia apagar resultado nao-pushado.** O fallback de divergencia fazia `reset --hard` + `clean results/` quando a arvore estava limpa mas com commits `ahead` (ex.: resultado `done-unpushed`). Agora so reseta com prova de seguranca: 0 commits ahead, sem untracked em `results/`, sujeira toda em `results/`; fora isso, falha visivel para o operador.
+2. **[ALTA] Claim `abandoned` bloqueava retentativa para sempre.** `claim-spec` saia com exit 4 para claim abandonado; o dispatcher marcava `claimed-elsewhere` com retry de 30 min sem incrementar attempts — loop infinito sem reexecutar. Agora `abandoned` e lock liberado (re-claim zera `claimed_at`).
+3. **[ALTA] Chave de dedupe do ops incluia a idade em minutos.** A string `age=123min` mudava a cada hora e derrotava o dedupe S4 para alertas de pendencia. Chaves agora estaveis via `status-lib.mjs` (`orca-pending:<spec>@<sha8>`, sem valores volateis); formato de estado aceita o legado.
+4. **[MEDIA] `--json` do ops nunca persistia estado** (condicao `!asJson`): rodadas JSON re-alertariam para sempre. Persistencia agora ocorre nos dois modos (exceto `BRIDGE_OPS_NO_STATE=1`).
+5. **[MEDIA] Spec nao-parseavel virava `ORCA_LOCAL` por default.** Corrompida, uma spec `OPENBOT_DIRECT` seria executada localmente. Agora vai para `queue_blocked` (nunca local), assim como routing legado em texto apontando ao OpenBot sem `execution_target`. `queue_blocked` aparece no sumario/log do dispatcher.
+6. **[MEDIA] `commitSec` ausente lia como "antiga"** (elegivel na hora). Sem `%ct`, idade = 0 (espera).
+7. **[MEDIA] Dry-run do dispatcher quebrava sem ref `origin/main`** (clone nunca-fetchado): mesmo fallback `HEAD` do watcher.
+8. **[MEDIA] Timeout do executor destruia evidencia e saia so com kill duro.** Agora: tee incremental para `.bridge-dispatch-output.log` (gitignored), kill suave primeiro (flush), `taskkill /T` apos 30s de graca; telemetria `bytes/chunks/timedOut` no `lastError`; classe `timeout-no-output` (backoff 60 min). Prompt do executor ganha orcamento de 40 chamadas de ferramenta.
+9. **[MEDIA] `-KillIdle` do auditor podia matar o executor esperando LLM** (perfil CPU-idle identico ao de arvore orfa): arvores com cmdline `bridge-dispatch` sao protegidas enquanto houver claim `running` fresco no state local. Typo `AUDIT_OPCODE` corrigido.
+10. **[BAIXA] `claim-spec` update sem staged dizia ok sem pushar** (commit local de update com push falhado antes): agora tenta push se `ahead`, senao exit 5. Reset do race so com commit orfao unico (`ahead==1`). `pull --rebase` protegido (exit 5 limpo em conflito).
+11. **[BAIXA] `append-status` nao checava duplicado contra origin com ref stale** quando `--spec-sha` era dado (nenhum fetch antes); agora faz fetch best-effort antes da checagem. `--finished-at` entrou no filtro de segredos.
+12. **[BAIXA] `lastCheckAt` do dispatcher congelava no inicio do processo** (runs de 90 min pareciam nao checar ha horas); atualizado no save.
+
+### Novas sugestoes (round-3, aguardando autorizacao)
+
+- **R3-1 Heartbeat do executor:** sessao escreve progresso (passo atual) em arquivo local; watchdog usa mtime do heartbeat (com pipe bufferizado, stdout nao serve).
+- **R3-2 Teto adaptativo por modo:** `read_only` 45 min / mutante 90 min, em vez de 90 min fixo para tudo.
+- **R3-3 Geracao de saida forçada:** avaliar flags do `opencode run` (format/json/logs) ou PTY no Windows para streaming real pelo pipe do Node.
+- **R3-4 Lock do dispatcher:** arquivo de lock (create-exclusive) no state para corrida manual×automacao nao disputar o mesmo claim.
+- **R3-5 Varredura de claims velhos no ops:** `claimed`/`abandoned` parados >24h viram alerta de transicao (hoje so pares `failed` alertam).
+- **R3-6 `verify.mjs` no CI:** workflow roda `npm test`, nao o gate completo; adicionar etapa `node scripts/verify.mjs`.
+- **R3-7 Batch de leitura de specs:** `collectPending` ainda faz 1 `git show` por spec (30+ spawns); `git cat-file --batch` elimina o gargalo restante.
+- **R3-8 S8/claude-mem:** Bun 1.4.5 existe mas responde `--version` em ~9s sob carga (probe do claude-mem e 5s); re-tentar restart com maquina ociosa ou investigar env do probe.

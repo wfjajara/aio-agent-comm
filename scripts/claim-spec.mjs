@@ -95,14 +95,18 @@ const originClaim = readOriginClaim();
 
 if (!updateStatus) {
   if (alreadyDone) fail(3, `already-done ${key} (STATUS pair present); nothing claimed`);
-  if (originClaim) {
+  if (originClaim && originClaim.status !== "abandoned") {
     fail(4, `already-claimed ${key} by=${originClaim.producer} status=${originClaim.status} at=${originClaim.claimed_at || originClaim.updated_at}`);
   }
+  // An "abandoned" claim is a RELEASED lock: re-claiming is the legitimate
+  // retry path (round-2: exit-4-forever looped the dispatcher every 30 min
+  // without ever re-executing or counting an attempt).
 } else if (!originClaim && !fs.existsSync(claimAbs)) {
   fail(2, `no existing claim to update for ${key}`);
 }
 
 const nowIso = new Date().toISOString();
+const isReclaim = !updateStatus && originClaim?.status === "abandoned";
 const claim = {
   schema: "gpt-openbot-bridge/claim@1",
   spec_path: specPath,
@@ -110,7 +114,8 @@ const claim = {
   spec_sha8: sha8,
   producer: updateStatus ? (originClaim?.producer || producer) : producer,
   status: updateStatus || "claimed",
-  claimed_at: originClaim?.claimed_at || nowIso,
+  // A re-claim after abandonment is a NEW claim: reset claimed_at.
+  claimed_at: isReclaim ? nowIso : originClaim?.claimed_at || nowIso,
   updated_at: nowIso,
 };
 
@@ -128,6 +133,16 @@ if (!(gitOk(["diff", "--cached", "--name-only"]) || "").trim()) {
   if (!updateStatus) {
     fail(4, `claim file unchanged locally for ${key} (orphan or same-second retry); reset the executor clone to origin/main`);
   }
+  // Update path with nothing staged: the update commit may exist locally
+  // from a previous run whose push failed — push if ahead before saying ok.
+  const ahead = Number((gitOk(["rev-list", "--count", "origin/main..HEAD"]) || "0").trim() || 0);
+  if (ahead > 0) {
+    try {
+      git(["push", "--quiet", "origin", "main"]);
+    } catch {
+      fail(5, `claim update commit exists locally but push failed for ${key} (kept in executor clone)`);
+    }
+  }
   console.log(`CLAIM_SPEC ok ${claim.status} ${key} producer=${claim.producer} file=${claimRel} (already up to date)`);
   process.exit(0);
 }
@@ -144,13 +159,19 @@ function tryPush() {
 if (!tryPush()) {
   gitOk(["fetch", "--quiet", "origin", "main"]);
   const winner = readOriginClaim();
-  if (winner && !updateStatus) {
+  if (winner && !updateStatus && winner.status !== "abandoned") {
     // Discard our orphan claim commit: keeping it would diverge the
     // executor clone and break every future ff-only sync (review bug).
-    gitOk(["reset", "--hard", "--quiet", "origin/main"]);
-    fail(4, `already-claimed ${key} by=${winner.producer} status=${winner.status} at=${winner.claimed_at || winner.updated_at} (push race lost)`);
+    // BUT only when it is the SOLE ahead commit — a hard reset with older
+    // unpublished commits ahead (e.g. a done-unpushed result) would
+    // destroy them (round-2 data-loss guard, same class as dispatcher).
+    const ahead = Number((gitOk(["rev-list", "--count", "origin/main..HEAD"]) || "0").trim() || 0);
+    if (ahead === 1) gitOk(["reset", "--hard", "--quiet", "origin/main"]);
+    fail(4, `already-claimed ${key} by=${winner.producer} status=${winner.status} at=${winner.claimed_at || winner.updated_at} (push race lost${ahead === 1 ? "" : `; ${ahead} local commits preserved, operator action needed`})`);
   }
-  gitOk(["pull", "--rebase", "--quiet", "origin", "main"]);
+  if (!gitOk(["pull", "--rebase", "--quiet", "origin", "main"])) {
+    fail(5, `rebase onto origin/main failed for ${key} (claim commit kept locally in executor clone for inspection)`);
+  }
   if (!tryPush()) fail(5, `push failed for ${key} (claim commit kept locally in executor clone for inspection)`);
 }
 console.log(`CLAIM_SPEC ok ${claim.status} ${key} producer=${claim.producer} file=${claimRel}`);

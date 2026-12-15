@@ -15,7 +15,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parsePairStatuses, parseSpecCommitLog } from "./status-lib.mjs";
+import { parsePairStatuses, parseSpecCommitLog, orcaPendingAlertKey, failedPairAlertKey } from "./status-lib.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const offline = process.argv.includes("--offline");
@@ -112,11 +112,14 @@ if (process.platform === "win32") {
   procCount = Number.isFinite(n) ? n : null;
 }
 
-const alerts = [];
+const alerts = []; // { key, msg } — key is STABLE (no volatile values; round-2 review)
 const failedPairs = [];
 const oldestOrca = queues.orca_local[0] || null;
 if (oldestOrca && oldestOrca.ageMin > 30) {
-  alerts.push(`ORCA pending older than 30min: ${oldestOrca.specPath}@${oldestOrca.sha8} age=${oldestOrca.ageMin}min`);
+  alerts.push({
+    key: orcaPendingAlertKey(oldestOrca.specPath, oldestOrca.sha8),
+    msg: `ORCA pending older than 30min: ${oldestOrca.specPath}@${oldestOrca.sha8} age=${oldestOrca.ageMin}min`,
+  });
 }
 for (const [key, rec] of pairStatuses) {
   const sts = rec.statuses;
@@ -124,7 +127,10 @@ for (const [key, rec] of pairStatuses) {
     failedPairs.push(key);
     const ageMs = rec.lastDate ? now - Date.parse(rec.lastDate) : 0;
     if (!rec.lastDate || ageMs < 7 * 24 * 3600 * 1000) {
-      alerts.push(`pair last recorded as failed (needs new spec sha or manual retry): ${key}`);
+      alerts.push({
+        key: failedPairAlertKey(key),
+        msg: `pair last recorded as failed (needs new spec sha or manual retry): ${key}`,
+      });
     }
   }
 }
@@ -135,21 +141,31 @@ for (const [key, rec] of pairStatuses) {
 // runs set BRIDGE_OPS_NO_STATE=1 to avoid consuming a transition.
 // The full current alert set is always reported as panel.allAlerts.
 const statePath = path.join(root, ".bridge-ops-state.json");
-let prevAlertKeys = null;
+let prevAlerts = null; // Map key -> msg (null = no usable previous state)
 try {
   const prev = JSON.parse(fs.readFileSync(statePath, "utf8"));
-  if (Array.isArray(prev.alertKeys)) prevAlertKeys = new Set(prev.alertKeys);
+  prevAlerts = new Map();
+  if (Array.isArray(prev.alerts)) {
+    for (const a of prev.alerts) if (a && a.key) prevAlerts.set(a.key, a.msg || a.key);
+  } else if (Array.isArray(prev.alertKeys)) {
+    // Legacy format (round-1 S4): keys only, msg unknown.
+    for (const k of prev.alertKeys) prevAlerts.set(k, k);
+  } else {
+    prevAlerts = null;
+  }
 } catch {}
-const currentAlertKeys = new Set(alerts);
-const newAlerts = prevAlertKeys === null
+const currentAlertKeys = new Set(alerts.map((a) => a.key));
+const newAlerts = prevAlerts === null
   ? alerts
-  : alerts.filter((a) => !prevAlertKeys.has(a));
-const resolvedAlerts = prevAlertKeys === null
+  : alerts.filter((a) => !prevAlerts.has(a.key));
+const resolvedAlerts = prevAlerts === null
   ? []
-  : [...prevAlertKeys].filter((a) => !currentAlertKeys.has(a));
-if (!process.env.BRIDGE_OPS_NO_STATE && !asJson) {
+  : [...prevAlerts.entries()].filter(([k]) => !currentAlertKeys.has(k)).map(([, msg]) => msg);
+// Persist in BOTH text and --json modes (round-2 fix: json mode used to
+// never learn, so it would re-alert on every run).
+if (!process.env.BRIDGE_OPS_NO_STATE) {
   try {
-    fs.writeFileSync(statePath, JSON.stringify({ alertKeys: [...currentAlertKeys], updatedAt: new Date().toISOString() }, null, 2) + "\n", "utf8");
+    fs.writeFileSync(statePath, JSON.stringify({ alerts, updatedAt: new Date().toISOString() }, null, 2) + "\n", "utf8");
   } catch {}
 }
 
@@ -162,8 +178,8 @@ const panel = {
   failedPairs,
   logLast60m: { schedulerFailed: sched, databaseLocked: locks, quota: quota },
   opencodeProcesses: procCount,
-  alerts: newAlerts,
-  allAlerts: alerts,
+  alerts: newAlerts.map((a) => a.msg),
+  allAlerts: alerts.map((a) => a.msg),
   resolvedAlerts,
 };
 
@@ -176,7 +192,7 @@ if (asJson) {
     for (const it of queues[q]) console.log(`  pending[${q}]: ${it.specPath}@${it.sha8} age=${it.ageMin}min`);
   }
   console.log(`  log60m: scheduler_failed=${sched.n} (last ${sched.last || "-"}) database_locked=${locks.n} quota=${quota.n} (last ${quota.last || "-"})`);
-  for (const a of newAlerts) console.log(`  ALERT: ${a}`);
+  for (const a of newAlerts) console.log(`  ALERT: ${a.msg}`);
   for (const a of resolvedAlerts) console.log(`  RESOLVED: ${a}`);
   if (!newAlerts.length && alerts.length) console.log(`  alerts: none new (${alerts.length} persistent, deduped by transition)`);
   if (!alerts.length) console.log("  alerts: none");

@@ -31,7 +31,7 @@ $svcPid = $null
 try { $svcPid = (opencode api get /api/info 2>$null | ConvertFrom-Json).pid } catch {}
 
 $all = Get-CimInstance Win32_Process -Filter "Name='opencode.exe'"
-if (-not $all) { Write-Host "AUDIT_OPCODE no opencode processes"; exit 0 }
+if (-not $all) { Write-Host "AUDIT_OPENCODE no opencode processes"; exit 0 }
 
 $svcParent = ($all | Where-Object { $_.ProcessId -eq $svcPid }).ParentProcessId
 if ($KillIdle -and -not $svcPid) {
@@ -47,6 +47,20 @@ while ($p -and $p -ne 0) {
   $p = $w.ParentProcessId
 }
 $protected = @($chain) + @($svcPid) + @($svcParent)
+# A dispatcher executor session waiting on a slow free-model call looks
+# CPU-idle over a short sample — exactly the IDLE-CANDIDATE profile. Its
+# tree (cmdline contains 'bridge-dispatch') is protected while the local
+# dispatcher state shows a fresh 'running' claim (round-2 review).
+$dispatchRunning = $false
+try {
+  $ds = Get-Content (Join-Path $PSScriptRoot '..\.bridge-dispatch-state.json') -Raw | ConvertFrom-Json
+  foreach ($prop in $ds.claims.PSObject.Properties) {
+    $c = $prop.Value
+    # DateTimeOffset parse keeps the Z offset honest (a naive [datetime]
+    # cast would shift by the local UTC offset and skew the 2h window).
+    if ($c.status -eq 'running' -and ((Get-Date).ToUniversalTime() - ([DateTimeOffset]$c.claimedAt).UtcDateTime).TotalHours -lt 2) { $dispatchRunning = $true }
+  }
+} catch {}
 
 function Get-Descendants([int]$RootPid) {
   $out = @($RootPid); $front = @($RootPid)
@@ -84,6 +98,12 @@ foreach ($root in $roots) {
     if ($cl -match '\bserve\b' -and $cl -notmatch '--stdio') { $hasServe = $true }
   }
   if ($hasServe -and $bad.Count -eq 0) { $bad = @('serve-cmd') }
+  if ($dispatchRunning -and $bad.Count -eq 0) {
+    foreach ($pidTree in $tree) {
+      $cl = ($all | Where-Object { $_.ProcessId -eq $pidTree }).CommandLine
+      if ($cl -match 'bridge-dispatch') { $bad = @('dispatch-running'); break }
+    }
+  }
   $rootCmd = $root.CommandLine; if ($rootCmd.Length -gt 90) { $rootCmd = $rootCmd.Substring(0, 90) + '...' }
   $idle = ($delta -lt 0.5 -and $maxAge -ge $MinAgeMinutes -and $bad.Count -eq 0)
   $flag = if ($bad.Count -gt 0) { 'PROTECTED' } elseif ($idle) { 'IDLE-CANDIDATE' } else { 'active/recent' }

@@ -17,8 +17,10 @@
 // pipe-table regex alone reported already-done specs as pending forever.
 //
 // State is local and ignored (.bridge-dispatch-state.json): per-spec claim
-// (running/done/failed), attempts and nextRetryAt backoff (quota 60 min,
-// db-lock 15 min, generic 30 min; max 5 attempts per spec sha).
+// (running/done/failed), attempts and nextRetryAt backoff (quota and
+// timeout-no-output 60 min, db-lock 15 min, generic 30 min; max 5 attempts
+// per spec sha). Executor stdout/stderr is teed to the gitignored
+// .bridge-dispatch-output.log (piped CLI output may buffer until exit).
 // Specs with execution_target=OPENBOT_DIRECT are NEVER claimed locally.
 //
 //   node scripts/dispatch-claim.mjs [--dry-run]
@@ -64,6 +66,9 @@ function loadState() {
 }
 
 function saveState(state) {
+  // Refresh at SAVE time, not process start: a 90-min executor run used to
+  // persist a lastCheckAt frozen at claim time (round-2 review).
+  state.lastCheckAt = new Date().toISOString();
   const tmp = `${statePath}.tmp`;
   fs.writeFileSync(tmp, JSON.stringify(state, null, 2) + "\n", "utf8");
   fs.renameSync(tmp, statePath);
@@ -77,8 +82,16 @@ function originStatusText() {
 
 function collectPending() {
   if (!dryRun) git(["fetch", "--quiet", "origin", "main"]);
-  const doneKeys = parseDoneKeys(originStatusText());
-  const specPaths = git(["ls-tree", "-r", "--name-only", "origin/main", "agents/specs"])
+  // Dry-run on a never-fetched clone has no origin/main ref: fall back to
+  // HEAD (same fix as watch-bridge.mjs; round-2 review).
+  let REF = "origin/main";
+  try {
+    git(["rev-parse", "--verify", "--quiet", "origin/main"]);
+  } catch {
+    REF = "HEAD";
+  }
+  const doneKeys = parseDoneKeys(git(["show", `${REF}:results/STATUS.md`]));
+  const specPaths = git(["ls-tree", "-r", "--name-only", REF, "agents/specs"])
     .split(/\r?\n/)
     .filter((p) => p.endsWith(".json") && path.basename(p) !== "exemplo.json")
     .sort();
@@ -86,34 +99,50 @@ function collectPending() {
   // Batched newest-commit lookup (ADR-0004 + S2 shared parser): ONE git
   // log instead of two spawns per spec. Log is newest-first; the first
   // occurrence of a path wins.
-  const specCommit = parseSpecCommitLog(git(["log", "--pretty=format:%H|%ct", "--name-only", "origin/main", "--", "agents/specs"]));
+  const specCommit = parseSpecCommitLog(git(["log", "--pretty=format:%H|%ct", "--name-only", REF, "--", "agents/specs"]));
   const orca = [];
   const openbotDirect = [];
+  const blocked = [];
   for (const specPath of specPaths) {
     const entry = specCommit.get(specPath);
     if (!entry) continue;
     const shaFull = entry.shaFull;
     const sha8 = shaFull.slice(0, 8);
     if (doneKeys.has(`${specPath}@${sha8}`)) continue;
-    const commitSec = entry.commitSec;
-    let spec = {};
+    // Missing %ct must NEVER read as "ancient" (eligible): age 0 = wait.
+    const commitTimeMs = entry.commitSec ? entry.commitSec * 1000 : now;
+    let spec = null;
     try {
-      spec = JSON.parse(git(["show", `origin/main:${specPath}`]));
+      spec = JSON.parse(git(["show", `${REF}:${specPath}`]));
     } catch {}
     const item = {
       specPath,
       sha8,
       shaFull,
-      specId: spec.spec_id || spec.id || path.basename(specPath, ".json"),
-      commitTimeMs: commitSec * 1000,
-      ageMin: Math.round((now - commitSec * 1000) / 60000),
+      specId: (spec && (spec.spec_id || spec.id)) || path.basename(specPath, ".json"),
+      commitTimeMs,
+      ageMin: Math.round((now - commitTimeMs) / 60000),
     };
-    if (spec.execution_target === "OPENBOT_DIRECT") openbotDirect.push(item);
-    else orca.push(item);
+    if (!spec || typeof spec !== "object") {
+      // Unparseable spec: routing is UNKNOWN. Never default it to the
+      // local queue (a corrupt OPENBOT_DIRECT spec would run locally).
+      blocked.push({ ...item, reason: "spec-json-unparseable" });
+    } else if (spec.execution_target === "OPENBOT_DIRECT") {
+      openbotDirect.push(item);
+    } else if (spec.execution_target === "ORCA_LOCAL") {
+      orca.push(item);
+    } else if (typeof spec.executor_target === "string" && /openbot|ag-21|gpt-spec-watch/i.test(spec.executor_target) && !/orca/i.test(spec.executor_target)) {
+      // Legacy free-text routing naming the OpenBot side, without an
+      // explicit execution_target: needs explicit routing, not a guess.
+      blocked.push({ ...item, reason: "legacy-executor_target-openbot-side" });
+    } else {
+      orca.push(item);
+    }
   }
   orca.sort((a, b) => a.commitTimeMs - b.commitTimeMs || a.specPath.localeCompare(b.specPath));
   openbotDirect.sort((a, b) => a.commitTimeMs - b.commitTimeMs);
-  return { orca, openbotDirect };
+  blocked.sort((a, b) => a.commitTimeMs - b.commitTimeMs);
+  return { orca, openbotDirect, blocked };
 }
 
 // Dedicated executor clone: created from origin on first use, fast-forwarded
@@ -131,12 +160,19 @@ function ensureExecutorClone() {
       } catch (pullErr) {
         // Diverged executor (e.g. orphan claim commit from a lost push
         // race): ff-only would fail forever. The executor clone is
-        // machine-owned (ADR-0006) — reset it, but ONLY when every dirty
-        // path is under results/ (never discard other work).
+        // machine-owned (ADR-0006) — reset it, but ONLY when it is proven
+        // safe (round-2 review found a data-loss bug in the first cut):
+        //  - ZERO commits ahead of origin/main (an ahead commit may be a
+        //    done-unpushed result; resetting would DESTROY it);
+        //  - no untracked files under results/ (same reason);
+        //  - every dirty tracked path under results/.
+        // Otherwise surface the failure for operator action, never reset.
+        const ahead = Number(execFileSync("git", ["rev-list", "--count", "origin/main..HEAD"], { cwd: EXECUTOR_DIR, encoding: "utf8", timeout: 60000, stdio: ["ignore", "pipe", "pipe"] }).trim() || 0);
         const porcelain = execFileSync("git", ["status", "--porcelain"], { cwd: EXECUTOR_DIR, encoding: "utf8", timeout: 60000, stdio: ["ignore", "pipe", "pipe"] });
         const dirtyPaths = porcelain.split(/\r?\n/).filter(Boolean).map((l) => l.slice(3).trim().split(" -> ").pop());
+        const untrackedResults = execFileSync("git", ["ls-files", "--others", "--exclude-standard", "--", "results"], { cwd: EXECUTOR_DIR, encoding: "utf8", timeout: 60000, stdio: ["ignore", "pipe", "pipe"] }).trim();
         const onlyResults = dirtyPaths.every((p) => p.startsWith("results/"));
-        if (!onlyResults) throw pullErr;
+        if (ahead !== 0 || untrackedResults || !onlyResults) throw pullErr;
         execFileSync("git", ["reset", "--hard", "--quiet", "origin/main"], { cwd: EXECUTOR_DIR, ...opts });
         execFileSync("git", ["clean", "-fd", "--quiet", "--", "results"], { cwd: EXECUTOR_DIR, ...opts });
       }
@@ -168,41 +204,70 @@ function executorPrompt(item) {
     `4. Execute a spec no escopo dela (read-only quando a spec assim exigir). Fonte inacessivel = registrar NAO VERIFICADO com endpoint/status/limitacao. Nunca emita segredos, tokens ou .env. Revalide contagens historicas antes de afirmar qualquer estado atual.`,
     `5. Grave o retorno do contrato v1: results/<basename>-<spec_sha8>.json (schema gpt-openbot-bridge/result@1, status done|failed|rejected_needs_approval, evidence sem segredos) e .md (Resultado/Resumo/Evidencias/Pendencias). Adicione a linha ao results/STATUS.md SOMENTE via helper: node scripts/append-status.mjs --spec-path ${item.specPath} --status <done|failed|rejected_needs_approval> --files results/<basename>-<spec_sha8>.json,results/<basename>-<spec_sha8>.md . Nunca faca append manual no STATUS (exit 3 do helper = par duplicado: pare sem commitar). O arquivo de claim em results/claims/ ja foi commitado e pushed pelo dispatcher antes desta sessao: nao o altere.`,
     `6. Commit SOMENTE do par de results desta spec + linha do STATUS: feat(results): ${item.specId} ${item.sha8}. Push em origin main; se falhar, fetch e tente mais uma vez; persistindo, pare e reporte.`,
-    `7. Resposta final em ate 10 linhas: spec_id, status, arquivos gravados, sha do commit de retorno (ou bloqueio).`,
+    `7. Orçamento operacional: NO MAXIMO 40 chamadas de ferramenta no total; nao releia arquivos ja lidos; nao repita git fetch/pull alem do passo 1. Se estourar o orcamento, pare e responda blocked-orcamento-esgotado com o que ja levantou, sem gravar nada.`,
+    `8. Resposta final em ate 10 linhas: spec_id, status, arquivos gravados, sha do commit de retorno (ou bloqueio).`,
   ].join("\n");
+}
+
+const EXECUTOR_LOG = path.join(root, ".bridge-dispatch-output.log");
+
+function killTree(child, force) {
+  // Windows: child.kill() leaves opencode grandchildren (serve/MCPs)
+  // orphaned; taskkill /T terminates the whole tree (review S3).
+  if (process.platform === "win32" && child.pid && force) {
+    try {
+      spawnSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore", timeout: 30000 });
+    } catch {}
+  }
+  try {
+    child.kill();
+  } catch {}
 }
 
 async function runExecutor(item) {
   const child = spawn(
     "opencode",
     ["run", "--auto", "--model", MODEL, "--title", `bridge-dispatch ${item.specId} ${item.sha8}`, executorPrompt(item)],
-    { cwd: EXECUTOR_DIR, encoding: "utf8" },
+    { cwd: EXECUTOR_DIR },
   );
+  // Tee every chunk to a local log file (gitignored): with piped stdout the
+  // CLI may buffer output until a graceful exit, so a hard taskkill at the
+  // time cap used to destroy ALL evidence (round-2: 90 min, zero bytes).
   let output = "";
+  let bytes = 0;
+  let chunks = 0;
+  let timedOut = false;
+  try {
+    fs.appendFileSync(EXECUTOR_LOG, `\n===== ${new Date().toISOString()} ${item.specPath}@${item.sha8} =====\n`, "utf8");
+  } catch {}
   const onData = (d) => {
-    output += d.toString();
+    chunks++;
+    bytes += d.length;
+    const s = d.toString();
+    output += s;
     if (output.length > 200000) output = output.slice(-200000);
+    try {
+      fs.appendFileSync(EXECUTOR_LOG, s, "utf8");
+    } catch {}
   };
   child.stdout.on("data", onData);
   child.stderr.on("data", onData);
+  // Soft kill first (lets the CLI flush buffered output / finish a tool
+  // call), hard tree-kill only after a grace period (round-2 diagnosis).
+  let grace = null;
   const timer = setTimeout(() => {
-    // Windows: child.kill() leaves opencode grandchildren (serve/MCPs)
-    // orphaned; taskkill /T terminates the whole tree (review S3).
-    if (process.platform === "win32" && child.pid) {
-      try {
-        spawnSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore", timeout: 30000 });
-      } catch {}
-    }
-    try {
-      child.kill();
-    } catch {}
+    timedOut = true;
+    killTree(child, false);
+    grace = setTimeout(() => killTree(child, true), 30000);
   }, MAX_RUN_MS);
   const exitCode = await new Promise((resolve) => {
     child.on("close", (code) => resolve(code ?? -1));
     child.on("error", () => resolve(-1));
   });
   clearTimeout(timer);
-  return { exitCode, output };
+  if (grace) clearTimeout(grace);
+  if (timedOut) killTree(child, true);
+  return { exitCode, output, bytes, chunks, timedOut };
 }
 
 function classify(output) {
@@ -212,12 +277,13 @@ function classify(output) {
 }
 
 const now = new Date();
-const { orca, openbotDirect } = collectPending();
+const { orca, openbotDirect, blocked } = collectPending();
 const oldestOrcaAgeMin = orca.length ? orca[0].ageMin : null;
 const summary = () =>
-  `BRIDGE_DISPATCH ${dryRun ? "DRY-RUN " : ""}ok queue_orca=${orca.length} queue_openbot_direct=${openbotDirect.length} oldest_orca_age_min=${oldestOrcaAgeMin ?? "-"} model=${MODEL}`;
+  `BRIDGE_DISPATCH ${dryRun ? "DRY-RUN " : ""}ok queue_orca=${orca.length} queue_openbot_direct=${openbotDirect.length} queue_blocked=${blocked.length} oldest_orca_age_min=${oldestOrcaAgeMin ?? "-"} model=${MODEL}`;
 
 for (const item of openbotDirect) console.log(`  queue_openbot_direct: ${item.specPath}@${item.sha8} age_min=${item.ageMin} (nunca local)`);
+for (const item of blocked) console.log(`  queue_blocked: ${item.specPath}@${item.sha8} age_min=${item.ageMin} reason=${item.reason} (nunca local sem roteamento explicito)`);
 
 const state = loadState();
 state.lastCheckAt = now.toISOString();
@@ -234,20 +300,20 @@ if (runningFresh && !dryRun) {
 
 // Pick the oldest eligible orca_local pending spec.
 let pick = null;
-let blocked = 0;
+let blockedCount = 0; // pick-loop counter (distinct from queue_blocked list)
 for (const item of orca) {
   const key = `${item.specPath}@${item.sha8}`;
   const claim = state.claims[key];
   if (claim && claim.status === "done") continue;
-  if (claim && claim.attempts >= MAX_ATTEMPTS) { blocked++; continue; }
-  if (claim && claim.nextRetryAt && Date.parse(claim.nextRetryAt) > now.getTime()) { blocked++; continue; }
-  if (item.ageMin * 60000 < MIN_PENDING_AGE_MS) { blocked++; continue; }
+  if (claim && claim.attempts >= MAX_ATTEMPTS) { blockedCount++; continue; }
+  if (claim && claim.nextRetryAt && Date.parse(claim.nextRetryAt) > now.getTime()) { blockedCount++; continue; }
+  if (item.ageMin * 60000 < MIN_PENDING_AGE_MS) { blockedCount++; continue; }
   pick = { item, key, claim };
   break;
 }
 
 if (!pick) {
-  const outcome = orca.length === 0 ? "idle-no-pending" : blocked > 0 ? "idle-waiting" : "idle";
+  const outcome = orca.length === 0 ? "idle-no-pending" : blockedCount > 0 ? "idle-waiting" : "idle";
   console.log(`${summary()} outcome=${outcome}`);
   if (!dryRun) saveState(state);
   process.exit(0);
@@ -308,7 +374,7 @@ state.claims[pick.key] = {
 saveState(state);
 console.log(`${summary()} claiming ${pick.key} spec_id=${pick.item.specId} attempt=${prevAttempts + 1}/${MAX_ATTEMPTS}`);
 
-const { exitCode, output } = await runExecutor(pick.item);
+const { exitCode, output, bytes: execBytes, chunks: execChunks, timedOut } = await runExecutor(pick.item);
 
 // Re-check STATUS (origin after fetch; executor-clone file covers
 // unpushed commits). NEVER throw here: a crash after execution would
@@ -326,7 +392,14 @@ if (originDone.has(pick.key)) {
   outcome = "done-unpushed";
   state.claims[pick.key] = { ...state.claims[pick.key], status: "done", finishedAt: new Date().toISOString(), note: "result in local STATUS but not on origin/main yet" };
 } else {
-  const cls = exitCode === 0 ? { kind: "exit0-no-result", retryMs: 30 * 60 * 1000 } : classify(output);
+  // Zero-byte output at the time cap = buffered pipe destroyed by the
+  // kill (or a session stuck before first output): back off like quota,
+  // and record the telemetry so the next diagnosis starts from evidence.
+  const cls = timedOut && execBytes === 0
+    ? { kind: "timeout-no-output", retryMs: 60 * 60 * 1000 }
+    : exitCode === 0
+      ? { kind: "exit0-no-result", retryMs: 30 * 60 * 1000 }
+      : classify(output);
   outcome = `failed:${cls.kind}`;
   const attemptsNow = state.claims[pick.key].attempts;
   state.claims[pick.key] = {
@@ -334,7 +407,7 @@ if (originDone.has(pick.key)) {
     status: attemptsNow >= MAX_ATTEMPTS ? "failed-max-attempts" : "failed",
     finishedAt: new Date().toISOString(),
     nextRetryAt: attemptsNow >= MAX_ATTEMPTS ? null : new Date(Date.now() + cls.retryMs).toISOString(),
-    lastError: `${cls.kind} exit=${exitCode} :: ${output.replace(/\s+/g, " ").slice(-300)}`,
+    lastError: `${cls.kind} exit=${exitCode} bytes=${execBytes} chunks=${execChunks} timedOut=${timedOut} (tee: .bridge-dispatch-output.log) :: ${output.replace(/\s+/g, " ").slice(-300)}`,
   };
 }
 // Best-effort claim lifecycle update in the ledger (done/abandoned).

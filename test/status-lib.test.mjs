@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseDoneKeys, parsePairStatuses, parseSpecCommitLog } from "../scripts/status-lib.mjs";
+import { parseDoneKeys, parsePairStatuses, parseSpecCommitLog, orcaPendingAlertKey, failedPairAlertKey } from "../scripts/status-lib.mjs";
 
 const PIPE_STATUS = [
   "| spec_id | spec_path | spec_sha8 | status | files | finished_at |",
@@ -75,6 +75,16 @@ test("parseSpecCommitLog: bare %H (watcher format) yields commitSec null", () =>
   const m = parseSpecCommitLog("3333333333333333333333333333333333333333\nagents/specs/x.json");
   assert.equal(m.get("agents/specs/x.json").commitSec, null);
   assert.equal(m.get("agents/specs/x.json").shaFull.slice(0, 8), "33333333");
+});
+
+test("alert keys: stable across runs (no volatile age/timestamp embedded)", () => {
+  const a = orcaPendingAlertKey("agents/specs/x.json", "abcd1234");
+  assert.equal(a, orcaPendingAlertKey("agents/specs/x.json", "abcd1234"));
+  assert.equal(a, "orca-pending:agents/specs/x.json@abcd1234");
+  assert.ok(!/\d+min/.test(a), "age must not be part of the dedupe key (round-2 bug)");
+  const f = failedPairAlertKey("agents/specs/y.json@12345678");
+  assert.equal(f, "failed-pair:agents/specs/y.json@12345678");
+  assert.notEqual(a, f);
 });
 
 test("parseSpecCommitLog: empty input and paths before any header are ignored", () => {

@@ -41,6 +41,16 @@ export function parsePairStatuses(statusText) {
   return pairStatuses;
 }
 
+// Stable dedupe keys for ops-panel alerts (review round 2). The KEY must
+// never embed volatile values (ages, timestamps, counters): the hourly
+// panel dedupes by key, so a key that changes every run re-alerts hourly.
+export function orcaPendingAlertKey(specPath, sha8) {
+  return `orca-pending:${specPath}@${sha8}`;
+}
+export function failedPairAlertKey(pairKey) {
+  return `failed-pair:${pairKey}`;
+}
+
 // Parses ONE batched `git log --pretty=format:%H[|%ct] --name-only`
 // output (newest-first) into path -> { shaFull, commitSec|null }.
 // The first occurrence of a path wins (it is the newest commit).
