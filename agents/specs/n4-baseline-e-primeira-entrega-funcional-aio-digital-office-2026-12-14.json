@@ -113,5 +113,10 @@
     ]
   },
   "priority": "URGENTE",
-  "execution_mode": "Use agentes e ferramentas existentes como executores técnicos; não misturar com o projeto/pasta de criação e evolução de agentes."
+  "execution_mode": "Use agentes e ferramentas existentes como executores técnicos; não misturar com o projeto/pasta de criação e evolução de agentes.",
+  "status": "approved",
+  "id": "n4-baseline-e-primeira-entrega-funcional-aio-digital-office-2026-12-14",
+  "version": "1.0",
+  "purpose": "Concluir a baseline técnica N4 do AIO Digital Office M01-M14 e executar, quando tecnicamente seguro, a primeira entrega funcional isolada com testes e readback.",
+  "approved_by_ceo": true
 }
