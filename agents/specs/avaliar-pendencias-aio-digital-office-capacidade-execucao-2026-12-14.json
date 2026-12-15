@@ -1,0 +1,157 @@
+{
+  "spec_id": "avaliar-pendencias-aio-digital-office-capacidade-execucao-2026-12-14",
+  "title": "Avaliar pendências do AIO Digital Office e identificar o que pode ser executado",
+  "requested_by": "CEO",
+  "project": "AIO DIGITAL OFFICE",
+  "front_scope": [
+    "M06 — Segurança & Risk",
+    "Engenharia, repositório e qualidade",
+    "Manutenção e sincronização documental",
+    "Construção e evolução N4 dos 14 módulos",
+    "Reconciliação documental e inventário"
+  ],
+  "objective": "Receber a relação consolidada de pendências do AIO DIGITAL OFFICE, conferir cada item nas fontes atuais acessíveis e informar o que a equipe técnica/Orca pode executar, o que pode apenas diagnosticar, o que depende de decisão ou autorização do CEO e o que está desatualizado, duplicado, resolvido ou sem evidência suficiente. O objetivo é propor a melhor sequência prática e reduzir pendências sem misturar o trabalho da pasta específica de criação/evolução dos agentes.",
+  "source_context": {
+    "canonical_security_record": "https://app.notion.com/434fd84ad777818eaca4f79d7f0198bb",
+    "repository_review": "https://app.notion.com/434fd84ad77781c5b247d4e707350d5d",
+    "maintenance_record": "https://app.notion.com/435fd84ad77781dd8cb5ded3f39b93ee",
+    "n4_baseline_record": "https://app.notion.com/435fd84ad77781d8b15cfbf16ef171df",
+    "bridge_repository": "wfjajara/gpt-openbot-bridge",
+    "target_repository": "wfjajara/aio-digital-office",
+    "note": "A relação abaixo é uma consolidação inicial baseada em registros Notion recuperados; não presumir que todos os estados ou contagens ainda são atuais. Revalidar antes de recomendar execução."
+  },
+  "consolidated_backlog": [
+    {
+      "area": "M06 — Segurança & Risk / UAA-SEC-06",
+      "items": [
+        "Desbloquear a leitura individual dos alertas Dependabot: execução anterior recebeu HTTP 403 Resource not accessible by integration.",
+        "Produzir inventário individual dos alertas: pacote/ecossistema, CVE/GHSA, versões vulneráveis/corrigidas, manifestos/caminhos, dependência direta/transitiva, escopo, breaking changes e correções disponíveis.",
+        "Atualizar a contagem de alertas; o snapshot histórico de 14/12 indicava 30 (22 high, 8 medium), mas não é contagem atual confirmada.",
+        "Após análise individual, propor plano de remediação e validação; nenhuma correção foi autorizada nesta tarefa."
+      ],
+      "known_verified": [
+        "Secret Scanning, Push Protection, Dependabot Alerts e Dependabot Security Updates foram reportados habilitados no snapshot consultado em 14/12.",
+        "Proteção de main foi configurada anteriormente com PR obrigatório, uma aprovação e check unit-tests obrigatório; a configuração foi reportada verificada.",
+        "A análise individual Dependabot falhou por falta de permissão de leitura; nenhum alerta individual foi validado naquela execução."
+      ]
+    },
+    {
+      "area": "Engenharia, repositório e qualidade",
+      "items": [
+        "REPO-CI-01: determinar causa raiz das falhas históricas do Test sync runner; logs anteriores estavam indisponíveis/404 e causa não determinada.",
+        "REPO-CI-02: verificar se existe CI válido e aprovado no HEAD atual, sem inferir sucesso a partir de execuções antigas.",
+        "PR #45: conferir estado atual, gates, checks, revisão de segurança e se permanece OPEN/DRAFT/UNMERGED; não fazer merge.",
+        "REPO-EXT-01: situação do GitHub Actions billing/runner permanece não verificada.",
+        "REPO-EXT-02: revisão/ratificação da licença proprietária permanece pendente de decisão institucional e eventual avaliação jurídica.",
+        "REPO-DEP-01: atualizar inventário de PRs/branches/alertas Dependabot e realizar triagem técnica sem merge ou fechamento."
+      ],
+      "known_verified": [
+        "A proteção administrativa de main foi aplicada e verificada; não reabrir como pendência sem evidência de regressão.",
+        "Houve histórico de 14 PRs Dependabot abertos em consulta anterior; não tratar esse número como atual.",
+        "PR #45 estava OPEN/DRAFT/UNMERGED no último registro consolidado disponível."
+      ]
+    },
+    {
+      "area": "Manutenção e sincronização documental",
+      "items": [
+        "GOOGLE_SERVICE_ACCOUNT_JSON ausente; identificar dependência e procedimento seguro, sem criar ou alterar secrets.",
+        "Aprovações de caminhos + SHA-256 pendentes no gate de publicação.",
+        "Ruleset de branch protection com bypass do bot a definir; reconciliar com a proteção atual de main antes de qualquer recomendação.",
+        "Destino/política de preservação dos snapshots pré-gate já públicos a decidir.",
+        "Ratificação de LICENSE pendente.",
+        "DO-5 e DO-3 restantes: localizar itens exatos no backlog e determinar escopo/status atual.",
+        "Avaliar boxsdk v10: compatibilidade, impacto e plano de atualização, sem atualizar dependências.",
+        "Triar Dependabot vendor e dependências relacionadas."
+      ],
+      "known_verified": [
+        "Manutenção de 13/12 registrou 37 testes unitários OK e scripts/verify.ps1 ALL OK naquela execução.",
+        "Correções seguras de links, mojibake, guards, CI para docs e gate de publicação foram reportadas aplicadas na branch de manutenção."
+      ]
+    },
+    {
+      "area": "Construção e evolução N4 — 14 módulos",
+      "items": [
+        "N4-BASE-01: localizar e confirmar o código-fonte executável do portal.",
+        "N4-BASE-02: mapear repositórios canônicos de implementação de M02–M14 e mapeamento de M01.",
+        "N4-BASE-03: reconciliar placeholders do README de arquitetura com fontes canônicas.",
+        "N4-BASE-04: atualizar a matriz de implementação e verificar os 490 critérios marcados como não verificados no baseline histórico, por módulo e evidência.",
+        "N4-BASE-05: reconciliar falha do workflow de sincronização documental e estado dos destinos.",
+        "N4-BASE-07: reconciliar divergência entre visibilidade pública do repositório e descrição de repositório privado."
+      ],
+      "known_verified": [
+        "N4-BASE-06, ausência de proteção de main, foi superado pela configuração aplicada e verificada; não tratar como aberto sem evidência nova.",
+        "Os 490 critérios são contagem histórica do baseline, não contagem atual confirmada."
+      ]
+    },
+    {
+      "area": "Reconciliação documental e inventário",
+      "items": [
+        "Revalidar os 50 arquivos Box fora do manifesto v8 apontados em levantamento anterior.",
+        "Revalidar os 86 arquivos Dropbox fora do manifesto apontados em levantamento anterior.",
+        "Classificar famílias documentais correspondentes entre Box e Dropbox e identificar duplicidades/divergências.",
+        "Comparar manifesto, configuração do sincronizador e conteúdo realmente exportado.",
+        "Verificar cobertura real de databases Notion, exportação de databases e contagem de páginas."
+      ],
+      "known_verified": [
+        "50 e 86 são contagens históricas e precisam ser revalidadas antes de qualquer plano de movimentação ou sincronização."
+      ]
+    }
+  ],
+  "requested_output": {
+    "format": "Relatório Markdown + JSON de retorno conforme docs/operations/return-contract.md e uma entrada append-only em results/STATUS.md.",
+    "sections": [
+      "Resumo executivo e data/hora UTC da coleta.",
+      "Tabela item a item com ID, estado atual, evidência consultada, confiança/limitação e fonte.",
+      "O que o Orca/equipe técnica pode executar imediatamente em modo read-only.",
+      "O que pode ser executado sem risco após autorização já existente, se houver evidência clara do escopo.",
+      "O que depende de decisão/aprovação específica do CEO.",
+      "O que está bloqueado por permissões, credenciais ausentes, plano/serviço ou terceiro.",
+      "Itens resolvidos, duplicados, desatualizados ou que devem ser removidos da fila após evidência.",
+      "Plano de execução proposto em ordem de dependência, com responsável, critério objetivo de conclusão e pré-requisitos.",
+      "Estimativa qualitativa de esforço e riscos, sem inventar prazos.",
+      "Lacunas de informação e comandos/consultas recomendados para a próxima etapa."
+    ],
+    "status_labels": [
+      "EM ANDAMENTO",
+      "AGUARDANDO TERCEIRO",
+      "AGUARDANDO DECISÃO DO CEO",
+      "BLOQUEADO",
+      "CONCLUÍDO",
+      "NÃO VERIFICADO"
+    ],
+    "evidence_labels": [
+      "APPROVED",
+      "IMPLEMENTED",
+      "TESTED",
+      "VERIFIED",
+      "SYNCED"
+    ]
+  },
+  "execution_authority": {
+    "allowed_now": [
+      "Inspeções read-only no repositório alvo, GitHub, branches, PRs, workflows, checks, arquivos e documentação acessíveis.",
+      "Leitura dos registros e artefatos já existentes e comparação com a lista recebida.",
+      "Diagnóstico de permissões disponíveis sem alterá-las; não acessar, exibir ou reproduzir tokens, secrets, .env ou credenciais.",
+      "Executar apenas verificações estritamente read-only e não mutantes que não alterem dados, estado remoto, arquivos, workflows ou ambientes.",
+      "Produzir recomendações, matriz de dependências, plano de execução e relatório de evidências."
+    ],
+    "prohibited_without_new_specific_approval": [
+      "Não editar arquivos, manifestos, lockfiles, workflows, branches, PRs, issues, configurações ou permissões no repositório aio-digital-office.",
+      "Não fazer merge, push, commit, deploy, publicação, sincronização ou promoção de candidatos.",
+      "Não criar, alterar ou remover secrets, tokens, credenciais, integrações, regras de branch ou configurações GitHub.",
+      "Não aplicar correções Dependabot, atualizar dependências ou fechar alertas/PRs.",
+      "Não movimentar, excluir, renomear, sobrescrever, compartilhar ou reorganizar arquivos em Dropbox, Box ou Notion.",
+      "Não alterar conteúdo do Notion; somente leitura das fontes existentes.",
+      "Não criar tarefas ou iniciar trabalho da pasta específica de criação/evolução dos agentes. A equipe técnica é apenas meio de execução desta avaliação.",
+      "Não realizar gastos, contratar serviços, ativar planos pagos ou mudar a configuração de agentes/permissões full."
+    ],
+    "approval_boundary": "A solicitação do CEO autoriza enviar a relação e solicitar avaliação de capacidade. Ela NÃO autoriza execução mutante das pendências. Qualquer ação de impacto deve ser apresentada separadamente com escopo, diff/plano, risco e critério de validação para aprovação específica."
+  },
+  "operational_notes": [
+    "Ler results/STATUS.md e docs/operations/return-contract.md antes de executar; respeitar correlação spec_path + SHA8 e não duplicar resultados.",
+    "A spec deve ser tratada como avaliação de pendências do projeto AIO DIGITAL OFFICE, não como tarefa de criação de agentes.",
+    "Não inferir que um workflow com conclusão success significa entrega webhook bem-sucedida; verificar artefatos de falha quando aplicável.",
+    "Se uma fonte não estiver acessível, registrar NÃO VERIFICADO com endpoint/status/limitação, sem adivinhar.",
+    "Não repetir consultas já feitas sem hipótese ou objetivo novo."
+  ]
+}
