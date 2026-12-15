@@ -1,0 +1,35 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "continuidade-criacao-agentes-aio-reconciliacao-e-diretoria-executiva-2026-12-15",
+  "spec_path": "agents/specs/continuidade-criacao-agentes-aio-reconciliacao-e-diretoria-executiva-2026-12-15.json",
+  "spec_sha": "618fc576d0bba06d3e0397066cfa54a8a0c38da6",
+  "delivery_id": "polling-gpt-spec-watch-2026-12-15T03:53:45Z",
+  "status": "failed",
+  "summary": "BLOQUEADO/NAO EXECUTADO por AG-21: spec OPENBOT_DIRECT read-only veda AG-21/Orca/externo e nao autoauditar. Matriz executiva e mapa de materializacao nao produzidos por este produtor; nada alterado.",
+  "evidence": {
+    "motivo": "execution_target=OPENBOT_DIRECT; instrucao: Nao usar Orca local, Bridge executor, AG-21 nem executor externo como substituto; manter AG-21 exclusivamente GitHub Integration & Communication; nao autoauditar. approved_by_ceo=true, mode=read_only, executor compativel nao e este produtor.",
+    "readback_status_md": {
+      "execucao-direta-openbot-auditoria-funcional-dez-agentes-2026-12-15": "failed b7cd06a7",
+      "distribuir-rotinas-diarias-dez-agentes-sem-sobreposicao-2026-12-15": "failed 7a991804",
+      "estado-atual-e-proxima-fase-criacao-agentes-aio-2026-12-15": "failed 65a00d65 (este run, executor)",
+      "fechar-fase1-roster-agentes-openbot-2026-12-14": "done 1de8a281",
+      "fase2-especializar-atribuir-agentes-openbot-2026-12-15": "failed 5d536f13",
+      "fase2b-corrigir-ag21-skills-rotinas-testes-openbot-2026-12-15": "failed 163e7ee0"
+    },
+    "nao_verificado": [
+      "Fontes canonicas Notion listadas na spec (AIO_HUB_AGENT_ORGANIZATION_v3.0, AIO-AGENT-REGISTRY-001, AIO-ORG-BASE-001, ARQ-001, AIO-OPS-CONTRACT-001 e perfis AG-02/AG-12/AG-20/AG-14): nao consultadas por este produtor",
+      "Mapeamentos AG-12=CTO, AG-20=CFO, AG-14=CPO, AG-02=COO, AG-03=CMO: A DEFINIR/NAO VERIFICADO, nao presumidos",
+      "Fronteiras NOA/JARVIS/Orquestrador Central/Paperclip/ANOA: matriz executiva nao produzida neste run",
+      "Hierarquia AG-05/AG-06: A DEFINIR"
+    ],
+    "mudancas": "nenhuma instancia/agente/perfil/rotina/configuracao criada ou alterada; apenas artefatos em results/",
+    "decisao_necessaria": "Control plane OpenBot executar diretamente com leitura das fontes canonicas, ou CEO reescopar formalmente o executor."
+  },
+  "artifacts": [
+    "results/continuidade-criacao-agentes-aio-reconciliacao-e-diretoria-executiva-2026-12-15-618fc576.json",
+    "results/continuidade-criacao-agentes-aio-reconciliacao-e-diretoria-executiva-2026-12-15-618fc576.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-15T03:53:45Z",
+  "finished_at": "2026-12-15T03:53:45Z"
+}
