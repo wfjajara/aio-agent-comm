@@ -1,0 +1,30 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "aio-global-portfolio-technical-backlog-orca-2026-12-15",
+  "spec_path": "agents/specs/aio-global-portfolio-technical-backlog-orca-2026-12-15.json",
+  "spec_sha": "b8372cabbbe4b0dd0c6f8d9bd634dadb46bde09b",
+  "delivery_id": "polling-orca-executor-2026-12-15T22:45:00Z",
+  "status": "done",
+  "summary": "Inventario/triagem tecnica global read-only via gh (14 repos) + deduplicacao contra STATUS: correcoes ja em PRs abertos (ADO SEC-06 draft, Dependabot) seguem pendentes de merge pelo CEO; nenhuma mutacao fora do bridge, Notion ou secret. Entidades sem repo identificado e fontes Notion sem ID permanecem ABERTO/BLOQUEADO; nao declara conclusao global.",
+  "evidence": {
+    "cutoff_utc": "2026-12-15T22:45:00Z",
+    "method": "git fetch/pull --ff-only no clone do bridge; gh repo list e gh pr/issue list read-only em wfjajara/*; nenhum checkout local de outro repo tocado; anti-corrida refeita com fetch + recheck do STATUS em origin/main antes de gravar (spec ainda pendente, idade >15 min do commit b8372cab)",
+    "approved_by_ceo": true,
+    "execution_target": "ORCA_LOCAL",
+    "repo_coverage": "14 repos via gh repo list: gpt-openbot-bridge PUBLIC pushed 2026-12-15T22:38:18Z, aio-visual-atlas PUBLIC 2026-12-15T22:26:08Z, aio-digital-office PUBLIC 2026-12-15T22:25:07Z, aio-setup-playbook PRIVATE 2026-12-15T21:58:15Z, ai-business-studio PUBLIC 2026-12-15T15:57:19Z, aio.io PUBLIC 2026-12-14T12:09:56Z, aio-prop-control-plane-dev PUBLIC 2026-12-14T06:18:26Z, aio-hub PUBLIC 2026-12-14T03:55:45Z, aio-private-vault PRIVATE 2026-12-14T03:09:22Z (detalhe nao consultado neste run), aio-framework PUBLIC 2026-12-14T03:08:23Z, ai-agent-bridge PUBLIC 2026-12-14T01:26:22Z, aiomoney PUBLIC 2026-12-14T00:37:01Z, autonomous-genesis-network PUBLIC 2026-12-14T00:34:01Z, aiox-core PUBLIC 2026-12-13T15:49:36Z",
+    "open_pr_issue_counts": "gpt-openbot-bridge PR0/ISS0; aio-visual-atlas PR0/ISS0; aio-digital-office PR3/ISS2; aio-setup-playbook PR1/ISS1; ai-business-studio PR12/ISS0; aio.io PR1/ISS0; aio-prop-control-plane-dev PR0/ISS0; aio-hub PR0/ISS0; aio-framework PR0/ISS0; ai-agent-bridge PR0/ISS0; aiomoney PR0/ISS0; autonomous-genesis-network PR4/ISS0; aiox-core PR0/ISS nao capturado na saida truncada do loop",
+    "open_prs_detalhe": "ai-business-studio: #23 docs(maintenance) reports exception OPEN 2026-12-15T15:57:41Z + #12-#22 dependabot bumps (fastify, postcss e dev deps em /.aiox-core/scripts/diagnostics/health-dashboard); autonomous-genesis-network: #13-#16 dependabot bumps; aio-digital-office: #49/#48/#45 SEC-06 DRAFT (ja evidenciados no retorno aio-do 7b0c413b, checks unit-tests SUCCESS lidos la); aio.io: #29 docs(maintenance) OPEN; aio-setup-playbook: #6 fix(maintenance) OPEN",
+    "dedup_vs_status": "Nao reexecutar trabalho ja retornado: aio-do-separacao-documental-tecnica-orca-2026-12-15 (7b0c413b, done, commit 1bf06b4), avaliar-pendencias-aio-digital-office-capacidade-execucao-2026-12-14 (ad0793b9, done), n4-baseline (c2e6df53/e35e39af), uaa-sec-06 (c4b8d773). Esta spec global referencia esses retornos como evidencia tecnica existente do AIO Digital Office em vez de duplicar correcoes.",
+    "entities_sem_repo_identificado": "Na lista de 14 repos nao ha match dedicado para HUMANOVA, BizCompass AI, Venture Builder, ORB/Second Brain; AIO Prop Intelligence vs AIO Prop Trade nao distinguidos do repo unico aio-prop-control-plane-dev; AIO Money presumivel aiomoney NAO VERIFICADO como mapa canonico. Status ABERTO/NAO VERIFICADO - nao presumir inexistencia, apenas limite de cobertura da listagem gh",
+    "notion_sources": "Spec nomeia paginas canônicas apenas por titulo (REGISTRO MESTRE AIO-ECOSYSTEM-MASTER-REGISTER-001 v1.1, AIO-GOV-PENDING-001, AIO GLOBAL WORKSPACE), sem IDs/URLs; nenhuma ferramenta Notion invocada neste run e a spec proibe criar/editar paginas Notion. Matriz completa a partir do Registro Mestre integral permanece BLOQUEADO por acesso/identificador",
+    "layers": "APPROVED: approved_by_ceo=true respeitado. IMPLEMENTED neste run: apenas este par results/ no bridge. TESTED: nenhum teste local reexecutado (checkouts alheios nao tocados; evidencia TESTED limitada a checks remotos ja lidos em retornos anteriores). VERIFIED: estado GitHub lido via gh nesta data. SYNCED: nenhum (sem merge/deploy/sync); nao declarar conclusao global",
+    "mutations_outside_bridge": "none: sem merge em main, deploy, alteracao de visibilidade/permissoes/secrets/tokens/branch protection, gasto, exclusao ou correcao em branch isolada de outro repo neste run; correcoes candidatas ja existem nos PRs abertos listados e aguardam revisao/merge reservados ao CEO"
+  },
+  "artifacts": [
+    "results/aio-global-portfolio-technical-backlog-orca-2026-12-15-b8372cab.json",
+    "results/aio-global-portfolio-technical-backlog-orca-2026-12-15-b8372cab.md"
+  ],
+  "executor": "Orca/OpenCode bridge executor",
+  "started_at": "2026-12-15T22:42:11Z",
+  "finished_at": "2026-12-15T22:45:00Z"
+}
