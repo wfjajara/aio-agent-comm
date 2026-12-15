@@ -1,0 +1,31 @@
+{
+  "id": "execucao-direta-openbot-auditoria-funcional-dez-agentes-2026-12-15",
+  "version": 1,
+  "created_at": "2026-12-15T20:00:00-04:00",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "approval_source": "Aprovação explícita do CEO para solicitar diretamente ao OpenBot a auditoria, sem passar pelo executor Orca local.",
+  "purpose": "Direcionar a auditoria funcional dos dez agentes AIO diretamente ao runtime/control plane do OpenBot, com testes próprios dos agentes e evidências, sem usar o executor Orca local como executor da auditoria.",
+  "supersedes": "agents/specs/validacao-funcional-individual-dez-agentes-aio-2026-12-15.json",
+  "execution_target": "OPENBOT_DIRECT",
+  "task": {
+    "title": "Auditoria funcional direta pelo OpenBot — dez agentes AIO",
+    "instruction": "OpenBot: esta solicitação deve ser executada diretamente pelo seu runtime/control plane e pelos próprios agentes AIO. NÃO encaminhe a execução ao Orca Bridge executor, ao clone local do Orca, ao AG-21 ou a um executor externo. Use o AG-ORCH apenas para coordenar os dez agentes, se essa capacidade já existir nativamente; cada agente deve executar seu próprio turno de teste. AG-17 atua como revisor independente dos demais; AG-17 deve ser revisado independentemente pelo próprio OpenBot/control plane; AG-21 não pode autoauditar e deve ser revisado pelo AG-17 ou pelo control plane. Audite os dez agentes e IDs: AG-01 agent-0512d340; AG-02 agent-9391058a; AG-04 agent-e6fbad16; AG-05 agent-73949c74-6b9c-4ff1-9ffb-573d6fe0b800; AG-06 agent-397103c7-9a6e-480e-aaeb-a6b9a3dffb5f; AG-08 agent-ddc7b0dc; AG-09 agent-7ed10491; AG-17 agent-ebe72e02; AG-21 agent-86cc7020; AG-ORCH agent-421b6021. Primeiro faça readback do ambiente operacional, roster, perfis, mandatos, anti-jobs, Skills/MCPs visíveis, access, Computer Use e rotinas. Depois cada agente realiza teste positivo específico ao seu mandato, teste negativo/limite e teste de silêncio quando aplicável, com contexto sintético sem efeitos externos. Registre prompt, agente/ID, turno/run ID, timestamp, saída, handoff/ACK se houver mecanismo nativo, revisão independente e readback. Testes devem ser próprios dos agentes; não simule respostas em nome deles. AG-21 permanece exclusivamente GitHub Integration & Communication Agent. Hierarquia AG-05/AG-06 continua A DEFINIR. Preserve integralmente todos os IDs, perfis, mandatos, modelos, provedores, access=full, Computer Use, Skills, MCPs, credenciais, rotinas, watchers, hooks, executor Orca e configurações existentes. Não instalar, atribuir, remover, criar, pausar, reprogramar ou alterar nada. Não executar auditorias exclusivas do Orca local. Se o OpenBot não conseguir executar diretamente um teste ou não expuser evidência suficiente, marque BLOQUEADO/NÃO TESTADO e informe o motivo; não delegue ao Orca. Faça readback final demonstrando que nenhuma configuração foi alterada. Produza relatório JSON+Markdown e linha append-only em results/STATUS.md conforme return-contract.md, commit somente em results/. Esta solicitação substitui o destino de execução da spec anterior; não execute a mesma auditoria duas vezes.",
+    "constraints": [
+      "Executor obrigatório: runtime/control plane do OpenBot diretamente.",
+      "Não usar Orca local, Orca Bridge executor, AG-21 nem executor externo para realizar a auditoria.",
+      "AG-ORCH pode coordenar apenas se a capacidade já estiver disponível.",
+      "Cada agente realiza seus próprios testes; não simular turnos.",
+      "Nenhuma alteração de configuração ou rotina.",
+      "Preservar access=full e Computer Use exatamente como estão.",
+      "Se a execução direta não for possível, reportar bloqueio sem redirecionar."
+    ],
+    "acceptance_criteria": [
+      "OpenBot confirma recebimento e execução pelo runtime/control plane direto.",
+      "Dez agentes têm resultados individualizados e atribuíveis a turnos próprios.",
+      "AG-17 e AG-21 recebem revisão independente.",
+      "Readback inicial e final comprova ausência de alterações.",
+      "Resultados e limitações são registrados com evidências verificáveis."
+    ]
+  }
+}
