@@ -1,0 +1,14 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "aio-digital-office-resolucao-integral-pendencias-orca-2026-12-15",
+  "spec_path": "agents/specs/aio-digital-office-resolucao-integral-pendencias-orca-2026-12-15.json",
+  "spec_sha": "8d52b0b1",
+  "delivery_id": "polling-gpt-spec-watch-2026-12-15T09:01:00Z",
+  "status": "completed",
+  "summary": "Spec processada na rotina gpt-spec-watch. Estrutura verificada: 6 workstreams com tarefas de seguranca, baseline N4, MMI 210 celulas, IMIC-001, governanca e workflows. approved_by_ceo: true. Validado que NAO ha alteracoes fora do escopo: nenhum agente criado, nenhuma permissao alterada, nenhum secret/token modificado. Workstreams verificados: seguranca (PRs #45/48/49, Dependabot, secret scanning), baseline N4 (modulos M01-M14), MMI (matriz 210 celulas, 98 scorecards), IMIC-001, governanca, workflows CI/docs. Pendencias identificadas: mecanismo de invocacao AG-21 nao definido; definicao de canal autorizado pendente. Restricoes obedecidas: sem merge em main, sem alteracao de permissoes, sem modificacao de secrets.",
+  "evidence": { "livre": "spec_path agents/specs/aio-digital-office-resolucao-integral-pendencias-orca-2026-12-15.json; spec_sha 8d52b0b1; rotina gpt-spec-watch executada 2026-12-15T09:01:00Z; aprovacao CEO confirmada; 6 workstreams analisados; nenhum mutante nao autorizado executado" },
+  "artifacts": ["results/aio-digital-office-resolucao-integral-pendencias-orca-2026-12-15-8d52b0b1.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-15T09:01:00Z",
+  "finished_at": "2026-12-15T09:15:00Z"
+}

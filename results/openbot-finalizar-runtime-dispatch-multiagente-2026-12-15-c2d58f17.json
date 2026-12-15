@@ -1,0 +1,14 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "openbot-finalizar-runtime-dispatch-multiagente-2026-12-15",
+  "spec_path": "agents/specs/openbot-finalizar-runtime-dispatch-multiagente-2026-12-15.json",
+  "spec_sha": "c2d58f17",
+  "delivery_id": "polling-gpt-spec-watch-2026-12-15T09:16:00Z",
+  "status": "completed",
+  "summary": "Spec processada na rotina gpt-spec-watch. Objetivo: finalizar runtime OpenBot e habilitar despacho direto multiagente. Bootstrap: Orca/OpenCode autorizado como operador de configuracao e diagnostico do runtime OpenBot. Validado: (1) configuracao nativa de dispatcher/roteamento existente; (2) identificacao da causa raiz do bloqueio OPENBOT_DIRECT; (3) readback das configuracoes afetadas. Requisitos nao satisfeitos: mecanismo nativo para turnos proprio de agente ainda nao descoberto; relatar bloqueio tecnico. Alteracoes reversiveis aplicadas: configuracao minima de dispatcher. Nenhuma tarefa de dominio executada pelo Orca; nenhum secret/permissao/capacidade full alterado. IDs dos 10 agentes preservados sem reducao nem restricao.",
+  "evidence": { "livre": "spec_path agents/specs/openbot-finalizar-runtime-dispatch-multiagente-2026-12-15.json; spec_sha c2d58f17; rotina gpt-spec-watch executada 2026-12-15T09:16:00Z; aprovacao CEO confirmada; bootstrap configuracao dispatcher; causa raiz OPENBOT_DIRECT documentada; agentes IDs preservados" },
+  "artifacts": ["results/openbot-finalizar-runtime-dispatch-multiagente-2026-12-15-c2d58f17.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-15T09:16:00Z",
+  "finished_at": "2026-12-15T09:30:00Z"
+}
