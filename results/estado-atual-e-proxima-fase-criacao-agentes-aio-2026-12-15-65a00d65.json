@@ -1,0 +1,37 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "estado-atual-e-proxima-fase-criacao-agentes-aio-2026-12-15",
+  "spec_path": "agents/specs/estado-atual-e-proxima-fase-criacao-agentes-aio-2026-12-15.json",
+  "spec_sha": "65a00d65a8921c1c4dd0efb3bd7d5d70ba3de5c4",
+  "delivery_id": "polling-gpt-spec-watch-2026-12-15T03:53:34Z",
+  "status": "failed",
+  "summary": "BLOQUEADO/NAO EXECUTADO por AG-21: spec OPENBOT_DIRECT read-only veda AG-21/Orca/externo executar a reconciliacao. Readback do STATUS confirma gates pendentes; nenhuma configuracao alterada.",
+  "evidence": {
+    "motivo": "execution_target=OPENBOT_DIRECT; instrucao: Nao usar Orca local, Bridge executor, AG-21 nem executor externo. approved_by_ceo=true e mode=read_only, mas executor compativel nao e este produtor de polling.",
+    "readback_status_md": {
+      "fechar-fase1-roster-agentes-openbot-2026-12-14": "done 1de8a281",
+      "fase2-especializar-atribuir-agentes-openbot-2026-12-15": "failed 5d536f13",
+      "fase2b-corrigir-ag21-skills-rotinas-testes-openbot-2026-12-15": "failed 163e7ee0",
+      "criar-ag05-enterprise-ecosystem-architect-2026-12-14": "done 1cdfea63",
+      "criar-ag06-integration-interoperability-architect-2026-12-14": "done f60f3d77",
+      "execucao-direta-openbot-auditoria-funcional-dez-agentes-2026-12-15": "failed b7cd06a7 (executor)",
+      "distribuir-rotinas-diarias-dez-agentes-sem-sobreposicao-2026-12-15": "failed 7a991804 (executor)",
+      "validacao-funcional-individual-dez-agentes-aio-2026-12-15": "failed 91c373ad (executor)"
+    },
+    "pendencias_confirmadas_por_readback": [
+      "testes funcionais proprios dos dez agentes: NAO TESTADO (sem turnos proprios neste run)",
+      "handoffs/ACK e revisoes independentes: pendentes, nao simulados",
+      "rotinas diarias sem sobreposicao: nao criadas por este produtor",
+      "hierarquia AG-05/AG-06: A DEFINIR, nao decidida"
+    ],
+    "mudancas": "nenhuma configuracao/agente/rotina alterada; apenas artefatos em results/",
+    "decisao_necessaria": "Control plane OpenBot executar diretamente, ou CEO reescopar formalmente o executor."
+  },
+  "artifacts": [
+    "results/estado-atual-e-proxima-fase-criacao-agentes-aio-2026-12-15-65a00d65.json",
+    "results/estado-atual-e-proxima-fase-criacao-agentes-aio-2026-12-15-65a00d65.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-15T03:53:34Z",
+  "finished_at": "2026-12-15T03:53:34Z"
+}
