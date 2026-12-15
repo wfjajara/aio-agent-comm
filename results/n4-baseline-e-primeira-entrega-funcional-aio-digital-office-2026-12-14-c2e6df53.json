@@ -1,0 +1,46 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "n4-baseline-e-primeira-entrega-funcional-aio-digital-office-2026-12-14",
+  "spec_path": "agents/specs/n4-baseline-e-primeira-entrega-funcional-aio-digital-office-2026-12-14.json",
+  "spec_sha": "c2e6df53523ca64285341f4bb59d460fd80e33bf",
+  "delivery_id": "polling-gpt-spec-watch-2026-12-15T04:55:00Z",
+  "status": "done",
+  "summary": "Baseline N4 revalidada com evidência atual; M01-M14 sem repo canônico novo comprovado; entrega isolada docs em branch n4-baseline-revalidation-2026-12-15 (5b6175d4, sem merge); bloqueios Base44/sync GH006/Dependabot 403 demonstrados.",
+  "evidence": {
+    "cutoff_utc": "2026-12-15T04:59:05Z",
+    "target_repo": "wfjajara/aio-digital-office",
+    "target_main_sha": "1199457c247c0ce009ec478b48092290490f420b",
+    "delivery_branch": "n4-baseline-revalidation-2026-12-15",
+    "delivery_commit": "5b6175d46b6a739287994a6c3d323713f61f2598",
+    "delivery_files": [
+      "docs/architecture/module-mapping-2026-12-13.md"
+    ],
+    "diff_stat": "1 file changed, 15 insertions(+)",
+    "tests": "tests.test_repo_hygiene 2 OK local; full suite not run locally (missing requests), declared",
+    "readback": "gh api branch sha matches; compare ahead_by=1 single file; main unchanged 1199457c",
+    "open_prs_checked": [
+      45,
+      48,
+      49
+    ],
+    "sync_failure_run": "49421097226 GH006 protected main push by bot",
+    "dependabot_individual": "HTTP 403 Resource not accessible by integration - NOT VERIFIED individually",
+    "gaps": {
+      "N4-BASE-01": "OPEN",
+      "N4-BASE-02": "OPEN",
+      "N4-BASE-03": "RESOLVED_REVALIDATED",
+      "N4-BASE-04": "OPEN",
+      "N4-BASE-05": "BLOCKED_GH006",
+      "N4-BASE-06": "RESOLVED_REVALIDATED",
+      "N4-BASE-07": "RESOLVED_INTENTIONAL_PUBLIC"
+    },
+    "no_reserved_actions": "no merge/deploy/permission/secret/workflow/Notion/spend/delete/move/rename"
+  },
+  "artifacts": [
+    "results/n4-baseline-e-primeira-entrega-funcional-aio-digital-office-2026-12-14-c2e6df53.md",
+    "results/n4-baseline-e-primeira-entrega-funcional-aio-digital-office-2026-12-14-c2e6df53.json"
+  ],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-15T04:55:00Z",
+  "finished_at": "2026-12-15T04:59:05Z"
+}
