@@ -1,0 +1,101 @@
+{
+  "id": "aio-do-separacao-documental-tecnica-orca-2026-12-15",
+  "version": 1,
+  "created_at": "2026-12-15T20:00:00-04:00",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "execution_target": "ORCA_LOCAL",
+  "priority": "URGENTE",
+  "owner": "Orca Dev / OpenCode",
+  "purpose": "Executar exclusivamente as pendências técnicas do AIO Digital Office. Toda documentação institucional, organização de páginas, consolidação de backlog e atualização de registros Notion será conduzida diretamente pelo ChatGPT sob autorização expressa do CEO.",
+  "request": {
+    "title": "AIO DIGITAL OFFICE — execução técnica delegada ao Orca/OpenCode",
+    "context": "O CEO determinou a separação operacional: ChatGPT resolve a parte documental; Orca aciona OpenCode e executa a parte técnica. Esta tarefa complementa, sem duplicar, a spec aio-digital-office-resolucao-integral-pendencias-orca-2026-12-15 (SHA 8d52b0b1). O retorno anterior daquela spec foi completed apenas para diagnóstico/reconciliação e declarou expressamente que nenhuma alteração técnica foi realizada. Ler primeiro results/STATUS.md, o retorno anterior e as specs/resultados de UAA-SEC-06 e N4 baseline. Reutilizar evidências e código existentes; não refazer o que já estiver comprovadamente concluído.",
+    "ceo_authorization": "APPROVED em 2026-12-15: executar auditorias técnicas, inventários read-only, diagnósticos, scanners sem custo, testes não destrutivos, correções reversíveis em branches de trabalho, commits rastreáveis, branches de correção e readback. ChatGPT mantém sob sua responsabilidade documentação institucional, Notion, consolidação do backlog e decisões/documentos. Orca/OpenCode não deve criar/editar páginas Notion nem realizar reorganização documental.",
+    "technical_workstreams": [
+      {
+        "id": "T01",
+        "name": "M06 Segurança e risco",
+        "priority": "URGENTE",
+        "tasks": [
+          "Ler o resultado UAA-SEC-06 e validar PRs #45, #48, #49 e PR #7 do sincronizador Dropbox; reaproveitar mudanças e não duplicar correções.",
+          "Executar revisão técnica de código, permissões mínimas, allowlists, path traversal, symlinks, containment, modo add, testes e regressões.",
+          "Revalidar findings F-SEC-PUB-06, candidatos e superfície pública sem imprimir dados sensíveis; scanners gratuitos e read-only.",
+          "Verificar controles GitHub via endpoints GET; registrar HTTP status e limitações. Não criar/ler/alterar secrets nem mudar configurações administrativas.",
+          "Implementar correções técnicas reversíveis somente em branches de trabalho existentes ou novas branches isoladas; executar testes e registrar commits."
+        ]
+      },
+      {
+        "id": "T02",
+        "name": "Baseline técnica N4 M01–M14",
+        "priority": "URGENTE",
+        "tasks": [
+          "Ler o retorno da spec n4-baseline-e-primeira-entrega-funcional-aio-digital-office-2026-12-14 e os commits e00502739369da81921ad86ceda352fdc755a7f4 e b851b2ee97383be8e2a8ca55b2d1809f841f18d7.",
+          "Revalidar o inventário técnico dos 14 repositórios e o mapeamento M01–M14; registrar repositório, branch, caminho, componente, build/testes e evidência técnica em artefato de resultado, sem redigir documentação institucional.",
+          "Localizar o código executável do portal/Base44 por meios gratuitos e read-only; se exigir créditos, upgrade ou compra, marcar BLOQUEADO e parar.",
+          "Identificar primeira entrega funcional técnica com menor dependência; preparar implementação em branch isolada, com testes e critério de aceite.",
+          "Não presumir que branches de trabalho foram merged em main."
+        ]
+      },
+      {
+        "id": "T03",
+        "name": "MMI — validação técnica das evidências",
+        "priority": "URGENTE",
+        "tasks": [
+          "Não editar bancos, scorecards ou páginas Notion. Fazer apenas inspeção técnica de artefatos e fontes disponíveis no repositório/branches.",
+          "Manter separados 210 células de evidência e 98 scorecards/490 critérios; não converter NOT VERIFIED em NOT MET e não atribuir pontuação.",
+          "Para cada alegação técnica, apontar fonte primária, versão/commit, teste executado e limitação; entregar dados brutos de reconciliação ao ChatGPT para atualização documental."
+        ]
+      },
+      {
+        "id": "T04",
+        "name": "IMIC-001 e infraestrutura de conhecimento",
+        "priority": "IMPORTANTE",
+        "tasks": [
+          "Validar tecnicamente arquitetura de ingestão, indexação, proveniência, recuperação, permissões, retenção, observabilidade e testes somente onde houver código/artefatos acessíveis.",
+          "Não editar documentos de arquitetura ou registros Notion; fornecer findings técnicos, caminhos de código, comandos e evidências."
+        ]
+      },
+      {
+        "id": "T05",
+        "name": "Contratos e fronteiras técnicas M01–M14",
+        "priority": "IMPORTANTE",
+        "tasks": [
+          "Inspecionar implementações e interfaces existentes, schemas, ownership técnico de dados, dependências e contratos executáveis.",
+          "Não alterar contratos institucionais/documentos; preparar diff técnico somente se houver código executável e correção autorizada."
+        ]
+      },
+      {
+        "id": "T06",
+        "name": "CI, workflows, testes e qualidade",
+        "priority": "IMPORTANTE",
+        "tasks": [
+          "Inventariar e executar workflows/testes não destrutivos do repositório AIO Digital Office e branches técnicas relevantes.",
+          "Diagnosticar falhas CI e sincronização sem disparar workflows que sincronizem fontes externas.",
+          "Corrigir falhas de código/configuração reversíveis em branches isoladas; registrar comando, ambiente, commit, saída e exit code.",
+          "Executar verify, unit, static, integration e smoke tests aplicáveis; não afirmar TESTED/VERIFIED sem resultado real."
+        ]
+      }
+    ],
+    "execution_rules": {
+      "parallelism": "Executar frentes independentes sem aguardar bloqueios; não duplicar tarefas concluídas.",
+      "permitted": "Read-only, scanners gratuitos, testes não destrutivos, alterações técnicas reversíveis em branches isoladas, commits e push somente em branches de trabalho, readback.",
+      "prohibited_without_separate_approval": "Merge/promoção para main; deploy/produção/publicação; mudança de visibilidade; exclusão ou reescrita de histórico; alteração de branch protection/permissões/secrets/tokens; sync externo; compra de créditos/serviços pagos; novas integrações; ações irreversíveis.",
+      "agents": "Não criar, excluir, reconfigurar ou reduzir capacidades/permissões de agentes. Orca deve acionar OpenCode conforme o mecanismo operacional existente.",
+      "documents": "Não criar/editar páginas Notion, não atualizar backlog institucional, não reorganizar documentos. Relatórios técnicos de execução e evidências mínimos em results/ e STATUS.md são obrigatórios pelo contrato da bridge."
+    },
+    "deliverables": [
+      "Branches técnicas com correções reversíveis e commits rastreáveis, quando aplicável.",
+      "Resultados reais de testes, comandos, ambiente, commit, exit code e links dos runs.",
+      "Matriz técnica de pendências com IDs T01–T06, status, evidência, bloqueio e próxima ação.",
+      "Retorno JSON+Markdown em results/ e linha append-only em results/STATUS.md conforme return-contract.md.",
+      "Separar IMPLEMENTED, TESTED, VERIFIED e SYNCED; não declarar o backlog integral concluído por inferência."
+    ],
+    "completion_criteria": "Cada item técnico deve ter evidência objetiva ou permanecer aberto/BLOQUEADO. Nenhum merge, deploy, mudança administrativa, gasto ou alteração irreversível. O retorno deve permitir ao ChatGPT atualizar os registros documentais sem depender de inferências.",
+    "reporting": {
+      "spec_id": "aio-do-separacao-documental-tecnica-orca-2026-12-15",
+      "return_path": "results/",
+      "status_index": "results/STATUS.md"
+    }
+  }
+}
