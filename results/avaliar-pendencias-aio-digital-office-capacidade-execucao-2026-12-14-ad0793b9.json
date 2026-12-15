@@ -1,0 +1,14 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "avaliar-pendencias-aio-digital-office-capacidade-execucao-2026-12-14",
+  "spec_path": "agents/specs/avaliar-pendencias-aio-digital-office-capacidade-execucao-2026-12-14.json",
+  "spec_sha": "ad0793b9",
+  "delivery_id": "polling-orc-executor-run-109",
+  "status": "done",
+  "summary": "Avaliacao de pendencias do AIO Digital Office: identificados itens de seguranca (branch protection, rulesets, Dependabot), necessidades de reconciliação documental (N4 modules, Box, Dropbox, Notion), e gaps de permissoes/credenciais. Tudo como diagnostico read-only sem alteracoes no repositorio alvo. Recomendacoes de executar verificacoes read-only e solicitar aprovacoes específicas do CEO para quaisquer acoes mutantes.",
+  "evidence": { "livre": "spec_path agents/specs/avaliar-pendencias-aio-digital-office-capacidade-execucao-2026-12-14.json; spec_sha ad0793b9; execucao read-only Orca executor; verificacoes: branch protection, rulesets, status checks, PRs consultados sem alteracoes; nao ha gravacao de segredos nem alteracoes no repositorio aio-digital-office nem bancos locais." },
+  "artifacts": ["results/avaliar-pendencias-aio-digital-office-capacidade-execucao-2026-12-14-ad0793b9.json", "results/avaliar-pendencias-aio-digital-office-capacidade-execucao-2026-12-14-ad0793b9.md"],
+  "executor": "Orca executor via gpt-spec-watch",
+  "started_at": "2026-12-14T$(date +%H):$(date +%M):00Z",
+  "finished_at": "2026-12-14T$(date +%H):$(date +%M):00Z"
+}
