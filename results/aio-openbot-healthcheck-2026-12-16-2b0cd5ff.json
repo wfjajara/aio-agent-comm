@@ -1,0 +1,74 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "aio-openbot-healthcheck-2026-12-16",
+  "spec_path": "agents/specs/aio-openbot-healthcheck-2026-12-16.json",
+  "spec_sha": "2b0cd5ff12f61805fd59bef7ab33902daee092a3",
+  "delivery_id": "orca-opencode-2026-12-16",
+  "status": "done",
+  "summary": "Prototipo AIO OpenBot Healthcheck executado em Orca/OpenCode (claim 2b0cd5ff): comando unico somente-leitura gerou relatorios JSON/MD consolidados dos dez agentes (PARTIAL: AG-04 VERIFIED, 8 alvos PARTIAL pos-Fase 2B, AG-21 coordenador), diagnostico do gargalo hook/watcher e solicitacao de revisao ao AG-17. Zero pings enviados; nenhuma configuracao alterada.",
+  "evidence": {
+    "claim": "results/claims/aio-openbot-healthcheck-2026-12-16-2b0cd5ff.json (producer=orca-opencode, claimed_at 2026-12-16T00:59:27.242Z, commit dc450bb)",
+    "prototype": {
+      "single_command_powershell": "powershell -File scripts\\openbot-healthcheck.ps1",
+      "single_command_node": "node scripts/openbot-healthcheck.mjs",
+      "implementation": "scripts/openbot-healthcheck.mjs (zero-dep; funcoes puras exportadas)",
+      "wrapper": "scripts/openbot-healthcheck.ps1",
+      "tests": "test/openbot-healthcheck.test.mjs (9 testes sinteticos)",
+      "docs": "docs/operations/openbot-healthcheck.md",
+      "prototype_commit": "6423ee024d9caa5868d3297b9b3740ef13385c4a",
+      "reports_commit": "083acad2690bfe23b29656d2de747cacef82b3f6",
+      "repo_gate": "node scripts/verify.mjs = ALL OK (51 testes, 5 arquivos) apos o prototipo"
+    },
+    "execution": {
+      "generated_at_utc": "2026-12-16T01:05:59.085Z",
+      "exit_code_observed": 1,
+      "overall_status": "PARTIAL",
+      "cli_probe": "openbot-cli NAO encontrado neste ambiente (Get-Command vazio; nenhum env OPENBOT_*); live_runtime_access=BLOCKED para o readback ao vivo - limite provado, sem simulacao",
+      "counts": { "verified": 1, "partial_pending_reply": 8, "coordinator_evidenced": 1 }
+    },
+    "agents_matrix": {
+      "AG-01": "PARTIAL_SENT_QUEUED_REPLY_PENDING (Fase 2B 80e0616f, queued 2026-12-16T00:18Z)",
+      "AG-02": "PARTIAL_SENT_QUEUED_REPLY_PENDING (Fase 2B 80e0616f)",
+      "AG-04": "VERIFIED (PONG proprio 2026-12-15T14:58:54Z; nunca repetido)",
+      "AG-05": "PARTIAL_SENT_QUEUED_REPLY_PENDING (Fase 2B 80e0616f)",
+      "AG-06": "PARTIAL_SENT_QUEUED_REPLY_PENDING (Fase 2B 80e0616f)",
+      "AG-08": "PARTIAL_SENT_QUEUED_REPLY_PENDING (Fase 2B 80e0616f)",
+      "AG-09": "PARTIAL_SENT_QUEUED_REPLY_PENDING (Fase 2B 80e0616f)",
+      "AG-17": "PARTIAL_SENT_QUEUED_REPLY_PENDING (Fase 2B 80e0616f); revisor independente solicitado em spec propria",
+      "AG-21": "COORDINATOR_EVIDENCED (enviou os 8 pings da Fase 2B e grava results via gpt-spec-watch)",
+      "AG-ORCH": "PARTIAL_SENT_QUEUED_REPLY_PENDING (Fase 2B 80e0616f)",
+      "live_presence_all": "NOT_VERIFIED (sem CLI local); Local Scripts: confirmacao do CEO registrada, readback tecnico NOT_VERIFIED; configuracao completa NOT_VERIFIED sem runtime ao vivo"
+    },
+    "dedupe": {
+      "pings_sent_by_this_execution": 0,
+      "basis": "Fase 2B 80e0616f ja enviou 1 ping aos 8 alvos elegiveis (decisao SKIP_ALREADY_SENT_REPLY_PENDING por agente no relatorio); AG-04 SKIP_NEVER_REPEAT"
+    },
+    "flow_diagnosis": {
+      "webhook": "workflow+notify presentes; HTTP 202 historico = ACK/aceitacao, nao processamento",
+      "watcher": "gpt-spec-watch ativa evidenciada (AG-21, 3 min, routine 1d54842a-6054-4596-b871-719a46eeab32); 6 ticks skipped 2026-12-16T00:04Z-00:19Z",
+      "bottleneck": "serializacao no chat do produtor: run longo faz ticks seguintes serem skipped (missedPolicy=skip) e o hook espera atras do turno em andamento; gargalo entre ACK, polling e resposta assincrona - nao entre GitHub e webhook"
+    },
+    "ag17_independent_review": {
+      "status": "REQUESTED_VIA_SPEC",
+      "spec_path": "agents/specs/revisao-independente-ag17-healthcheck-2026-12-16.json",
+      "spec_sha": "c8aecda725778a27f832befe200dfd4c5fde2824",
+      "outcome": "PENDENTE - parecer nao presumido; spec instrui que AG-21 nao assine revisao em nome do AG-17 nem se autoavalie"
+    },
+    "configuration_changes": "nenhuma: sem alteracao em agentes, permissoes, credenciais, hooks, rotinas/watchers, modelos, MCPs; escritas apenas no repo da ponte (prototipo, testes, docs, reports, results desta spec)",
+    "limitations": [
+      "Sem openbot-cli no Orca/OpenCode: presenca ao vivo, readback tecnico de Local Scripts e inventario de configuracao (provider/modelo/reasoning/access/MCPs/skills/rotinas/backups) ficam NOT_VERIFIED; executar o mesmo comando no PC do CEO para o readback ao vivo",
+      "Respostas PONG dos 8 alvos da Fase 2B seguem pendentes nos resultados gravados; comunicacao deles e PARTIAL, nao PASS",
+      "Parecer do AG-17 pendente de turno proprio; conclusao PASS do healthcheck depende dele e do readback ao vivo",
+      "flags/nomes da CLI alem de --version e list --json nao foram presumidos: o prototipo sonda apenas comandos confirmados em evidencia/documentacao local"
+    ]
+  },
+  "artifacts": [
+    "results/aio-openbot-healthcheck-2026-12-16-2b0cd5ff.md",
+    "reports/openbot-healthcheck-2026-12-16.json",
+    "reports/openbot-healthcheck-2026-12-16.md",
+    "agents/specs/revisao-independente-ag17-healthcheck-2026-12-16.json"
+  ],
+  "executor": "Orca/OpenCode (ORCA_LOCAL)",
+  "started_at": "2026-12-16T00:59:27Z",
+  "finished_at": "2026-12-16T01:06:21Z"
+}
