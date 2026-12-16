@@ -1,0 +1,43 @@
+{
+  "id": "revisao-independente-ag17-healthcheck-2026-12-16",
+  "title": "Revisao independente AG-17 do prototipo AIO OpenBot Healthcheck",
+  "created_at": "2026-12-16",
+  "version": 1,
+  "status": "requested",
+  "purpose": "Solicitar ao AG-17 a revisao independente do prototipo e do relatorio consolidado do AIO OpenBot Healthcheck, com ressalvas registradas, sem autoauditoria do AG-21 e sem novos pings.",
+  "approved_by_ceo": true,
+  "approval_scope": "Solicitacao de revisao somente-leitura pelo AG-17, ordenada pelo CEO em 2026-12-15 junto da execucao da spec aio-openbot-healthcheck-2026-12-16 v2.",
+  "execution_target": "OPENBOT_DIRECT",
+  "executor": "AG-17 (agent-ebe72e02-d02a-42ac-b3c9-96407ab58726) como revisor independente",
+  "project": "AIO Digital Office",
+  "front": "Agent Ecosystem & Multiplatform Operations",
+  "priority": "URGENTE",
+  "context": {
+    "healthcheck_spec": "agents/specs/aio-openbot-healthcheck-2026-12-16.json",
+    "healthcheck_spec_sha": "2b0cd5ff12f61805fd59bef7ab33902daee092a3",
+    "prototype_commit": "6423ee024d9caa5868d3297b9b3740ef13385c4a",
+    "report_json": "reports/openbot-healthcheck-2026-12-16.json",
+    "report_md": "reports/openbot-healthcheck-2026-12-16.md",
+    "overall_status_at_request": "PARTIAL (exit 1): CLI nao disponivel no Orca/OpenCode; AG-04 VERIFIED; 8 alvos PARTIAL (ping Fase 2B 80e0616f queued, resposta pendente); AG-21 COORDINATOR_EVIDENCED",
+    "evidence_files": [
+      "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json",
+      "results/openbot-ping-controlado-ag04-2026-12-15-2cfd7138.json",
+      "results/diagnostico-execucao-gpt-spec-watch-e-fase2b-2026-12-16-89450956.json",
+      "scripts/openbot-healthcheck.mjs",
+      "test/openbot-healthcheck.test.mjs",
+      "docs/operations/openbot-healthcheck.md"
+    ]
+  },
+  "task": "Voce e o AG-17, revisor independente. Revise SOMENTE-LEITURA o prototipo AIO OpenBot Healthcheck (commit 6423ee024d9caa5868d3297b9b3740ef13385c4a) e o relatorio consolidado em reports/openbot-healthcheck-2026-12-16.json/.md, confrontando-os com as evidencias brutas: Fase 2B (80e0616f), ping controlado do AG-04 (2026-12-15) e diagnostico do gpt-spec-watch (89450956). Avalie: (1) correcao da deduplicacao (nenhum ping repetido; AG-04 excluido; 8 alvos com decisao SKIP_ALREADY_SENT_REPLY_PENDING); (2) separacao entre presenca em lista, Local Scripts (confirmacao do CEO vs readback tecnico), configuracao e estagios de comunicacao; (3) diagnostico do gargalo webhook/watcher (HTTP 202 e ACK, missedPolicy=skip, serializacao no chat do produtor) sem tratar aceitacao como execucao; (4) honestidade das limitacoes (sem openbot-cli no Orca/OpenCode, respostas PONG pendentes, parecer nao presumido); (5) garantias somente-leitura do prototipo (nenhum envio, nenhuma alteracao de configuracao/credencial/hook/rotina). Registre parecer com veredito (PASS/PARTIAL/FAIL/BLOCKED), achados numerados por severidade e ressalvas. NAO envie pings, NAO altere agentes, permissoes, credenciais, hooks, rotinas, modelos, MCPs ou qualquer configuracao. Se quem receber esta spec for o AG-21 via gpt-spec-watch, NAO assine a revisao em nome do AG-17 nem autoavalie a propria execucao: registre a limitacao no resultado, use apenas o mecanismo nativo de handoff ja existente se houver, e deixe o parecer pendente do turno proprio do AG-17. Grave o retorno nos dois formatos do contrato v1 (results/<basename>-<sha8>.json/.md, status done|failed|rejected_needs_approval) com autor explicito da revisao; se a autoria do AG-17 nao puder ser comprovada, declare isso e nao declare revisao concluida.",
+  "constraints": [
+    "Revisao somente-leitura; nenhuma alteracao de configuracao, permissao, credencial, hook, rotina ou agente",
+    "Nenhum ping novo; AG-04 nunca repetido",
+    "AG-21 nao revisa a propria execucao nem assina parecer em nome do AG-17",
+    "Parecer nao presumido: sem autoria comprovavel do AG-17, revisao permanece pendente"
+  ],
+  "acceptance_criteria": [
+    "Parecer do AG-17 registrado com veredito, achados e ressalvas, com autoria explicita",
+    "Confronto direto com as evidencias brutas citadas, sem presumir respostas pendentes",
+    "Nenhuma configuracao alterada e nenhum ping repetido durante a revisao"
+  ]
+}
