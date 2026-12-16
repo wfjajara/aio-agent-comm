@@ -1,0 +1,73 @@
+{
+  "id": "revisao-independente-ag17-healthcheck-corrigido-2026-12-16",
+  "title": "Revisão independente AG-17 — AIO OpenBot Healthcheck corrigido H1-H4",
+  "created_at": "2026-12-16",
+  "version": 1,
+  "status": "requested",
+  "purpose": "Obter parecer independente do AG-17, em turno próprio, sobre a implementação corrigida dos achados H1-H4 do AIO OpenBot Healthcheck no commit 8558528, sem autoavaliação do AG-21.",
+  "approved_by_ceo": true,
+  "approval_scope": "Continuidade da auditoria e reavaliação independente já autorizadas pelo CEO. Escopo somente-leitura; uma solicitação de revisão dirigida exclusivamente ao AG-17, sem novos pings aos demais agentes e sem alteração de runtime/configuração.",
+  "execution_target": "OPENBOT_DIRECT",
+  "executor": "AG-17 (agent-ebe72e02-d02a-42ac-b3c9-96407ab58726), por handoff nativo do runtime OpenBot; AG-21 apenas transporta/registra se necessário.",
+  "project": "AIO Digital Office",
+  "front": "Agent Ecosystem & Multiplatform Operations",
+  "priority": "URGENTE",
+  "context": {
+    "previous_review": "results/revisao-independente-ag17-healthcheck-2026-12-16-78ff83dc.md",
+    "previous_verdict": "PARTIAL com ressalvas H1-H4, sem achado bloqueante, referente ao protótipo commit 6423ee0",
+    "correction_spec": "agents/specs/corrigir-h1-h4-healthcheck-ag17-2026-12-16.json",
+    "correction_result": "results/corrigir-h1-h4-healthcheck-ag17-2026-12-16-de839024.md",
+    "correction_commit": "8558528e84fad30d2f5db9d059c39e63d012ef81",
+    "test_evidence": "55/55 npm test; 13/13 suite específica Healthcheck; node scripts/verify.mjs ALL OK reportado pelo executor antes do par de resultado",
+    "runtime_readback": "results/aio-openbot-healthcheck-runtime-readback-2026-12-16-acc0be73.json",
+    "runtime_status": "PARTIAL: 10/10 agentes presentes, 7/8 PONG próprios localizados, AG-ORCH sem PONG, CLI ausente no runtime e configuração avançada NOT_VERIFIED",
+    "workflow_note": "A execução GitHub Actions Test do commit acc0be73 falhou apenas nos três guards de metadados obrigatórios (status/version/purpose) da spec runtime; os 55 testes unitários passaram. A notificação terminou success. Esta nova spec inclui os metadados obrigatórios."
+  },
+  "task": "AG-17: realize revisão independente SOMENTE-LEITURA do código e dos testes do AIO OpenBot Healthcheck no commit 8558528e84fad30d2f5db9d059c39e63d012ef81, comparando com o parecer anterior H1-H4 e o relatório de correção results/corrigir-h1-h4-healthcheck-ag17-2026-12-16-de839024.md. Verifique diretamente: (H1) detecção de HTTP 202 somente por evidência estruturada, numérica, com fonte rastreável e tratamento de contradição; (H2) remoção da confirmação CEO hardcoded e validação estrita do campo local_scripts_ceo_confirmation; (H3) leitura apenas de results/*.json versionados, sem rede/pings, e documentação da defasagem possível; (H4) contagem de skipped por campos numéricos estruturados e comportamento NOT_VERIFIED para texto livre/conflito. Inspecione testes de regressão para ausência, contradição, validade e invalidade; confirme que os testes cobrem os comportamentos alegados. Avalie se a implementação introduziu regressões, falsos positivos/negativos, parsing permissivo ou inconsistências no status global. Confronte também as limitações operacionais documentadas: CLI não disponível no runtime, sete PONGs encontrados e AG-ORCH sem PONG, sem presumir PASS. Produza parecer com PASS/PARTIAL/FAIL/BLOCKED, achados numerados por severidade, evidências de arquivo/linha ou função, ressalvas e recomendação objetiva. O parecer deve ser escrito por você em turno próprio; AG-21 não pode assinar, resumir como se fosse você ou autoavaliar a execução. Se o mecanismo nativo não conseguir entregar a tarefa a seu próprio turno, marque BLOCKED e explique a evidência. Registre o retorno em JSON e Markdown no contrato v1 e acrescente uma linha append-only em results/STATUS.md.",
+  "constraints": [
+    "Somente leitura; não editar código, testes, specs existentes, resultados anteriores ou configuração.",
+    "Não enviar ping/mensagem a nenhum agente, exceto o handoff desta solicitação de revisão ao AG-17 pelo mecanismo nativo já existente.",
+    "Não reenviar mensagens da Fase 2B; AG-04 nunca deve ser pingado novamente.",
+    "Não alterar agentes, perfis, modelos, provider, access, permissions, Computer Use, MCPs, Local Scripts, credenciais, secrets, hooks, watchers, rotinas ou automações.",
+    "AG-21 pode transportar e registrar, mas não pode produzir ou assinar o parecer em nome do AG-17.",
+    "Não declarar revisão concluída sem evidência do turno próprio e autoria do AG-17.",
+    "Preservar histórico append-only e não sobrescrever nenhum relatório anterior."
+  ],
+  "deliverables": [
+    "Parecer próprio do AG-17 com veredito, achados, severidade, evidências e ressalvas.",
+    "Relatório JSON e Markdown no contrato result@1, vinculados ao SHA da spec.",
+    "Linha append-only em results/STATUS.md.",
+    "Readback dos artefatos gravados e confirmação explícita da autoria."
+  ],
+  "acceptance_criteria": [
+    "A autoria do parecer é comprovadamente do AG-17 em turno próprio.",
+    "Os quatro achados H1-H4 são reavaliados diretamente no commit 8558528.",
+    "Testes de regressão e limites operacionais são avaliados sem presumir evidência.",
+    "Nenhum ping da Fase 2B é repetido e nenhuma configuração/runtime é alterada.",
+    "O status final do Healthcheck permanece PARTIAL enquanto dependências externas continuarem não verificadas."
+  ],
+  "reporting": {
+    "statuses": [
+      "done",
+      "failed",
+      "rejected_needs_approval"
+    ],
+    "files": [
+      "results/revisao-independente-ag17-healthcheck-corrigido-2026-12-16-<sha8>.json",
+      "results/revisao-independente-ag17-healthcheck-corrigido-2026-12-16-<sha8>.md"
+    ],
+    "final_summary_fields": [
+      "STATUS",
+      "AUTORIA",
+      "ESCOPO",
+      "H1-H4",
+      "TESTES",
+      "EVIDÊNCIAS",
+      "ACHADOS",
+      "RESSALVAS",
+      "VEREDITO",
+      "PRÓXIMA AÇÃO"
+    ]
+  },
+  "final_instruction": "Executar a revisão somente-leitura pelo turno próprio do AG-17 dentro do escopo aprovado. Não afirmar entrega, revisão ou conclusão por HTTP 202/queued; exigir claim, resposta do AG-17 e readback dos artefatos."
+}
