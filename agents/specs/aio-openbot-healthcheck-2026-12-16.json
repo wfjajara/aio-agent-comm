@@ -160,5 +160,8 @@
     ]
   },
   "escalation": "Se o acesso ao runtime OpenBot não estiver disponível a partir do ambiente Orca/OpenCode, não simular resultados. Entregar a prova do limite, identificar o canal local necessário e preparar um único comando/script para execução no PC do CEO.",
-  "final_instruction": "Começar imediatamente pelo reconhecimento e implementação do protótipo. Não parar para pedir microaprovações dentro do escopo acima. Parar e reportar antes de qualquer ação proibida ou que exija autorização adicional."
+  "final_instruction": "Começar imediatamente pelo reconhecimento e implementação do protótipo. Não parar para pedir microaprovações dentro do escopo acima. Parar e reportar antes de qualquer ação proibida ou que exija autorização adicional.",
+  "version": 1,
+  "status": "requested",
+  "purpose": "Construir e executar um healthcheck local consolidado para validar a CLI OpenBot, Local Scripts, roster de dez agentes, configuração, comunicação nativa e fluxo hook/watcher, reduzindo auditorias manuais fragmentadas."
 }
