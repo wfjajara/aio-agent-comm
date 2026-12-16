@@ -148,3 +148,8 @@ Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental se
 - **Spec sem execution_target:** `uaa-sec-06-execucao-integral-orca-2026-12-15.json` allowlisted no `verify.mjs` (edita-la mudaria o SHA e re-enfileiraria a adjudicacao ja concluida `rejected_needs_approval`). Sugestao ao produtor GPT: specs novas sempre com `execution_target` e, quando mutantes, `approved_by_ceo:true`.
 - **Scratch removidos:** `find_pending.py`, `current-shas-full.txt`, `status-pairs-full.txt` (nao rastreados, nao referenciados; dados derivados do STATUS.md).
 - **Verify completo:** ALL OK apos as correcoes (unico WARN = allowlist acima).
+
+### Registro datado — aplicacao das sugestoes da revisao 2026-12-15 (autorizado CEO)
+
+- **Produtores na origem:** `return-contract.md` passa a exigir `done` na origem (nunca `completed` em `result@1`) e secao propria do produtor de spec (GPT): spec nova sempre com `execution_target`; mutante sempre com `approved_by_ceo: true`. ADR-0001 item 3 alinhado. Apendice da rotina `gpt-spec-watch` atualizado (spec nova sem `execution_target` nao executa: grava `failed` apontando o campo).
+- **Sync do clone executor:** novo `scripts/sync-executor-clone.ps1` (fetch + `pull --ff-only` guardado: pula se ha alteracao rastreada ou se o clone esta a frente) agendado a cada 30 min via automacao do OpenCode (dono ADR-0003 do bridge gpt-openbot-bridge).

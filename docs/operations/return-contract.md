@@ -39,6 +39,9 @@ rotinas dos Stewards executavam com maioria de sucesso.
 ```
 
 - `status` ∈ `done | failed | rejected_needs_approval`.
+- `done` na origem, nunca `completed`: qualquer valor fora do enum e
+  invalido para `result@1` (o gate `scripts/verify.mjs` reprova; o helper
+  `scripts/append-status.mjs` recusa status invalido no STATUS, exit 2).
 - Spec mutante sem `"approved_by_ceo": true` no JSON da spec => produtor
   grava `rejected_needs_approval` e **nao executa** a parte mutante.
 - Falha de execucao tambem grava result (`failed`) com o erro resumido.
@@ -62,6 +65,17 @@ rotinas dos Stewards executavam com maioria de sucesso.
 - Consumidores (GPT web e Orca) leem o STATUS primeiro; nunca varrem o repo
   inteiro procurando results.
 
+## Produtor da spec (GPT) — campos obrigatorios em spec nova
+
+- Spec nova (2026-12-15+) sempre declara `execution_target`
+  (`ORCA_LOCAL` | `OPENBOT_DIRECT`); sem o campo o gate reprova
+  (ADR-0001 item 3).
+- Spec mutante sempre declara `approved_by_ceo: true`; sem a aprovacao
+  o produtor grava `rejected_needs_approval` e nao executa a parte
+  mutante (nunca executa por fallback).
+- A fixture `test/fixtures/exemplo.json` e legado de teste do webhook;
+  nao e modelo de spec nova.
+
 ## Deveres do produtor (resumo; texto pronto-a-colar no apendice)
 
 1. A cada polling: fetch, ler STATUS + este contrato, listar pendentes.
@@ -74,7 +88,8 @@ rotinas dos Stewards executavam com maioria de sucesso.
    **somente** de `results/` com a mensagem
    `feat(results): <spec_id> <spec_sha8>`; push em `main`; atualizar o
    claim para `done`/`abandoned` (ADR-0001). Specs novas declaram
-   `execution_target` (`ORCA_LOCAL` | `OPENBOT_DIRECT`).
+   `execution_target` (`ORCA_LOCAL` | `OPENBOT_DIRECT`) e, quando
+   mutantes, `approved_by_ceo: true`.
 4. Maximo 3 specs por execucao, da mais antiga para a mais nova.
 
 ## Seguranca
@@ -113,8 +128,8 @@ Voce e o produtor da ponte GPT-OpenBot (repo wfjajara/gpt-openbot-bridge). A cad
 1. No clone local do repo, rode git fetch origin e avance main (nunca force-push; nunca trabalhe em branch). Leia results/STATUS.md e docs/operations/return-contract.md.
 2. Liste agents/specs/*.json, ignorando agents/specs/exemplo.json (fixture ate a Fase 2). Para cada spec, spec_sha = git log -1 --format=%H -- <caminho>. Spec pendente = sem linha em STATUS.md com (spec_path, spec_sha8) iguais.
 3. Se nao houver pendente: termine em silencio (nenhum commit, nenhum relatorio).
-4. Para cada pendente (mais antigo primeiro, no maximo 3 por execucao): ANTES de executar, rode `node scripts/claim-spec.mjs --spec-path <caminho-da-spec> --producer gpt-spec-watch` (ele commita results/claims/ e faz push; exit 4 = ja reivindicada por outro produtor, exit 3 = ja concluida — nesses casos pule a spec sem executar). So execute specs com claim ok. Execute a tarefa da spec obedecendo a restricao dela. Spec sem approved_by_ceo=true que peca acao mutante (criar/alterar/deletar agentes, arquivos fora do bridge, configuracoes, permissoes, workflows ou qualquer outro repo): NAO execute; grave resultado rejected_needs_approval explicando o que precisa de aprovacao.
-5. Grave o retorno nos dois formatos do contrato v1: results/<basename-da-spec>-<spec_sha8>.json e <mesmo basename>.md (resumo humano curto), schema gpt-openbot-bridge/result@1. Nunca grave segredos, tokens ou conteudo de .env.
+4. Para cada pendente (mais antigo primeiro, no maximo 3 por execucao): ANTES de executar, rode `node scripts/claim-spec.mjs --spec-path <caminho-da-spec> --producer gpt-spec-watch` (ele commita results/claims/ e faz push; exit 4 = ja reivindicada por outro produtor, exit 3 = ja concluida — nesses casos pule a spec sem executar). So execute specs com claim ok. Execute a tarefa da spec obedecendo a restricao dela. Spec sem approved_by_ceo=true que peca acao mutante (criar/alterar/deletar agentes, arquivos fora do bridge, configuracoes, permissoes, workflows ou qualquer outro repo): NAO execute; grave resultado rejected_needs_approval explicando o que precisa de aprovacao. Spec nova (2026-12-15+) sem execution_target: NAO execute; grave resultado failed apontando o campo ausente.
+5. Grave o retorno nos dois formatos do contrato v1: results/<basename-da-spec>-<spec_sha8>.json e <mesmo basename>.md (resumo humano curto), schema gpt-openbot-bridge/result@1, com status somente done|failed|rejected_needs_approval (nunca completed). Nunca grave segredos, tokens ou conteudo de .env.
 6. Adicione UMA linha a results/STATUS.md SOMENTE via helper: `node scripts/append-status.mjs --spec-path <caminho-da-spec> --status <done|failed|rejected_needs_approval> --files results/<basename>-<spec_sha8>.json,results/<basename>-<spec_sha8>.md`. Nunca faca append manual nem edite linhas antigas (exit 3 do helper = par duplicado: pare sem commitar).
 7. Commit SOMENTE dos arquivos results/ novos/alterados: feat(results): <spec_id> <spec_sha8>. Push em main. Se o push falhar, tente uma vez apos novo fetch; persistindo, reporte o erro na resposta e pare.
 8. Responda em ate 10 linhas: spec_id, status, arquivos gravados, sha do commit de retorno.

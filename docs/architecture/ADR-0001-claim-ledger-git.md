@@ -22,7 +22,9 @@ nao existia: quem "pegava" a spec era decidido por heuristica de tempo
    `execution_target` (`ORCA_LOCAL` | `OPENBOT_DIRECT`). O gate
    (`scripts/verify.mjs`) falha spec nova sem o campo. Specs legadas sem
    o campo equivalem a `ORCA_LOCAL` (WARN allowlisted; edita-las mudaria
-   o sha e reenfileiraria a execucao).
+   o sha e reenfileiraria a execucao). Specs mutantes novas tambem
+   declaram `approved_by_ceo: true`; sem isso o produtor grava
+   `rejected_needs_approval` e nao executa (return-contract).
 4. `OPENBOT_DIRECT` nunca e reivindicada pelo dispatcher local.
 
 ## Consequencias
