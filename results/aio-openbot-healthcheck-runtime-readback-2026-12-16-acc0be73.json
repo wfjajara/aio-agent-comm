@@ -1,0 +1,135 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "aio-openbot-healthcheck-runtime-readback-2026-12-16",
+  "spec_path": "agents/specs/aio-openbot-healthcheck-runtime-readback-2026-12-16.json",
+  "spec_sha": "acc0be735c8d7b094a0d2616b28d6ac150b4b08a",
+  "delivery_id": "polling-2026-12-16T02:04:39Z",
+  "status": "done",
+  "summary": "Readback nativo OpenBot (openbot.list_agents): 10/10 agentes canonicos presentes (9 ready, AG-21 working=self, queued=0). Respostas proprias Fase 2B encontradas em historico: 7/8 PONG (AG-01,AG-02,AG-05,AG-06,AG-08,AG-09,AG-17); AG-ORCH sem PONG localizado. AG-04 nao repetido. openbot-cli ausente no runtime (CLI_NOT_AVAILABLE_IN_OPENBOT_RUNTIME); config/campos nao expostos NOT_VERIFIED. Veredito geral PARTIAL, nenhum ping enviado.",
+  "evidence": {
+    "overall_verdict": "PARTIAL",
+    "method": "openbot.list_agents (native runtime API) + openbot.history_search readback; git fetch/pull --ff-only; ops-status.mjs",
+    "readback_timestamp_utc": "2026-12-16T02:04:45Z",
+    "started_at": "2026-12-16T02:04:39Z",
+    "claim": {
+      "producer": "gpt-spec-watch",
+      "status": "claimed",
+      "claimed_at": "2026-12-16T02:04:39.384Z",
+      "file": "results/claims/aio-openbot-healthcheck-runtime-readback-2026-12-16-acc0be73.json",
+      "commit": "71a081c"
+    },
+    "orca_legacy_claim": {
+      "spec": "corrigir-h1-h4-healthcheck-ag17-2026-12-16@de839024",
+      "result": "claim attempted, exit 4 already-claimed by orca-opencode at 2026-12-16T01:55:59.724Z; skipped, not duplicated"
+    },
+    "roster_readback": {
+      "AG-01": {
+        "id": "agent-0512d340-7f34-41af-9b5b-eaad34e7a7f8",
+        "status": "ready",
+        "queuedMessages": 0,
+        "lastActivityAt": "2026-12-16T00:18:24.526Z"
+      },
+      "AG-02": {
+        "id": "agent-9391058a-1def-4677-b21d-4120cc3d40cb",
+        "status": "ready",
+        "queuedMessages": 0,
+        "lastActivityAt": "2026-12-16T00:18:39.973Z"
+      },
+      "AG-04": {
+        "id": "agent-e6fbad16-922b-4efa-b4be-99aae729da6a",
+        "status": "ready",
+        "queuedMessages": 0,
+        "lastActivityAt": "2026-12-15T18:16:33.830Z"
+      },
+      "AG-05": {
+        "id": "agent-73949c74-6b9c-4ff1-9ffb-573d6fe0b800",
+        "status": "ready",
+        "queuedMessages": 0,
+        "lastActivityAt": "2026-12-16T00:18:30.158Z"
+      },
+      "AG-06": {
+        "id": "agent-397103c7-9a6e-480e-aaeb-a6b9a3dffb5f",
+        "status": "ready",
+        "queuedMessages": 0,
+        "lastActivityAt": "2026-12-16T00:18:37.889Z"
+      },
+      "AG-08": {
+        "id": "agent-ddc7b0dc-404d-4dcb-8047-acf713bc4197",
+        "status": "ready",
+        "queuedMessages": 0,
+        "lastActivityAt": "2026-12-16T00:18:49.020Z"
+      },
+      "AG-09": {
+        "id": "agent-7ed10491-1c88-4c9b-a6a4-16656e52ff80",
+        "status": "ready",
+        "queuedMessages": 0,
+        "lastActivityAt": "2026-12-16T00:18:55.987Z"
+      },
+      "AG-17": {
+        "id": "agent-ebe72e02-d02a-42ac-b3c9-96407ab58726",
+        "status": "ready",
+        "queuedMessages": 0,
+        "lastActivityAt": "2026-12-16T01:09:07.652Z"
+      },
+      "AG-21": {
+        "id": "agent-86cc7020-dba8-4ef1-9dbc-63a094555756",
+        "status": "working",
+        "queuedMessages": 0,
+        "lastActivityAt": "2026-12-16T02:04:45.025Z"
+      },
+      "AG-ORCH": {
+        "id": "agent-421b6021-27cc-4b3d-a239-90a6e24c182a",
+        "status": "ready",
+        "queuedMessages": 0,
+        "lastActivityAt": "2026-12-16T00:26:36.549Z"
+      }
+    },
+    "roster_count": {
+      "present": "10/10",
+      "ready": "9/10",
+      "working_self": "AG-21",
+      "queued_total": 0
+    },
+    "fase2b_own_replies": {
+      "source": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json (pings queued 2026-12-16T00:18Z) + AG-21 history_search PONG 24h",
+      "found": {
+        "AG-01": "PONG | AG-01 | agent-0512d340-7f34-41af-9b5b-eaad34e7a7f8 | 2026-12-16T00:18:16Z",
+        "AG-02": "PONG | AG-02 | agent-9391058a-1def-4677-b21d-4120cc3d40cb | 2026-12-16T00:18:28Z",
+        "AG-05": "PONG | AG-05 | agent-73949c74-6b9c-4ff1-9ffb-573d6fe0b800 | 2026-12-16T00:18:25Z",
+        "AG-06": "PONG | AG-06 | agent-397103c7-9a6e-480e-aaeb-a6b9a3dffb5f | 2026-12-16T00:18:32Z",
+        "AG-08": "PONG | AG-08 | agent-ddc7b0dc-404d-4dcb-8047-acf713bc4197 | 2026-12-16T00:18:44Z",
+        "AG-09": "PONG | AG-09 | agent-7ed10491-1c88-4c9b-a6a4-16656e52ff80 | 2026-12-16T00:18:52Z",
+        "AG-17": "PONG | AG-17 | agent-ebe72e02-d02a-42ac-b3c9-96407ab58726 | 2026-12-16T00:18:56Z"
+      },
+      "missing": {
+        "AG-ORCH": "no PONG reply located in AG-21 history (24h search) nor in results/; not resent"
+      },
+      "ag04": "not re-pinged; prior verified PONG 2026-12-15T14:58:54Z in results/openbot-ping-controlado-ag04-2026-12-15-2cfd7138.json"
+    },
+    "healthcheck_script": {
+      "command_considered": "node scripts/openbot-healthcheck.mjs",
+      "executed": false,
+      "reason": "openbot-cli/openbot not found on PATH (`which` miss); Node v26.13.1 and checkout present. Recorded CLI_NOT_AVAILABLE_IN_OPENBOT_RUNTIME per spec; script failure NOT declared, no env change/install"
+    },
+    "not_verified": [
+      "Local Scripts config",
+      "provider/modelo",
+      "permissoes/access",
+      "MCPs",
+      "skills",
+      "rotinas",
+      "backups"
+    ],
+    "not_verified_reason": "native list_agents API does not expose these fields; marked NOT_VERIFIED, not presumed",
+    "no_new_messages": "nenhum ping/mensagem enviado nesta execucao; AG-04 nao pingado novamente",
+    "ag17_review": "revisao AG-17 deste readback nao solicitada nesta execucao (proibicao de envio de mensagens na spec); status/claims checados - sem claim AG-17 em andamento para esta spec; revisao anterior do prototipo healthcheck encerrada em results/revisao-independente-ag17-healthcheck-2026-12-16-78ff83dc.json",
+    "verify": "node scripts/verify.mjs: tests 55 pass; 3 FAIL pre-existing on spec itself @acc0be7 (status/version/purpose required for new specs) - not caused by this result pair"
+  },
+  "artifacts": [
+    "results/aio-openbot-healthcheck-runtime-readback-2026-12-16-acc0be73.json",
+    "results/aio-openbot-healthcheck-runtime-readback-2026-12-16-acc0be73.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-16T02:04:39Z",
+  "finished_at": "2026-12-16T02:05:24Z"
+}
