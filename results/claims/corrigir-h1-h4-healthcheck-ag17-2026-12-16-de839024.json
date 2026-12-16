@@ -1,0 +1,10 @@
+{
+  "schema": "gpt-openbot-bridge/claim@1",
+  "spec_path": "agents/specs/corrigir-h1-h4-healthcheck-ag17-2026-12-16.json",
+  "spec_sha": "de839024cb736ced4c8d7ad5c862bb0b3b36e228",
+  "spec_sha8": "de839024",
+  "producer": "orca-opencode",
+  "status": "claimed",
+  "claimed_at": "2026-12-16T01:55:59.724Z",
+  "updated_at": "2026-12-16T01:55:59.724Z"
+}
