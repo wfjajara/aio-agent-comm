@@ -2,7 +2,7 @@
   "id": "revisao-independente-ag17-healthcheck-2026-12-16",
   "title": "Revisao independente AG-17 do prototipo AIO OpenBot Healthcheck",
   "created_at": "2026-12-16",
-  "version": 1,
+  "version": 2,
   "status": "requested",
   "purpose": "Solicitar ao AG-17 a revisao independente do prototipo e do relatorio consolidado do AIO OpenBot Healthcheck, com ressalvas registradas, sem autoauditoria do AG-21 e sem novos pings.",
   "approved_by_ceo": true,
@@ -39,5 +39,9 @@
     "Parecer do AG-17 registrado com veredito, achados e ressalvas, com autoria explicita",
     "Confronto direto com as evidencias brutas citadas, sem presumir respostas pendentes",
     "Nenhuma configuracao alterada e nenhum ping repetido durante a revisao"
+  ],
+  "revision_history": [
+    "v1 (c8aecda7): AG-21 via gpt-spec-watch reivindicou como produtor da ponte, registrou failed por autoria do AG-17 nao comprovada naquele turno e enfileirou handoff nativo ao AG-17 (messageId 14200f77-12ca-4b08-ba90-e58ef485e2ce).",
+    "v2: parecer do AG-17 recebido no turno proprio do AG-17 (reply messageId 93b58504-9cb4-4893-8365-f632ff339625, 2026-12-16T01:09:00Z), veredito PARTIAL com ressalvas, arquivo parecer-ag17-healthcheck-2026-12-16.md SHA-256 48eb5cf8dedbfec7ef8ba841baca43e47aa6b2f57f34f168d8b474c62ed3029e. Este bump gera novo par (spec_path, spec_sha8) para registrar o fechamento sem reescrever o par failed (contrato: retentativa de par failed)."
   ]
 }
