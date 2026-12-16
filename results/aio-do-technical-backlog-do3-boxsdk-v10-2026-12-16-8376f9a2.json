@@ -1,0 +1,74 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "aio-do-technical-backlog-do3-boxsdk-v10-2026-12-16",
+  "spec_path": "agents/specs/aio-do-technical-backlog-do3-boxsdk-v10-2026-12-16.json",
+  "spec_sha": "8376f9a2c82527d71a305c17e1170039f7d6253e",
+  "delivery_id": "orca-executor-2026-12-16T10:45Z",
+  "status": "done",
+  "summary": "Execucao parcial segura (sem sync real, sem secrets, sem merge). DO3-A/DO3-B: implementado streaming para disco (tempfile + download chunked) para Dropbox/Box/Google Drive e hashing chunked (hash_file_sha256) no sync_documents.py (raiz + .agents), com 4 testes unitarios novos; suite tests/test_sync_documents.py 42/42 OK (38 existentes + 4 novos) via .venv\\Scripts\\python.exe -m unittest. Commit local no aio-digital-office branch fix/do3-streaming-hash-2026-12-16 c2d4adc (nao mergeado, nao pushado). BOXSDK-V10: BLOQUEADO para migracao neste run (boxsdk 4.23.0 instalado; uso atual minimo JWTAuth/Client/get_download_url; box_sdk_gen nao avaliado em runtime/instalado; sem credenciais Box). Nenhuma alteracao em main, nenhuma integracao externa, nenhum secret lido.",
+  "evidence": {
+    "target_repo": "C:/Users/WFJA/orca/projects/aio-digital-office (git clean main antes; branch de trabalho criado)",
+    "branch": "fix/do3-streaming-hash-2026-12-16",
+    "commit": "c2d4adc fix(sync): stream downloads to disk and use chunked sha256 hashing",
+    "files_changed": [
+      "scripts/sync_documents.py",
+      ".agents/skills/notion-document-sync/scripts/sync_documents.py",
+      "tests/test_sync_documents.py"
+    ],
+    "tests": {
+      "command": ".venv\\Scripts\\python.exe -m unittest discover -s tests -p \"test_sync_documents.py\"",
+      "result": "Ran 42 tests in 0.687s OK",
+      "exit_code": 0,
+      "notes": "38 testes existentes + 4 novos (StreamingHelpersTests). Nenhum sync real/external provider executado."
+    },
+    "workstreams": {
+      "DO3-A": {
+        "status": "PARTIAL_IMPLEMENTED_TESTED",
+        "implemented": [
+          "Dropbox: download via files_download_to_file (fallback files_download) para tempfile, depois write_file_from_path (sem response.content em memoria).",
+          "Box: http.get stream=True com iter_content para tempfile (fallback compativel sem stream); write_file_from_path.",
+          "Google Drive: MediaIoBaseDownload gravando em arquivo temporario para binarios; exports pequenos permanecem em bytes.",
+          "write_file_from_path: hash SHA-256 chunked, copy2 atomico para destino aprovado, preserva fluxo de aprovacao/candidate."
+        ],
+        "not_done": [
+          "Nao executado sync real com Dropbox/Notion/Box/Google Drive.",
+          "Nao adicionado teste de integracao end-to-end com providers reais/mocks de SDK completos (apenas helpers unitarios)."
+        ]
+      },
+      "DO3-B": {
+        "status": "PARTIAL_IMPLEMENTED_TESTED",
+        "implemented": [
+          "hash_file_sha256 chunked (1MB) substitui leituras integrais dest.read_bytes() nos checks de cache/manifesto.",
+          "Cache incremental existente preservado (Dropbox size+server_modified, Box size+modified, GDrive size+modifiedTime, Notion last_edited_time)."
+        ],
+        "not_done": [
+          "Nao revalidado contra estado persistente real/manifesto de producao.",
+          "Nao alterado contrato de estado persistente (nenhuma mudanca incompativel)."
+        ]
+      },
+      "BOXSDK-V10": {
+        "status": "BLOCKED_ASSESSMENT_ONLY",
+        "implemented": [
+          "Inspecao local: boxsdk 4.23.0 instalado no .venv; pin atual boxsdk[jwt]>=4.23.0,<10.0.0.",
+          "Uso atual localizado: JWTAuth.from_settings_dictionary, Client(jwt_auth), folder.get_items, client.file().get_download_url(), jwt_auth.access_token."
+        ],
+        "blocked_reason": "Migracao para box_sdk_gen/boxsdk v10 requer mapeamento de API de auth/download/paginacao e validacao com testes de fakes compativeis; ambiente nao tem box_sdk_gen instalado e nao ha credenciais/Box ao vivo autorizadas para prova. Risco de quebrar compatibilidade se feito sem matriz completa.",
+        "next_safe_action": "Criar branch isolada de avaliacao, instalar box_sdk_gen em ambiente de teste, mapear equivalentes de JWT auth + get_items + download_url/stream + access token, adicionar testes mockados antes de alterar pin."
+      }
+    },
+    "safety": {
+      "no_main_changes": true,
+      "no_merge": true,
+      "no_push": true,
+      "no_real_sync": true,
+      "no_secrets_read": true,
+      "no_external_integrations": true
+    }
+  },
+  "artifacts": [
+    "results/aio-do-technical-backlog-do3-boxsdk-v10-2026-12-16-8376f9a2.md"
+  ],
+  "executor": "Orca (OpenCode) local executor",
+  "started_at": "2026-12-16T10:45:00Z",
+  "finished_at": "2026-12-16T11:05:00Z"
+}
