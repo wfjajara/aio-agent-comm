@@ -1,0 +1,64 @@
+{
+  "id": "delegar-reconciliacao-documental-gate-d1-d3-ag21-2026-12-15",
+  "version": 1,
+  "created_at": "2026-12-15T20:01:00-04:00",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "approval_source": "O CEO determinou que a tarefa documental seja delegada pelo AG-21 aos agentes especializados de Dropbox, Box, Google Drive e Notion, para liberar seu foco e o deste chat para finalizar a configuração dos bots.",
+  "purpose": "Delegar a execução documental das decisões aprovadas D1, D2 e D3 do gate de reconciliação tripla, consolidar evidências e devolver o foco operacional à finalização do ecossistema de bots.",
+  "execution_target": "OPENBOT_DIRECT",
+  "mode": "delegated_documentation",
+  "assigned_agent": "AG-21",
+  "assigned_agent_id": "agent-86cc7020-dba8-4ef1-9dbc-63a094555756",
+  "scope": {
+    "project": "AIO Digital Office",
+    "front": "Agent Ecosystem & Multiplatform Operations",
+    "gate": "Reconciliação tripla Dropbox, Box, Google Drive — decisões D1-D5 e estrutura ECOSYSTEM MASTER REPOSITORY",
+    "agents_to_delegate": [
+      "Dropbox Steward",
+      "Box Steward",
+      "Google Drive Steward",
+      "Notion Steward"
+    ],
+    "ceo_decisions": {
+      "D1": "Dropbox permanece fonte operacional principal; Box é complementar/histórico. Os 23 arquivos exclusivos do Box permanecem no Box e não devem ser copiados nesta etapa.",
+      "D2": "NS-D 1.4 é o padrão canônico de numeração no Dropbox. Box e Google Drive preservam nomes e numerações legados como referências históricas. Não renomear nem reorganizar nesta etapa.",
+      "D3_1": "Aprovada a espinha dorsal de sete áreas (01–07) para /07 — ECOSYSTEM MASTER REPOSITORY no Dropbox.",
+      "D3_2": "Dropbox, com 91 arquivos, é a base canônica da Área 01; os 23 exclusivos do Box permanecem como acervo histórico complementar, sem cópia.",
+      "D3_3": "Os 27 arquivos .paper permanecem no formato original; não exportar versões .md nesta etapa.",
+      "D3_4": "Manter as áreas vazias 02–05 como pastas-esqueleto/reserva estrutural.",
+      "D3_5": "Preservar as cascas arquivadas em 99/Quarentena arquivada 2026-12-06 e a árvore /07 no Google Drive como referências históricas, não canônicas."
+    },
+    "unresolved_decisions": [
+      "D3.6: definir tratamento documental da subpasta plana '01 — AIO DIGITAL OFFICE (Repositório Mestre)' dentro do projeto: proposta anterior era convertê-la em ponteiro documental para /07/01, preservando o conteúdo atual.",
+      "D3.7: decidir tratamento do snapshot v0.1, montagem de3 e parte01 faltante, sem presumir autorização para busca, cópia ou alteração.",
+      "D4: tratamento de pastas vazias e placeholders entre Dropbox, Box e Drive.",
+      "D5: localização canônica dos itens com hierarquia divergente, incluindo HUMANOVA, INTEGRAÇÕES, Documentos do Paper e itens extras."
+    ],
+    "instructions": [
+      "AG-21 deve aceitar a coordenação e distribuir cada parte ao steward correspondente, obtendo ACK explícito e registrando qual agente recebeu cada subtarefa.",
+      "Os agentes devem executar apenas trabalho documental de inventário, registro, reconciliação, readback e relatório dentro de seus próprios domínios.",
+      "Não pedir ao CEO que volte a conduzir decisões documentais já aprovadas. Encaminhar somente decisões realmente indispensáveis e ainda não aprovadas, de forma consolidada.",
+      "Registrar incrementalmente as decisões aprovadas no Notion, após pesquisar e reutilizar registros existentes e consultar o Agent Operating Guide. Toda chamada Notion deve incluir instructions_version 0.0.6.",
+      "Preservar fontes, datas, histórico, hashes e evidências. Fazer readback após cada escrita. Não declarar SYNCED ou VERIFIED sem evidência.",
+      "Tratar D3.6, D3.7, D4 e D5 como pendentes de decisão quando necessário; não inferir aprovação.",
+      "Entregar ao AG-21 uma matriz de distribuição, ACKs, resultados por plataforma, lacunas, decisões restantes e critérios de encerramento do gate.",
+      "Após delegar, não manter o CEO ocupado com a execução documental; devolver o foco deste fluxo à finalização da configuração dos bots, Fase 2/2B, handoffs/ACKs e validação funcional."
+    ]
+  },
+  "constraints": [
+    "Não excluir, sobrescrever, mover, renomear, copiar ou reorganizar arquivos ou pastas.",
+    "Não alterar permissões, compartilhamentos, integrações, credenciais ou configurações.",
+    "Não criar pastas físicas nem modificar estruturas existentes; registrar decisões e inventários somente.",
+    "Não fabricar evidências, hashes, arquivos de presença, ACKs ou resultados.",
+    "Não declarar execução concluída apenas porque a solicitação foi aceita ou enfileirada."
+  ],
+  "output": {
+    "files": [
+      "results/delegar-reconciliacao-documental-gate-d1-d3-ag21-2026-12-15-<shortsha>.json",
+      "results/delegar-reconciliacao-documental-gate-d1-d3-ag21-2026-12-15-<shortsha>.md"
+    ],
+    "append_status": true,
+    "include": "confirmação de recebimento do AG-21; agentes especializados acionados; ACK por agente; tarefas delegadas; decisões D1-D3 registradas e readback; pendências D3.6, D3.7, D4 e D5 preservadas; evidências e hashes; status de sincronização; bloqueios; próximo passo prioritário para concluir a configuração dos bots."
+  }
+}
