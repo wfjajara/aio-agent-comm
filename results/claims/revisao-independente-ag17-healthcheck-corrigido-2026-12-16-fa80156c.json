@@ -1,0 +1,10 @@
+{
+  "schema": "gpt-openbot-bridge/claim@1",
+  "spec_path": "agents/specs/revisao-independente-ag17-healthcheck-corrigido-2026-12-16.json",
+  "spec_sha": "fa80156c409cb55786eaa2bca67ae75beec25a7c",
+  "spec_sha8": "fa80156c",
+  "producer": "gpt-spec-watch",
+  "status": "claimed",
+  "claimed_at": "2026-12-16T03:11:16.188Z",
+  "updated_at": "2026-12-16T03:11:16.188Z"
+}
