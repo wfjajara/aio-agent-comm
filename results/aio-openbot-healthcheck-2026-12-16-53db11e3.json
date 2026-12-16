@@ -1,0 +1,29 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "aio-openbot-healthcheck-2026-12-16",
+  "spec_path": "agents/specs/aio-openbot-healthcheck-2026-12-16.json",
+  "spec_sha": "53db11e3921bb9f9267348f7df90d06997d9e1d5",
+  "delivery_id": "polling-gpt-spec-watch-2026-12-16T00:22Z",
+  "status": "done",
+  "summary": "Teste controlado read-only: gpt-spec-watch ativa (3 min, executor AG-21), nao pausada; gargalo = serializacao no chat do produtor (6 ticks skipped 00:04-00:19Z e hook queued atras de turno longo) + spec ORCA_LOCAL (53db11e3) sem dispatcher Orca. CLI list e GET /v1/agents confirmam AG-21. Sem pings repetidos; prototipo Orca/OpenCode e revisao AG-17 pendentes.",
+  "evidence": {
+    "routine": "gpt-spec-watch id=1d54842a-6054-4596-b871-719a46eeab32 active=true schedule=3min executor=agent-86cc7020-dba8-4ef1-9dbc-63a094555756 nextRunAt=2026-12-16T00:25:00Z",
+    "last_run": "cancelled/skipped count=6 scheduledFor=2026-12-16T00:04:00Z until=00:19:00Z reason='Skipped: the last run had not finished'; subsequent run queued: 'Waiting: another turn still runs in the same chat'",
+    "webhook_routine": "gpt-spec-hook active=true eventType=agent.spec.updated lastRun=queued 2026-12-16T00:14:42Z reason='Waiting: another turn still runs in the same chat'",
+    "ops_status": "2026-12-16T00:22:16Z queue_orca_local=1 queue_openbot_direct=0 pending=agents/specs/aio-openbot-healthcheck-2026-12-16.json@53db11e3",
+    "repo_access": "git fetch origin OK; main fast-forward c23e1c0->8191d4a; claim da94b06 pushed",
+    "cli_list": "openbot-cli list exit=0 includes agent-86cc7020-dba8-4ef1-9dbc-63a094555756 AG-21 (only Local-scripts agents are listed)",
+    "get_agents": "GET /v1/agents HTTP 200; AG-21 id present (1 occurrence)",
+    "root_cause": "Nao e pausa nem instrucao quebrada nem acesso ao repo: runs longos no mesmo chat serializam polling+webhook (missedPolicy=skip descarta ticks) e esta spec e ORCA_LOCAL, fora do produtor OpenBot",
+    "minimal_fix": "Manter turnos do chat-produtor curtos; alinhar instrucao da gpt-spec-watch ao apendice do contrato (claim-spec + append-status helpers, ja usados neste teste); dispatcher Orca local deve reivindicar specs ORCA_LOCAL",
+    "single_command_local": "node scripts/ops-status.mjs && node scripts/verify.mjs (diagnostico); healthcheck completo: executar no PC do CEO via Orca/OpenCode conforme spec (escalation)",
+    "no_pings_repeated": true,
+    "config_changed": "none in this test (routine instruction alignment pending owner readback)"
+  },
+  "artifacts": [
+    "results/aio-openbot-healthcheck-2026-12-16-53db11e3.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch (teste controlado read-only)",
+  "started_at": "2026-12-16T00:22:16Z",
+  "finished_at": "2026-12-16T00:23:15Z"
+}
