@@ -1,0 +1,73 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "diagnostico-ci-spec-legada-healthcheck-2026-12-16",
+  "spec_path": "agents/specs/diagnostico-ci-spec-legada-healthcheck-2026-12-16.json",
+  "spec_sha": "4ae2ad0750a3bbc323a139f4d2fd6dcd2d359547",
+  "delivery_id": "orca-opencode-2026-12-16-4ae2ad07",
+  "status": "done",
+  "summary": "Diagnóstico read-only confirmado: scripts/verify.mjs varre todas as specs a cada run do workflow e a legada aio-openbot-healthcheck-runtime-readback-2026-12-16.json (acc0be73, já executada done) não tem status/version/purpose nem entrada em legacySpecGaps — 3 FAILs exatos, 55/55 testes passam. Recomendação de menor risco: allowlist explícito por arquivo/campo no guard, preservando a legada byte a byte; adicionar metadados muda o sha e re-enfileira a spec executada. Nenhuma correção aplicada.",
+  "evidence": {
+    "root_cause_confirmed": true,
+    "cause": "O guard de estrutura valida o diretório inteiro de specs em toda execução (sem escopo por diff/commit) e exige status sempre + id/version/purpose/created_at para specs novas; a spec legada runtime-readback não tem status/version/purpose e não está em legacySpecGaps, logo cada workflow disparado reprova deterministicamente nos mesmos 3 campos.",
+    "legacy_spec": {
+      "path": "agents/specs/aio-openbot-healthcheck-runtime-readback-2026-12-16.json",
+      "spec_sha": "acc0be735c8d7b094a0d2616b28d6ac150b4b08a",
+      "spec_sha8": "acc0be73",
+      "absent_fields": ["status", "version", "purpose"],
+      "present_valid_fields": {"id": "aio-openbot-healthcheck-runtime-readback-2026-12-16", "created_at": "2026-12-16", "execution_target": "OPENBOT_DIRECT"},
+      "semantic_source_present": "objective (linha 12) cobre o sentido de um eventual purpose, mas o campo purpose não existe no arquivo",
+      "file_sha256_bytes": "1ab6cd0ee814a109da4dd506d9d9c23868284e1b555c5c4741224bd2cbfbba2d",
+      "file_bytes": 6547,
+      "prior_execution": "único commit acc0be7; result done em results/aio-openbot-healthcheck-runtime-readback-2026-12-16-acc0be73.json indexado no STATUS (linha acc0be73 done); claim done producer gpt-spec-watch em results/claims/aio-openbot-healthcheck-runtime-readback-2026-12-16-acc0be73.json"
+    },
+    "files_lines": [
+      ".github/workflows/test-openbot-bridge.yml:5-22 push/PR dispara em scripts/**, test/**, agents/specs/**, docs/**, package.json, README.md, .nvmrc e workflows (results/** fora dos paths); :58-59 roda node scripts/verify.mjs; workflow_dispatch também dispara (:4)",
+      "scripts/verify.mjs:104-109 contrato aditivo (status sempre; id/version/purpose/created para novas; gaps legados allowlisted por arquivo+campo como WARN)",
+      "scripts/verify.mjs:110-114 specsDir lido inteiro via readdirSync, sem filtro por changed-files",
+      "scripts/verify.mjs:115-135 legacySpecGaps sem entrada para aio-openbot-healthcheck-runtime-readback-2026-12-16.json; comentários :118-120 e :185-186 registram o precedente: editar legada muda o sha e re-enfileira execução",
+      "scripts/verify.mjs:141-181 loop sobre todas as specs; status ausente :154-160, version/purpose ausentes :168-181 (FAIL quando não allowlisted)",
+      "scripts/verify.mjs:195-201 regra por data de corte (created_at >= 2026-12-15) já usada para execution_target — base possível para uma alternativa de escopo histórica",
+      "scripts/verify.mjs:269-289 node --test embutido no verify (55 testes)"
+    ],
+    "verify_local_reproduction": {
+      "command": "node scripts/verify.mjs",
+      "exit_code": 1,
+      "checks_failed": 3,
+      "fail_lines": [
+        "FAIL  spec status required: agents/specs/aio-openbot-healthcheck-runtime-readback-2026-12-16.json",
+        "FAIL  spec version required for new specs: agents/specs/aio-openbot-healthcheck-runtime-readback-2026-12-16.json",
+        "FAIL  spec purpose required for new specs: agents/specs/aio-openbot-healthcheck-runtime-readback-2026-12-16.json"
+      ],
+      "unit_tests": "55 pass / 0 fail (node --test, 5 arquivos) — nenhum outro FAIL no verify"
+    },
+    "workflow_recurrence": {
+      "cited_run": "49707438473 failure, head fa80156c (task: request independent AG-17 review)",
+      "recent_runs_all_failure": ["49707470968 bdfce94", "49708252357 4ae2ad0", "49710240686 578491b", "49710664620 f84186d", "49710740545 67c4c737"],
+      "nuance": "A repetição é por workflow disparado (paths cobertos ou workflow_dispatch), não por qualquer commit: pushes só de results/** não estão nos paths de trigger."
+    },
+    "why_revalidated_each_trigger_run": "verify.mjs não aceita lista de arquivos alterados nem consulta STATUS/claims para pular specs já executadas; ele re-parseia agents/specs/*.json inteiro a cada run. A legada continua no diretório (preservação intencional), sem allowlist, então o mesmo FAIL determinístico se repete em cada head novo que dispara o workflow.",
+    "options_ranked_by_risk": [
+      {"rank": 1, "option": "Allowlist explícito mínimo em legacySpecGaps: adicionar apenas a chave aio-openbot-healthcheck-runtime-readback-2026-12-16.json com [status, version, purpose] em scripts/verify.mjs", "risk": "baixo", "notes": "Espelha o precedente já documentado para outras legadas executadas (verify.mjs:118-134). Não toca a spec histórica (sha acc0be73, result e claim intactos), não afrouxa specs novas (status/id/version/purpose/created_at seguem obrigatórios fora da entrada), escopo por arquivo+campo. Dívida: a lista cresce por spec histórica; exige comentário datado justificando."},
+      {"rank": 2, "option": "Escopo histórico no guard: manter parse+tipos para todas, mas exigir metadados completos só de specs ativas/novas (ex.: por created_at >= 2026-12-15 como já feito para execution_target, ou status presente), tratando executadas como snapshot congelado", "risk": "médio", "notes": "Mais principiado a longo prazo, mas muda semântica do guard e exige definir 'ativa vs histórica' sem depender de STATUS local; risco de afrouxar spec nova malformada se o critério de corte estiver errado. Exige testes de regressão dedicados (ativa válida, ativa inválida, histórica legada)."},
+      {"rank": 3, "option": "Adicionar status/version/purpose à spec legada", "risk": "alto (não recomendado)", "notes": "Faria o guard passar, mas NÃO é semanticamente neutro neste sistema: muda spec_sha acc0be73 e o par (spec_path, sha8) volta a ficar pendente no STATUS, re-enfileirando a tarefa runtime-readback já executada (claim done, result done) para re-execução/duplicação. Quebra a correlação histórica result/claim acc0be73. Escolhas de valor são retroativas e ambíguas: status=requested reabria falsamente uma tarefa concluída; status=done inventa estado que os autores não registraram (não há enum, verify.mjs:108); version=1 e purpose (a partir de objective:12) são inferidos, não autorais."},
+      {"rank": 4, "option": "Excluir a legada da varredura ou movê-la para fixture/arquivo fora de agents/specs/", "risk": "alto (não recomendado)", "notes": "Quebra caminhos referenciados por outras specs/results/claims e apaga da localização canônica um artefato histórico executado; equivalente a reescrever histórico. Piora a rastreabilidade sem resolver o critério geral."}
+    ],
+    "recommendation": "Opção 1 (allowlist exato [status, version, purpose] para essa única spec), com comentário datado no padrão das entradas vizinhas. Preserva a legada byte a byte (sha256 1ab6cd0e..., 6547 bytes), mantém result/claim acc0be73 válidos e não enfraquece specs novas. Correção exige aprovação/spec separada — já existe fila separada corrigir-allowlist-spec-legada-runtime-readback-2026-12-16@67c4c737 com esse escopo; não foi executada neste run (1 spec por run, a mais antiga).",
+    "semantic_assessment_metadata_only": "Não seguro como correção silenciosa: o conteúdo inferido seria plausível (purpose≈objective, version=1 por convenção, status incerto), mas a identidade da spec é o sha — qualquer byte novo cria novo par pendente e re-enfileira execução já concluída, além de falsear o snapshot histórico do que foi pedido/executado. Só considerar se o CEO decidir explicitamente reemitir a spec aceitando re-fila, com claim novo — fora do escopo deste diagnóstico.",
+    "tests_needed": [
+      "node scripts/verify.mjs → ALL OK (0 FAIL; a legada vira WARN allowlisted nos 3 campos) e node --test 55+ pass dentro do verify",
+      "npm test → todos passam",
+      "Teste negativo: spec nova (created_at atual) sem status/version/purpose continua FAIL — a provar em fixture/cópia isolada, pois verify.mjs é script top-level não importável como módulo (process.exit :289)",
+      "Teste positivo histórico: a legada allowlisted não reprova",
+      "GitHub Actions Test OpenBot bridge success no head do commit de correção (gh run view <run>)"
+    ],
+    "validation_commands": ["node scripts/verify.mjs", "npm test", "gh run list --workflow test-openbot-bridge.yml --limit 5"],
+    "claim": {"producer": "orca-opencode", "file": "results/claims/diagnostico-ci-spec-legada-healthcheck-2026-12-16-4ae2ad07.json", "claimed_at": "2026-12-16T03:43:36.490Z"},
+    "notion": "nenhuma página do Notion nomeada na spec; nada anexado",
+    "modifications": "Nenhuma alteração em spec legada, workflow, guards, testes ou configuração. Escrita somente do claim desta spec, deste par result@1 e da linha append-only no STATUS (publicação do relatório)."
+  },
+  "artifacts": ["results/diagnostico-ci-spec-legada-healthcheck-2026-12-16-4ae2ad07.json", "results/diagnostico-ci-spec-legada-healthcheck-2026-12-16-4ae2ad07.md"],
+  "executor": "Orca / OpenCode bridge executor (producer orca-opencode)",
+  "started_at": "2026-12-16T03:43:36Z",
+  "finished_at": "2026-12-16T03:44:27Z"
+}
