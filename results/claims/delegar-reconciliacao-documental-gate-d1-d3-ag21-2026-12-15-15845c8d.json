@@ -1,0 +1,10 @@
+{
+  "schema": "gpt-openbot-bridge/claim@1",
+  "spec_path": "agents/specs/delegar-reconciliacao-documental-gate-d1-d3-ag21-2026-12-15.json",
+  "spec_sha": "15845c8dbfd57a360736a734b04c214e5be6f827",
+  "spec_sha8": "15845c8d",
+  "producer": "gpt-spec-watch",
+  "status": "claimed",
+  "claimed_at": "2026-12-16T00:16:11.240Z",
+  "updated_at": "2026-12-16T00:16:11.240Z"
+}
