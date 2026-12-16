@@ -1,0 +1,95 @@
+{
+  "id": "aio-do-followup-tecnico-n4-imic-contracts-ci-2026-12-15",
+  "version": 1,
+  "created_at": "2026-12-15T23:07:00-04:00",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "execution_target": "ORCA_LOCAL",
+  "priority": "URGENTE",
+  "owner": "Orca Dev / OpenCode",
+  "purpose": "Dar continuidade às pendências técnicas T02–T06 do AIO Digital Office após a revalidação read-only concluída. Executar diagnóstico e, quando seguro e já autorizado, correções reversíveis em branches isoladas. Não repetir T01 nem tentar ações reservadas ao CEO.",
+  "request": {
+    "title": "AIO DIGITAL OFFICE — follow-up técnico N4, IMIC-001, contratos, MMI e CI",
+    "context": "O retorno anterior aio-do-separacao-documental-tecnica-orca-2026-12-15 (par spec_path + SHA-8 7b0c413b no results/STATUS.md) concluiu somente uma revalidação read-only. Leia primeiro results/STATUS.md, docs/operations/return-contract.md e os dois artefatos results/aio-do-separacao-documental-tecnica-orca-2026-12-15-7b0c413b.*. Reutilize evidências; não repetir trabalho concluído. O relatório anterior apontou branch N4 divergente ahead 5/behind 4, mapeamento M01–M14 não verificado, IMIC-001 sem implementação executável comprovada, contratos sem inspeção de implementação e falha de document-sync compatível com GH006.",
+    "ceo_authorization": "APPROVED em 2026-12-15 para encaminhar pendências técnicas ao Orca/OpenCode, incluindo diagnósticos, inventários, testes não destrutivos e correções técnicas reversíveis em branches isoladas. Não autoriza merge em main, deploy/produção, mudanças administrativas/permissões/secrets, gastos/credits/upgrades, sincronização externa ou ações irreversíveis.",
+    "workstreams": [
+      {
+        "id": "T02",
+        "priority": "URGENTE",
+        "tasks": [
+          "Comparar por arquivo e commit a branch n4-baseline-revalidation-2026-12-15 com o HEAD atual de main; explicar os 5 commits ahead e 4 behind, identificar conflitos e dependências, sem merge, rebase, reset ou force-push.",
+          "Revalidar o mapeamento M01–M14 com evidência técnica primária: repositório, branch, caminho, componente executável, commit, build/teste e limites. Não atribuir repositório por nome ou inferência.",
+          "Investigar portal/Base44 apenas por meios read-only e gratuitos. Se depender de integration credits, trial, upgrade ou compra, parar e registrar BLOQUEADO; não tentar contornar o bloqueio.",
+          "Produzir proposta de reconciliação e lista de decisões necessárias ao CEO; não alterar main nem branches existentes."
+        ]
+      },
+      {
+        "id": "T03",
+        "priority": "IMPORTANTE",
+        "tasks": [
+          "Inspecionar fontes técnicas existentes para as 210 células de evidência e os 98 scorecards/490 critérios; preservar as duas estruturas separadas.",
+          "Gerar matriz técnica de evidências somente para itens que tenham fonte primária, commit/versão, caminho, escopo, teste e readback. Marcar os demais como NÃO VERIFICADO e indicar a lacuna.",
+          "Não atribuir score, não converter NOT VERIFIED em NOT MET e não editar Notion, bancos ou scorecards."
+        ]
+      },
+      {
+        "id": "T04",
+        "priority": "IMPORTANTE",
+        "tasks": [
+          "Localizar código executável relacionado ao IMIC-001: ingestão, indexação, proveniência, recuperação, controle de acesso, retenção e observabilidade.",
+          "Se houver implementação local e dependências disponíveis sem custo, executar testes não destrutivos/offline e registrar comandos, ambiente, commit e exit code.",
+          "Se não houver código, acesso ou dependência gratuita, declarar precisamente NÃO LOCALIZADO NO ESCOPO / BLOQUEADO; não simular implementação.",
+          "Não editar documentos institucionais ou páginas Notion."
+        ]
+      },
+      {
+        "id": "T05",
+        "priority": "IMPORTANTE",
+        "tasks": [
+          "Inspecionar implementações reais, schemas, interfaces, contratos executáveis e dependências entre M01–M14, confrontando os documentos existentes em docs/architecture/.",
+          "Produzir matriz de cobertura: contrato/documento, implementação encontrada, consumidores, testes, divergências e evidência.",
+          "Não alterar nem ratificar contratos institucionais; somente corrigir código executável em branch isolada se a correção for claramente reversível, estiver coberta pela autorização existente e não exigir nova decisão de arquitetura."
+        ]
+      },
+      {
+        "id": "T06",
+        "priority": "URGENTE",
+        "tasks": [
+          "Inspecionar logs e metadados do workflow Synchronize documentation sources que falhou em 2026-12-14 e determinar a causa exata do GH006; não inferir a causa apenas pela compatibilidade com o histórico.",
+          "Distinguir se a causa está em token/ator, proteção de branch, workflow, push direto ou outra regra; não ler nem imprimir secrets/tokens.",
+          "Se houver correção de código/workflow que não exija alterar branch protection, permissões, secrets ou executar sincronização externa, preparar PR em branch isolada e executar apenas validações seguras que não publiquem nem sincronizem fontes externas.",
+          "Se a correção exigir mudança administrativa, alteração de permissão, secret, ruleset, branch protection, sincronização externa ou aprovação de terceiro, parar e apresentar diagnóstico e proposta ao CEO."
+        ]
+      },
+      {
+        "id": "T01-HANDOFF",
+        "priority": "AGUARDANDO_DECISAO",
+        "tasks": [
+          "Somente atualizar read-only o estado e os checks de PRs #45/#48/#49 e apresentar um resumo comparativo ao CEO. Não aprovar, fechar, editar, converter de draft, solicitar reviewers ou fazer merge."
+        ]
+      }
+    ],
+    "execution_rules": {
+      "parallelism": "Executar workstreams independentes em paralelo quando seguro. Não bloquear T04/T05/T06 por decisão de merge da branch N4.",
+      "permitted": "GET/read-only, comparação de commits, inventário de código, testes locais/offline não destrutivos, branches isoladas novas, commits e PRs draft para correções reversíveis dentro do escopo aprovado, readback.",
+      "prohibited_without_separate_approval": "Merge/promoção para main; deploy/produção/publicação; alteração de visibilidade; alteração de branch protection/rulesets/permissões/secrets/tokens; sync externo; compra de créditos/serviços pagos; integração nova; exclusão/rewrite de histórico; alteração de contratos institucionais; aprovação/merge/fechamento dos PRs #45/#48/#49.",
+      "agents": "Não criar, excluir, reconfigurar ou reduzir capacidades/permissões de agentes. Orca deve acionar OpenCode pelo mecanismo operacional existente.",
+      "documents": "Não editar páginas Notion nem documentação institucional. Retorno técnico mínimo em results/ e results/STATUS.md é obrigatório pelo contrato da bridge."
+    },
+    "deliverables": [
+      "Matriz técnica T02–T06 com status, fonte primária, commit/versão, caminho, método, evidência, testes e limitações.",
+      "Comparação detalhada da branch N4 vs main, sem alteração de refs.",
+      "Matriz de evidências MMI sem scores e sem misturar 210 células com 98 scorecards/490 critérios.",
+      "Relatório de implementação/ausência de implementação IMIC-001 e matriz de contratos M01–M14.",
+      "Diagnóstico reproduzível GH006; PR isolada somente se houver correção segura e autorizada.",
+      "Atualização read-only de PRs #45/#48/#49 para decisão do CEO.",
+      "Resultados JSON+Markdown em results/ e linha append-only em results/STATUS.md, conforme return-contract.md."
+    ],
+    "completion_criteria": "Cada item deve terminar como IMPLEMENTED, TESTED, VERIFIED, BLOCKED ou NOT VERIFIED com evidência específica. Não declarar sincronização nem conclusão integral por inferência. Nenhum merge, deploy, gasto, alteração administrativa ou sincronização externa.",
+    "reporting": {
+      "spec_id": "aio-do-followup-tecnico-n4-imic-contracts-ci-2026-12-15",
+      "return_path": "results/",
+      "status_index": "results/STATUS.md"
+    }
+  }
+}
