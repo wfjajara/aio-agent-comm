@@ -1,0 +1,78 @@
+# AIO OpenBot Healthcheck - 2026-12-16
+
+- Gerado (UTC): 2026-12-16T01:05:14.220Z
+- STATUS GERAL: **PARTIAL** (exit 1)
+- Spec: agents/specs/aio-openbot-healthcheck-2026-12-16.json@2b0cd5ff (v2)
+- Commit do prototipo no momento da execucao: dc450bbe
+- Envio de mensagens: **desativado** (prototipo somente-leitura; dedupe sobre evidencia existente)
+
+## Resumo executivo
+
+CLI local disponivel: nao. Agentes verificados por resposta propria: 1/10. Parciais (ping enviado, resposta pendente): 8. Coordenador evidenciado: 1.
+
+## Matriz dos dez agentes
+
+| Agente | ID | Presenca ao vivo | Local Scripts (CEO / tecnico) | Comunicacao | Estagios | Dedupe |
+|---|---|---|---|---|---|---|
+| AG-01 | agent-0512d340-7f34-41af-9b5b-eaad34e7a7f8 | NOT_VERIFIED | sim / NOT_VERIFIED | PARTIAL_SENT_QUEUED_REPLY_PENDING | CREATED,SENT,ACKED,QUEUED,RESULT_WRITTEN | SKIP_ALREADY_SENT_REPLY_PENDING |
+| AG-02 | agent-9391058a-1def-4677-b21d-4120cc3d40cb | NOT_VERIFIED | sim / NOT_VERIFIED | PARTIAL_SENT_QUEUED_REPLY_PENDING | CREATED,SENT,ACKED,QUEUED,RESULT_WRITTEN | SKIP_ALREADY_SENT_REPLY_PENDING |
+| AG-04 | agent-e6fbad16-922b-4efa-b4be-99aae729da6a | NOT_VERIFIED | sim / NOT_VERIFIED | VERIFIED | RECEIVED,REPLIED,VERIFIED | SKIP_NEVER_REPEAT |
+| AG-05 | agent-73949c74-6b9c-4ff1-9ffb-573d6fe0b800 | NOT_VERIFIED | sim / NOT_VERIFIED | PARTIAL_SENT_QUEUED_REPLY_PENDING | CREATED,SENT,ACKED,QUEUED,RESULT_WRITTEN | SKIP_ALREADY_SENT_REPLY_PENDING |
+| AG-06 | agent-397103c7-9a6e-480e-aaeb-a6b9a3dffb5f | NOT_VERIFIED | sim / NOT_VERIFIED | PARTIAL_SENT_QUEUED_REPLY_PENDING | CREATED,SENT,ACKED,QUEUED,RESULT_WRITTEN | SKIP_ALREADY_SENT_REPLY_PENDING |
+| AG-08 | agent-ddc7b0dc-404d-4dcb-8047-acf713bc4197 | NOT_VERIFIED | sim / NOT_VERIFIED | PARTIAL_SENT_QUEUED_REPLY_PENDING | CREATED,SENT,ACKED,QUEUED,RESULT_WRITTEN | SKIP_ALREADY_SENT_REPLY_PENDING |
+| AG-09 | agent-7ed10491-1c88-4c9b-a6a4-16656e52ff80 | NOT_VERIFIED | sim / NOT_VERIFIED | PARTIAL_SENT_QUEUED_REPLY_PENDING | CREATED,SENT,ACKED,QUEUED,RESULT_WRITTEN | SKIP_ALREADY_SENT_REPLY_PENDING |
+| AG-17 | agent-ebe72e02-d02a-42ac-b3c9-96407ab58726 | NOT_VERIFIED | sim / NOT_VERIFIED | PARTIAL_SENT_QUEUED_REPLY_PENDING | CREATED,SENT,ACKED,QUEUED,RESULT_WRITTEN | SKIP_ALREADY_SENT_REPLY_PENDING |
+| AG-21 | agent-86cc7020-dba8-4ef1-9dbc-63a094555756 | NOT_VERIFIED | sim / NOT_VERIFIED | COORDINATOR_EVIDENCED | RESULT_WRITTEN | BLOCKED_NO_RUNTIME_ACCESS |
+| AG-ORCH | agent-421b6021-27cc-4b3d-a239-90a6e24c182a | NOT_VERIFIED | sim / NOT_VERIFIED | PARTIAL_SENT_QUEUED_REPLY_PENDING | CREATED,SENT,ACKED,QUEUED,RESULT_WRITTEN | SKIP_ALREADY_SENT_REPLY_PENDING |
+
+## Fluxo hook / watcher e gargalo
+
+- Webhook: workflow presente=true, script presente=true, HTTP 202 historico evidenciado=true.
+- Watcher: ativo evidenciado=true, intervalo 3 min evidenciado=true, ticks pulados observados=6.
+- Gargalo: webhook ACK != execucao: quem processa e o polling gpt-spec-watch (AG-21, 3 min); runs longos fazem ticks seguintes serem skipped (missedPolicy=skip) e o hook fica atras do turno em andamento. Correcao operacional futura (fora deste escopo read-only): turnos curtos no chat-produtor e/ou intervalo menor aprovado pelo CEO.
+
+## Revisao independente AG-17
+
+- Status: NOT_REQUESTED. Parecer nao presumido; AG-21 nao revisa a propria execucao.
+
+## Limitacoes
+
+- Sem openbot-cli neste ambiente: presenca ao vivo, Local Scripts (readback tecnico), provider/modelo e demais configuracoes ficam NOT_VERIFIED; confirmacao do CEO registrada separadamente
+- Respostas PONG dos 8 alvos da Fase 2B seguem pendentes nos resultados; comunicacao deles e PARTIAL, nao PASS
+- AG-21 nao se autoavalia: revisao independente do AG-17 foi solicitada via spec propria; parecer nao e presumido
+- Nenhuma mensagem foi enviada por este prototipo; decisao de envio exige nova auditoria de dedupe com readback ao vivo
+
+## STATUS
+
+- PARTIAL
+
+## EVIDENCIA
+
+- Relatorio JSON: reports/openbot-healthcheck-2026-12-16.json
+- Spec SHA: 2b0cd5ff12f61805fd59bef7ab33902daee092a3
+- Fontes: results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json; results/openbot-ping-controlado-ag04-2026-12-15-2cfd7138.json; results/diagnostico-execucao-gpt-spec-watch-e-fase2b-2026-12-16-89450956.json
+
+## FALHAS
+
+- Status geral PARTIAL: ver matriz (respostas pendentes e/ou readback ao vivo indisponivel neste ambiente).
+
+## ACAO IMEDIATA
+
+- Executar o mesmo comando no PC com openbot-cli instalado para o readback ao vivo; aguardar respostas PONG da Fase 2B sem reenviar pings; cobrar parecer do AG-17 sobre este relatorio.
+
+## RESPONSAVEL
+
+- Operador local (Orca/OpenCode) executa e versiona; AG-17 revisa independentemente; CEO decide qualquer mudanca de configuracao.
+
+## CRITERIO DE CONCLUSAO
+
+- PASS exige CLI ao vivo com os dez IDs canonicos, resposta propria verificada por agente, fluxo diagnosticado e revisao AG-17 registrada. PARTIAL permanece ate isso.
+
+## DEPENDENCIAS
+
+- openbot-cli no ambiente de execucao; respostas assincronas dos agentes; parecer do AG-17 via spec de revisao.
+
+## Recuperacao
+
+- Se exit=2 (FAIL/BLOCKED): confirmar instalacao/login local da CLI e rodar novamente no ambiente correto. Se exit=1 (PARTIAL): nao reenviar pings; consultar STATUS/results e o parecer AG-17.
+
