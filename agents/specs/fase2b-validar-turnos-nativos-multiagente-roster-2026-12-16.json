@@ -1,0 +1,69 @@
+{
+  "id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+  "version": 1,
+  "created_at": "2026-12-15T20:05:00-04:00",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "approval_source": "Continuidade autorizada pelo CEO nesta conversa; objetivo explícito: finalizar a configuração e validação do ecossistema de bots.",
+  "purpose": "Concluir a validação funcional mínima do canal nativo assíncrono OpenBot entre AG-21 e os demais agentes do roster, aproveitando o ping AG-04 já comprovado e sem alterar configurações.",
+  "execution_target": "OPENBOT_DIRECT",
+  "assigned_agent": "AG-21",
+  "assigned_agent_id": "agent-86cc7020-dba8-4ef1-9dbc-63a094555756",
+  "mode": "read_only_functional_validation",
+  "scope": {
+    "project": "AIO Digital Office",
+    "front": "Agent Ecosystem & Multiplatform Operations",
+    "roster": {
+      "AG_01": "agent-0512d340-7f34-41af-9b5b-eaad34e7a7f8",
+      "AG_02": "agent-9391058a-1def-4677-b21d-4120cc3d40cb",
+      "AG_04": "agent-e6fbad16-922b-4efa-b4be-99aae729da6a",
+      "AG_05": "agent-73949c74-6b9c-4ff1-9ffb-573d6fe0b800",
+      "AG_06": "agent-397103c7-9a6e-480e-aaeb-a6b9a3dffb5f",
+      "AG_08": "agent-ddc7b0dc-404d-4dcb-8047-acf713bc4197",
+      "AG_09": "agent-7ed10491-1c88-4c9b-a6a4-16656e52ff80",
+      "AG_17": "agent-ebe72e02-d02a-42ac-b3c9-96407ab58726",
+      "AG_21": "agent-86cc7020-dba8-4ef1-9dbc-63a094555756",
+      "AG_ORCH": "agent-421b6021-27cc-4b3d-a239-90a6e24c182a"
+    },
+    "already_verified": {
+      "AG_04": "Ping único comprovado em 2026-12-15; message f7e35810-002c-4da5-9baa-19bd1c8212ab; reply 808b82f3-b606-4ca5-90ab-f3ad42086e0a; não repetir."
+    },
+    "targets": [
+      "AG-01",
+      "AG-02",
+      "AG-05",
+      "AG-06",
+      "AG-08",
+      "AG-09",
+      "AG-17",
+      "AG-ORCH"
+    ],
+    "instructions": [
+      "Use exclusivamente o mecanismo nativo do OpenBot openbot.list_agents e openbot.send_message para enviar um único ping assíncrono a cada alvo listado.",
+      "Antes de enviar, confirme identidade e estado de cada alvo via list_agents; se não estiver ready, registre como bloqueado e não force.",
+      "Mensagem mínima: responder exatamente PONG | <AGENT_CODE> | <FULL_AGENT_ID> | <UTC_TIMESTAMP>, informando timestamp UTC obtido pelo próprio agente. Não solicitar leitura, escrita ou alteração de arquivos.",
+      "Não repetir envios. Registrar message ID de cada envio, delivery ID, confirmação de fila, reply message ID, texto bruto da resposta e timestamp.",
+      "Respostas chegam em turnos posteriores; aguarde/consulte somente pelo fluxo suportado pelo runtime. Não simular resposta nem usar Orca/OpenCode como substituto.",
+      "Não exigir run/turn ID se o runtime não o expuser; registrar explicitamente a limitação.",
+      "AG-21 coordena os envios, mas não se autoavalia. AG-17 poderá revisar independentemente as evidências brutas depois.",
+      "Consolidar matriz por agente: identidade, ready antes do envio, enviado, queued/accepted, respondeu, evidência, status PASS/PARTIAL/FAIL.",
+      "Não reexecutar ping AG-04; preservar evidência existente."
+    ]
+  },
+  "constraints": [
+    "Somente validação funcional não destrutiva.",
+    "Não alterar agentes, perfis, mandatos, modelos, provedores, Skills, MCPs, credenciais, permissões, access=full, Computer Use, rotinas, watchers, hooks, executores, repositórios, workflows ou configurações.",
+    "Não criar ou alterar agentes nesta etapa.",
+    "Não declarar roster funcional 10/10 sem resposta própria de cada agente e revisão independente aplicável.",
+    "Não confundir HTTP 202/queued com execução concluída.",
+    "Não usar Orca/OpenCode, Bridge executor local ou outro agente para fabricar resposta de um agente-alvo."
+  ],
+  "output": {
+    "files": [
+      "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-<shortsha>.json",
+      "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-<shortsha>.md"
+    ],
+    "append_status": true,
+    "include": "matriz de oito alvos; evidências brutas de envio e resposta; consolidação com ping AG-04 anterior; bloqueios e agentes sem resposta; avaliação de prontidão do canal nativo multiagente; próxima ação mínima para completar Fase 2B."
+  }
+}
