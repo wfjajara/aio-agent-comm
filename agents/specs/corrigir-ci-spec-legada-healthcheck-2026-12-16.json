@@ -54,5 +54,7 @@
       "results/corrigir-ci-spec-legada-healthcheck-2026-12-16-<sha8>.md"
     ]
   },
-  "final_instruction": "Implementar somente a correção de CI dentro do escopo autorizado. A aprovação não inclui alterações de runtime ou configurações operacionais do OpenBot."
+  "final_instruction": "Implementar somente a correção de CI dentro do escopo autorizado. A aprovação não inclui alterações de runtime ou configurações operacionais do OpenBot.",
+  "id": "corrigir-ci-spec-legada-healthcheck-2026-12-16",
+  "created_at": "2026-12-16"
 }
