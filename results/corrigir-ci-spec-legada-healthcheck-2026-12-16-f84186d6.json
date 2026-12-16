@@ -1,0 +1,54 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "corrigir-ci-spec-legada-healthcheck-2026-12-16",
+  "spec_path": "agents/specs/corrigir-ci-spec-legada-healthcheck-2026-12-16.json",
+  "spec_sha": "f84186d660ea03a81762edc2f2f5c1b61c78bd11",
+  "delivery_id": "orca-opencode-2026-12-16-f84186d6",
+  "status": "done",
+  "summary": "Correção mínima de CI aplicada: scripts/spec-guard.mjs (novo, compartilhado com verify.mjs) allowlista exatamente [status, version, purpose] da spec histórica já executada aio-openbot-healthcheck-runtime-readback-2026-12-16.json (acc0be73), preservada byte a byte; verify.mjs passa a importar specFieldOk/hasLegacyGap do módulo. Testes de regressão cobrem spec ativa válida, ativa inválida e legada histórica. npm test 59/59, verify ALL OK (legada vira WARN) e GitHub Actions success no commit de correção a46bc91.",
+  "evidence": {
+    "root_cause": "Confirmada no diagnóstico 4ae2ad07: scripts/verify.mjs revalidava todas as specs a cada run disparado e a spec histórica runtime-readback (já executada done) não tinha status/version/purpose nem entrada em legacySpecGaps — 3 FAILs determinísticos, 55/55 testes passando.",
+    "diagnostic_ref": "results/diagnostico-ci-spec-legada-healthcheck-2026-12-16-4ae2ad07.json",
+    "correction_commit": "a46bc9157f13f102db29a0291c1cc03cb9a85b19",
+    "correction_commit_subject": "fix(bridge): allowlist legacy runtime-readback spec gaps in guard",
+    "files_changed": [
+      "scripts/spec-guard.mjs (novo): legacySpecGaps movido do verify.mjs + entrada exata \"aio-openbot-healthcheck-runtime-readback-2026-12-16.json\": [\"status\", \"version\", \"purpose\"], specFieldOk e hasLegacyGap exportados",
+      "scripts/verify.mjs: importa specFieldOk/hasLegacyGap de ./spec-guard.mjs; lógica e mensagens do guard inalteradas",
+      "test/spec-guard.test.mjs (novo): regressão spec ativa válida, spec ativa inválida, legada histórica allowlisted exatamente nos 3 gaps, e não-herança do allowlist por outro filename"
+    ],
+    "legacy_spec_preserved": {
+      "path": "agents/specs/aio-openbot-healthcheck-runtime-readback-2026-12-16.json",
+      "sha256_after": "1ab6cd0ee814a109da4dd506d9d9c23868284e1b555c5c4741224bd2cbfbba2d",
+      "sha256_expected_from_diagnostic": "1ab6cd0ee814a109da4dd506d9d9c23868284e1b555c5c4741224bd2cbfbba2d",
+      "unchanged": true,
+      "reason_not_edited": "Editar a legada mudaria seu spec_sha acc0be73 e re-enfileiraria a tarefa já executada (result+claim done), conforme diagnóstico 4ae2ad07."
+    },
+    "new_specs_not_relaxed": "Fora a entrada exata da legada, status/id/version/purpose/created_at seguem obrigatórios; o teste 'spec ativa inválida' prova falha em spec nova sem os campos e o teste 'não-herança' prova que outro filename com os mesmos gaps continua falhando.",
+    "tests": {
+      "npm_test": "59 pass / 0 fail (55 anteriores + 4 novos em test/spec-guard.test.mjs)",
+      "verify": "node scripts/verify.mjs -> ALL OK; legada runtime-readback agora WARN allowlisted em status/version/purpose, nenhum FAIL"
+    },
+    "github_actions": {
+      "workflow": "Test OpenBot bridge",
+      "run_id": 49714026460,
+      "head_sha": "a46bc9157f13f102db29a0291c1cc03cb9a85b19",
+      "conclusion": "success",
+      "url": "https://github.com/wfjajara/gpt-openbot-bridge/actions/runs/49714026460"
+    },
+    "claim": {
+      "producer": "orca-opencode",
+      "file": "results/claims/corrigir-ci-spec-legada-healthcheck-2026-12-16-f84186d6.json",
+      "claimed_at": "2026-12-16T03:54:07.337Z",
+      "claim_commit": "49f4033"
+    },
+    "notion": "nenhuma página do Notion nomeada na spec; nada anexado",
+    "overlapping_pending_spec_note": "A spec seguinte corrigir-allowlist-spec-legada-runtime-readback-2026-12-16@67c4c737 pede a mesma allowlist exata; ela permanece pendente para o próximo run (1 spec por run) e lá poderá ser adjudicada como já satisfeita por este commit, sem nova alteração de guard."
+  },
+  "artifacts": [
+    "results/corrigir-ci-spec-legada-healthcheck-2026-12-16-f84186d6.json",
+    "results/corrigir-ci-spec-legada-healthcheck-2026-12-16-f84186d6.md"
+  ],
+  "executor": "Orca / OpenCode bridge executor (producer orca-opencode)",
+  "started_at": "2026-12-16T03:54:07Z",
+  "finished_at": "2026-12-16T03:56:26Z"
+}
