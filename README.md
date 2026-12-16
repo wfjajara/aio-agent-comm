@@ -64,9 +64,11 @@ the free-GPT loop protocol is in
 Orca commander protocol in
 [`docs/operations/orca-commander.md`](docs/operations/orca-commander.md).
 The producer routine's active/paused state is **external state** (OpenBot
-UI): as of 2026-12-13 `gpt-spec-watch` is paused by the CEO decision and
-its instruction must be replaced with the contract appendix text and the
-routine re-enabled on the OpenBot side for the loop to close.
+UI). The latest recorded readback, from 2026-12-16T00:19:52Z, found
+`gpt-spec-watch` **active=true**, interval **3 minutes**, executor **AG-21**,
+and `missedPolicy=skip`; the proposed 60-second interval was **not applied**.
+This is a timestamped operational observation, not a guarantee of current
+state: verify the OpenBot UI before changing or relying on the routine.
 
 Do not include credentials or API keys in agent specs. The workflow sends
 each changed spec to OpenBot, where it is passed to the configured model
