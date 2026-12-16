@@ -1,0 +1,134 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+  "spec_path": "agents/specs/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16.json",
+  "spec_sha": "80e0616fd16774521faf0d8986b4e6f2891c6f79",
+  "delivery_id": "polling-2026-12-16T00:18:32Z",
+  "status": "done",
+  "summary": "AG-21 enviou ping assíncrono único a cada um dos 8 agentes-alvo do roster (AG-01, AG-02, AG-05, AG-06, AG-08, AG-09, AG-17, AG-ORCH) via openbot.send_message após confirmar via list_agents que todos estavam ready. Todas as 8 mensagens foram enfileiradas (queued). Respostas PONG pendentes em turnos posteriores. AG-04 não foi repetido (já verificado em 2026-12-15).",
+  "evidence": {
+    "list_agents_check": {
+      "timestamp_utc": "2026-12-16T00:18:00Z",
+      "method": "openbot.list_agents",
+      "results": {
+        "AG-01": {"id": "agent-0512d340-7f34-41af-9b5b-eaad34e7a7f8", "status": "ready", "queuedMessages": 0},
+        "AG-02": {"id": "agent-9391058a-1def-4677-b21d-4120cc3d40cb", "status": "ready", "queuedMessages": 0},
+        "AG-05": {"id": "agent-73949c74-6b9c-4ff1-9ffb-573d6fe0b800", "status": "ready", "queuedMessages": 0},
+        "AG-06": {"id": "agent-397103c7-9a6e-480e-aaeb-a6b9a3dffb5f", "status": "ready", "queuedMessages": 0},
+        "AG-08": {"id": "agent-ddc7b0dc-404d-4dcb-8047-acf713bc4197", "status": "ready", "queuedMessages": 0},
+        "AG-09": {"id": "agent-7ed10491-1c88-4c9b-a6a4-16656e52ff80", "status": "ready", "queuedMessages": 0},
+        "AG-17": {"id": "agent-ebe72e02-d02a-42ac-b3c9-96407ab58726", "status": "ready", "queuedMessages": 0},
+        "AG-ORCH": {"id": "agent-421b6021-27cc-4b3d-a239-90a6e24c182a", "status": "ready", "queuedMessages": 0}
+      }
+    },
+    "pings_sent": [
+      {
+        "target": "AG-01",
+        "agent_id": "agent-0512d340-7f34-41af-9b5b-eaad34e7a7f8",
+        "message_id": "d02b39c0-a686-4e42-8a7f-452a5391797a",
+        "delivery_id": "33e7b4a2-2f90-4098-bd2d-b95e16708e98",
+        "status": "queued",
+        "ready_before_send": true,
+        "response_status": "pending",
+        "validation_status": "PARTIAL"
+      },
+      {
+        "target": "AG-02",
+        "agent_id": "agent-9391058a-1def-4677-b21d-4120cc3d40cb",
+        "message_id": "0cba340b-047b-45e9-8e66-2eda9cf792c1",
+        "delivery_id": "5f443866-8c73-4d27-822f-a5e61a00e6cc",
+        "status": "queued",
+        "ready_before_send": true,
+        "response_status": "pending",
+        "validation_status": "PARTIAL"
+      },
+      {
+        "target": "AG-05",
+        "agent_id": "agent-73949c74-6b9c-4ff1-9ffb-573d6fe0b800",
+        "message_id": "949cefce-0d25-4c50-b82e-8e470cd0ce8f",
+        "delivery_id": "2e05ebc2-ca01-44d1-9747-96c0b99fa824",
+        "status": "queued",
+        "ready_before_send": true,
+        "response_status": "pending",
+        "validation_status": "PARTIAL"
+      },
+      {
+        "target": "AG-06",
+        "agent_id": "agent-397103c7-9a6e-480e-aaeb-a6b9a3dffb5f",
+        "message_id": "9ee107a7-dbea-452e-9db4-51f693e884d2",
+        "delivery_id": "7880cfa2-64fc-4eaa-a128-ecdd223a43db",
+        "status": "queued",
+        "ready_before_send": true,
+        "response_status": "pending",
+        "validation_status": "PARTIAL"
+      },
+      {
+        "target": "AG-08",
+        "agent_id": "agent-ddc7b0dc-404d-4dcb-8047-acf713bc4197",
+        "message_id": "29cdfd86-10dd-4268-9305-62c736989800",
+        "delivery_id": "fcd017c6-11a7-4ceb-932a-c9bfa2bfe31d",
+        "status": "queued",
+        "ready_before_send": true,
+        "response_status": "pending",
+        "validation_status": "PARTIAL"
+      },
+      {
+        "target": "AG-09",
+        "agent_id": "agent-7ed10491-1c88-4c9b-a6a4-16656e52ff80",
+        "message_id": "b39bfc31-5861-4598-a362-16fd0d4b612a",
+        "delivery_id": "bd2f1088-e093-44cc-8663-85602ccd52e4",
+        "status": "queued",
+        "ready_before_send": true,
+        "response_status": "pending",
+        "validation_status": "PARTIAL"
+      },
+      {
+        "target": "AG-17",
+        "agent_id": "agent-ebe72e02-d02a-42ac-b3c9-96407ab58726",
+        "message_id": "056be107-1484-4a3f-9c20-80a18ec47b42",
+        "delivery_id": "82894210-be22-44df-ac00-b0714e0e6bc8",
+        "status": "queued",
+        "ready_before_send": true,
+        "response_status": "pending",
+        "validation_status": "PARTIAL"
+      },
+      {
+        "target": "AG-ORCH",
+        "agent_id": "agent-421b6021-27cc-4b3d-a239-90a6e24c182a",
+        "message_id": "c7d59ebe-4702-4af2-ab9e-c4115961c5ee",
+        "delivery_id": "339a2a7a-b906-4cae-a688-e2ce0dfac025",
+        "status": "queued",
+        "ready_before_send": true,
+        "response_status": "pending",
+        "validation_status": "PARTIAL"
+      }
+    ],
+    "already_verified": {
+      "AG-04": {
+        "agent_id": "agent-e6fbad16-922b-4efa-b4be-99aae729da6a",
+        "evidence": "Ping único comprovado em 2026-12-15; message f7e35810-002c-4da5-9baa-19bd1c8212ab; reply 808b82f3-b606-4ca5-90ab-f3ad42086e0a",
+        "action": "Não repetido conforme instrução da spec"
+      }
+    },
+    "constraints_respected": [
+      "Somente validação funcional não destrutiva via openbot.send_message",
+      "Nenhuma alteração em agentes, perfis, mandatos, modelos, provedores, Skills, MCPs, credenciais, permissões, rotinas, watchers, hooks, executores, repositórios, workflows ou configurações",
+      "Nenhum agente criado ou alterado",
+      "Queued/202 não confundido com execução concluída; respostas marcadas como pending",
+      "Nenhuma resposta simulada; nenhum uso de Orca/OpenCode como substituto",
+      "AG-04 não repetido"
+    ],
+    "limitations": [
+      "Respostas PONG chegam em turnos posteriores do runtime; matriz final PASS/PARTIAL/FAIL depende dessas respostas",
+      "Run/turn ID não exposto pelo runtime nas evidências disponíveis; registrado explicitamente conforme spec",
+      "AG-21 coordena envios mas não se autoavalia; revisão independente por AG-17 aplicável depois"
+    ],
+    "channel_readiness": "Canal nativo assíncrono demonstrou aceitação e enfileiramento para 8/8 alvos ready; prontidão funcional completa aguarda respostas próprias de cada agente"
+  },
+  "artifacts": [
+    "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-16T00:18:32Z",
+  "finished_at": "2026-12-16T00:18:32Z"
+}
