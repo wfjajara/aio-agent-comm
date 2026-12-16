@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "status": "requested",
+  "purpose": "Corrigir a falha recorrente do workflow Test OpenBot bridge causada pela validação de metadados obrigatórios em spec legada, preservando histórico e garantindo validação consistente das specs ativas.",
+  "task_id": "corrigir-ci-spec-legada-healthcheck-2026-12-16",
+  "project": "AIO Digital Office",
+  "front": "Agent Ecosystem & Multiplatform Operations",
+  "priority": "IMPORTANTE",
+  "execution_target": "ORCA_LOCAL",
+  "executor": "Orca / OpenCode",
+  "approved_by_ceo": true,
+  "approval_scope": "Autorização explícita do CEO nesta conversa para corrigir a falha de CI no repositório gpt-openbot-bridge. Permitidas alterações mínimas em guards, fixtures, testes ou workflow dentro do repositório. Não autoriza mudanças em runtime OpenBot, agentes, credenciais, secrets, webhooks, rotinas, permissões, integrações externas ou deploy em produção.",
+  "context": {
+    "repository": "wfjajara/gpt-openbot-bridge",
+    "diagnostic_task": "agents/specs/diagnostico-ci-spec-legada-healthcheck-2026-12-16.json",
+    "diagnostic_commit": "4ae2ad0750a3bbc323a139f4d2fd6dcd2d359547",
+    "legacy_spec": "agents/specs/aio-openbot-healthcheck-runtime-readback-2026-12-16.json",
+    "known_failure": "Workflow Test falhou nos guards de metadados status/version/purpose para a spec legada; os 55 testes unitários passaram.",
+    "independent_review": "results/revisao-independente-ag17-healthcheck-corrigido-2026-12-16-fa80156c.md",
+    "review_verdict": "PARTIAL mantido; correções H1-H4 aprovadas no escopo de código/testes, sem promoção a PASS."
+  },
+  "task": "Investigue a causa raiz usando a tarefa de diagnóstico já registrada e implemente a menor correção segura para que o CI valide as specs atuais sem falhar indevidamente em artefatos históricos legados. Priorize corrigir o escopo do guard/fixture para distinguir specs ativas de snapshots históricos. Só adicione metadados à spec legada se a análise demonstrar que isso não altera semântica nem histórico; caso contrário, preserve-a byte a byte e ajuste o mecanismo de validação. Não afrouxe os guards para specs novas: campos obrigatórios continuam exigidos para novas specs. Faça a alteração mínima, acrescente testes de regressão que cubram spec ativa válida, spec ativa inválida e spec histórica legada, rode toda a suíte e node scripts/verify.mjs. Publique relatório com causa raiz, arquivos alterados, diff resumido, resultados e limitações.",
+  "constraints": [
+    "Não editar nem reexecutar a tarefa de diagnóstico somente-leitura já criada; use-a como contexto se houver relatório.",
+    "Preservar a spec legada e os resultados históricos; não excluir, renomear ou sobrescrever resultados.",
+    "Não enfraquecer validação das specs novas/ativas.",
+    "Não alterar runtime, agentes, perfis, modelos, permissões, secrets, tokens, endpoints, webhooks, watchers, rotinas ou integrações.",
+    "Não enviar mensagens ou pings aos agentes OpenBot.",
+    "Não executar deploy ou publicação externa.",
+    "Se a correção exigir mudança fora do repositório ou uma decisão de arquitetura que exceda o escopo, parar e reportar opções em vez de avançar."
+  ],
+  "deliverables": [
+    "Correção mínima versionada em commit.",
+    "Testes de regressão cobrindo specs ativas e históricas.",
+    "Relatório JSON e Markdown com causa raiz, arquivos/diff, testes, commit e limitações.",
+    "Linha append-only em results/STATUS.md."
+  ],
+  "acceptance_criteria": [
+    "Spec legada permanece preservada, salvo justificativa técnica explícita no relatório.",
+    "Specs novas continuam falhando quando faltarem status, version ou purpose.",
+    "Spec histórica legada não causa falso negativo no CI.",
+    "npm test e node scripts/verify.mjs passam.",
+    "GitHub Actions Test conclui success para o commit de correção.",
+    "Relatório e claim final são lidos de volta antes de declarar IMPLEMENTED/TESTED/VERIFIED."
+  ],
+  "reporting": {
+    "statuses": [
+      "done",
+      "failed",
+      "blocked"
+    ],
+    "files": [
+      "results/corrigir-ci-spec-legada-healthcheck-2026-12-16-<sha8>.json",
+      "results/corrigir-ci-spec-legada-healthcheck-2026-12-16-<sha8>.md"
+    ]
+  },
+  "final_instruction": "Implementar somente a correção de CI dentro do escopo autorizado. A aprovação não inclui alterações de runtime ou configurações operacionais do OpenBot."
+}
