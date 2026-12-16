@@ -1,0 +1,44 @@
+{
+  "id": "aio-do-n4-review-pr-2026-12-16",
+  "version": 1,
+  "created_at": "2026-12-16",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "execution_target": "ORCA_LOCAL",
+  "priority": "IMPORTANTE",
+  "owner": "Orca Dev / OpenCode",
+  "purpose": "Preparar uma PR draft de revisão documental da branch N4 existente contra main, sem merge e sem alterar main ou refs existentes.",
+  "request": {
+    "title": "AIO Digital Office — preparar PR draft de revisão da branch N4",
+    "context": "O CEO autorizou explicitamente preparar uma PR de revisão da branch N4, sem merge e sem alterar main. A branch encontrada no GitHub é n4-baseline-revalidation-2026-12-15. No readback de 2026-12-16, main estava em 3c5c66f56ae614af03dde538ecc58b348b617017 e a branch N4 em 0c910aba019bc34c365f81b13bb06c523e512a27; compare main...N4 retornou diverged, ahead 5 / behind 8, merge-base 61abdb863d98483280466c27f74543b8ef52127d, dois arquivos modificados (docs/architecture/module-mapping-2026-12-13.md +114; docs/governance/repository-inventory.md +47). Esses valores são baseline de referência e devem ser revalidados imediatamente antes da criação da PR.",
+    "ceo_authorization": "APPROVED: criar uma PR draft de revisão, base main, head n4-baseline-revalidation-2026-12-15. Não autoriza merge, edição de main, rebase, reset, force-push, cherry-pick, alteração da branch N4, aprovação de PR ou qualquer outra mudança de refs.",
+    "preflight": [
+      "Revalidar main SHA, head SHA da branch N4, merge-base, ahead/behind, arquivos e estado da branch.",
+      "Confirmar que a branch N4 continua existente e que a PR equivalente ainda não existe; se já existir, não duplicar, apenas reportar seu estado e URL.",
+      "Revalidar o diff completo e confirmar que contém somente os dois arquivos documentais identificados ou explicar qualquer diferença antes de prosseguir.",
+      "Se os SHAs, diff ou branch mudaram materialmente, interromper e reportar; não adaptar o escopo por conta própria."
+    ],
+    "tasks": [
+      "Criar uma PR draft de main <- n4-baseline-revalidation-2026-12-15 com título claro de revisão documental N4.",
+      "Descrever os cinco commits exclusivos, os dois arquivos, o contexto N4, a divergência ahead/behind, os testes/evidências conhecidos e os itens que continuam NÃO MAPEADO/NÃO VERIFICADO.",
+      "Declarar explicitamente que a PR é para revisão, não está aprovada e não deve ser mergeada.",
+      "Preservar a branch de origem e main exatamente como estão; nenhuma alteração ou commit adicional.",
+      "Registrar URL/número da PR, head/base SHA, arquivos/diff, estado draft/open/mergeable, checks e limites no retorno JSON+Markdown e em results/STATUS.md append-only."
+    ],
+    "prohibited": [
+      "Merge, auto-merge, aprovar, marcar ready-for-review ou solicitar reviewers.",
+      "Editar main ou a branch N4; criar commits adicionais; rebase, reset, cherry-pick, force-push ou mover/deletar refs.",
+      "Resolver conflitos por alteração de código ou documentação.",
+      "Modificar PRs #45, #48 ou #49.",
+      "Deploy, sync externo, secrets, permissões administrativas, gastos ou integrações."
+    ],
+    "deliverables": [
+      "URL e número da PR draft, ou confirmação de PR equivalente já existente.",
+      "Snapshot de main/head/merge-base e comparação revalidada.",
+      "Lista de arquivos e resumo do diff.",
+      "Checks e estado de mergeability, sem inferir aprovação.",
+      "Confirmação explícita de que main e a branch N4 não foram alteradas."
+    ],
+    "completion_criteria": "PR draft de revisão criada e verificada, ou PR equivalente identificada; nenhum merge/aprovação; main e branch N4 inalteradas; retorno registrado em results/ e results/STATUS.md."
+  }
+}
