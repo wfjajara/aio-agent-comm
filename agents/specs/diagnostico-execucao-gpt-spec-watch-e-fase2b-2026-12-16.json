@@ -1,0 +1,33 @@
+{
+  "id": "diagnostico-execucao-gpt-spec-watch-e-fase2b-2026-12-16",
+  "version": 1,
+  "created_at": "2026-12-16T20:00:00-04:00",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "approval_source": "Aprovação explícita do CEO nesta conversa: diagnóstico do histórico de execução do gpt-spec-watch e confirmação do recebimento/início da tarefa Fase 2B.",
+  "purpose": "Diagnosticar por que a tarefa Fase 2B publicada no Bridge ainda não produziu evidência verificável de execução e identificar o menor bloqueio para concluir a validação multiagente.",
+  "execution_target": "OPENBOT_DIRECT",
+  "assigned_agent": "AG-21",
+  "assigned_agent_id": "agent-86cc7020-dba8-4ef1-9dbc-63a094555756",
+  "mode": "read_only_diagnostic",
+  "request": {
+    "title": "Diagnóstico de execução do gpt-spec-watch e da tarefa Fase 2B",
+    "task": "Esta tarefa é somente leitura e foi aprovada pelo CEO. Atue como AG-21, usando seu acesso nativo OpenBot e o fluxo gpt-spec-watch. Localize a spec agents/specs/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16.json e confirme se foi detectada pelo watcher, quando foi detectada e qual estado recebeu (queued, started, failed, skipped ou outro). Não envie novamente os pings e não execute a validação multiagente nesta tarefa. Inspecione os metadados e o histórico/logs disponíveis da rotina gpt-spec-watch: active, agente executor, intervalo configurado, últimas execuções, horário UTC, resultado, erros, fila/itens pendentes e último cursor/commit processado, se esses campos forem acessíveis. Não exponha segredos, tokens, headers ou conteúdo de credenciais. Confirme se a execução do watcher está ocorrendo e se ele consegue ler a spec publicada. Diferencie: evento webhook recebido, spec detectada, tarefa iniciada pelo AG-21 e tarefa concluída. Se algum histórico/log/campo não estiver acessível pelas ferramentas OpenBot disponíveis, identifique precisamente a ferramenta ou superfície ausente, erro observado e menor ação manual necessária. Não invente dados nem conclua que não houve execução apenas porque um log não está exposto. Leia o resultado anterior results/ajustar-interval-gpt-spec-watch-2026-12-14-f2215ddb.json: a rotina foi reportada active, intervalo 3 min, executor AG-21; ajuste de intervalo bloqueado por falta de ferramenta/UI de rotinas. Confirme se esse estado ainda é o atual, somente por readback. Não altere intervalo, estado, instrução, agente executor, watcher, hook, workflows, agentes, Skills, MCPs, permissões, perfis, modelos, credenciais, repositórios ou qualquer configuração. Não repetir ping a AG-04 nem aos outros oito agentes. Não executar a tarefa Fase 2B ainda. O escopo desta ordem é diagnóstico e relatório. Produza JSON e Markdown conforme docs/operations/return-contract.md, com evidências, IDs disponíveis, timestamps UTC, diagnóstico, limitações e a menor próxima ação necessária. Acrescente uma linha append-only em results/STATUS.md e faça commit somente dos arquivos de resultado."
+  },
+  "constraints": [
+    "Somente leitura; diagnóstico sem alteração de estado ou configuração.",
+    "Não enviar mensagens a agentes-alvo e não repetir pings.",
+    "Não executar nem reexecutar a validação Fase 2B.",
+    "Não tratar HTTP 202 como execução iniciada ou concluída.",
+    "Não declarar execução sem evidência direta.",
+    "Não incluir segredos, tokens, cookies, headers sensíveis ou credenciais no relatório."
+  ],
+  "output": {
+    "files": [
+      "results/diagnostico-execucao-gpt-spec-watch-e-fase2b-2026-12-16-<shortsha>.json",
+      "results/diagnostico-execucao-gpt-spec-watch-e-fase2b-2026-12-16-<shortsha>.md"
+    ],
+    "append_status": true,
+    "include": "Estado da spec Fase 2B; histórico verificável do watcher; separação webhook/spec detectada/tarefa iniciada/tarefa concluída; erros e limitações; menor ação necessária; nenhuma mutação."
+  }
+}
