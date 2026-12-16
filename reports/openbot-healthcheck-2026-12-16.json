@@ -1,6 +1,6 @@
 {
   "schema": "aio-openbot-healthcheck/report@1",
-  "generated_at": "2026-12-16T01:05:14.220Z",
+  "generated_at": "2026-12-16T01:05:59.085Z",
   "spec": {
     "id": "aio-openbot-healthcheck-2026-12-16",
     "path": "agents/specs/aio-openbot-healthcheck-2026-12-16.json",
@@ -8,7 +8,7 @@
     "sha8": "2b0cd5ff",
     "version": 2
   },
-  "commit_sha": "dc450bbef09822268b661586bd660dbc630d628c",
+  "commit_sha": "c8aecda725778a27f832befe200dfd4c5fde2824",
   "sending": "disabled_read_only_prototype",
   "environment": {
     "platform": "win32",
@@ -733,7 +733,10 @@
     ]
   },
   "ag17_review": {
-    "status": "NOT_REQUESTED"
+    "status": "REQUESTED_VIA_SPEC",
+    "spec_path": "agents/specs/revisao-independente-ag17-healthcheck-2026-12-16.json",
+    "spec_sha": "c8aecda725778a27f832befe200dfd4c5fde2824",
+    "note": "solicitacao versionada na bridge; parecer do AG-17 pendente de turno proprio (nao presumido)"
   },
   "summary_counts": {
     "verified": 1,

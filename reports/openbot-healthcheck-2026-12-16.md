@@ -1,9 +1,9 @@
 # AIO OpenBot Healthcheck - 2026-12-16
 
-- Gerado (UTC): 2026-12-16T01:05:14.220Z
+- Gerado (UTC): 2026-12-16T01:05:59.085Z
 - STATUS GERAL: **PARTIAL** (exit 1)
 - Spec: agents/specs/aio-openbot-healthcheck-2026-12-16.json@2b0cd5ff (v2)
-- Commit do prototipo no momento da execucao: dc450bbe
+- Commit do prototipo no momento da execucao: c8aecda7
 - Envio de mensagens: **desativado** (prototipo somente-leitura; dedupe sobre evidencia existente)
 
 ## Resumo executivo
@@ -33,7 +33,7 @@ CLI local disponivel: nao. Agentes verificados por resposta propria: 1/10. Parci
 
 ## Revisao independente AG-17
 
-- Status: NOT_REQUESTED. Parecer nao presumido; AG-21 nao revisa a propria execucao.
+- Status: REQUESTED_VIA_SPEC via agents/specs/revisao-independente-ag17-healthcheck-2026-12-16.json@c8aecda7. Parecer nao presumido; AG-21 nao revisa a propria execucao.
 
 ## Limitacoes
 
