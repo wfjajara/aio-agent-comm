@@ -1,0 +1,49 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "revisao-independente-ag17-healthcheck-corrigido-2026-12-16",
+  "spec_path": "agents/specs/revisao-independente-ag17-healthcheck-corrigido-2026-12-16.json",
+  "spec_sha": "fa80156c409cb55786eaa2bca67ae75beec25a7c",
+  "delivery_id": "handoff-014d2c71-333e-4559-8d4a-5219aba7a08a-reply-59c8480f-9d5c-4d27-82f4-c748e1e3ce2e",
+  "status": "done",
+  "summary": "Reavaliacao do AG-17 registrada com autoria propria: veredito PARTIAL mantido; correcoes H1-H4 aprovadas no escopo codigo/testes (13/13 e 55/55), sem promover PASS. Residuais baixos C1-C3. Nenhum ping novo, nenhuma alteracao pelo revisor.",
+  "evidence": {
+    "review_author": "AG-17 | Independent Assurance & Auditor (agent-ebe72e02-d02a-42ac-b3c9-96407ab58726), turno proprio via handoff nativo",
+    "producer_role": "AG-21 via gpt-spec-watch (ponte): reivindicou a spec, enfileirou handoff e registrou/publicou o parecer; nao assinou a revisao nem reexecutou o healthcheck",
+    "verdict": "PARTIAL",
+    "verdict_rationale": "Correcoes H1-H4 aprovadas no escopo de codigo/testes, mas PARTIAL mantido por dependencias externas nao verificadas: CLI ausente no runtime, configuracao NOT_VERIFIED e AG-ORCH sem PONG proprio (readback acc0be73: 10/10 presentes, 7/8 PONGs). PASS nao declarado.",
+    "parecer_file": "results/parecer-ag17-healthcheck-corrigido-2026-12-16.md",
+    "parecer_sha256": "bbcc4855314834b221ca5395abd7c881a0d861d26d8142250fc8bd5f8c652740",
+    "parecer_message_id": "59c8480f-9d5c-4d27-82f4-c748e1e3ce2e",
+    "handoff_message_id": "014d2c71-333e-4559-8d4a-5219aba7a08a",
+    "parecer_timestamp_utc": "2026-12-16T03:12:56Z",
+    "prototype_commit_reviewed": "8558528e84fad30d2f5db9d059c39e63d012ef81",
+    "claim": "results/claims/revisao-independente-ag17-healthcheck-corrigido-2026-12-16-fa80156c.json claimed por gpt-spec-watch (commit 5522507) antes do handoff",
+    "checks_ok": [
+      "H1 OK: evidencia HTTP 202 estruturada numerica com fonte irma; contradicao irma invalida; caso real NOT_VERIFIED coerente com diagnostico 89450956",
+      "H2 OK: removido ceo_confirmation hardcoded; deriveCeoConfirmation estrita, desvios => NOT_VERIFIED (caso real: NOT_VERIFIED nos dez)",
+      "H3 OK: scanResults le so results/*.json versionados, sem rede/pings; defasagem documentada em evidence_readback",
+      "H4 OK: so skipped.count estruturado; conflito => NOT_VERIFIED; diagnostico real = 6",
+      "Testes do revisor em clone temporario descartado: test/openbot-healthcheck.test.mjs 13/13, npm test 55/55; sem regressao de dedupe/rede"
+    ],
+    "findings_residual": [
+      "BAIXO C1: contradicao H1 so no mesmo objeto; source qualquer aceito como rastreavel",
+      "BAIXO C2: skipped.count global sem escopo ao objeto do watcher",
+      "BAIXO C3: fonte CEO/H1 sem conferencia de existencia/formato do artefato citado"
+    ],
+    "pending": [
+      "Readback ao vivo com openbot-cli no PC do CEO (config segue NOT_VERIFIED)",
+      "PONG proprio do AG-ORCH versionado/readback, sem reenvio de pings",
+      "Backlog baixo: C1-C3 quando os campos estruturados forem populados"
+    ],
+    "runtime_evidence_cited": "aio-openbot-healthcheck-runtime-readback-2026-12-16@acc0be73 (10/10 presentes; 7/8 PONG: AG-01/02/05/06/08/09/17; AG-ORCH sem PONG; CLI ausente) - confrontado como evidencia declarada, nao reexecutado pelo revisor",
+    "limitations": "Run/turn ID nao exposto pelo AG-17 (ausente); revisao estatica + execucao de testes em clone temporario pelo revisor; sem CLI ao vivo neste turno",
+    "mutations": "none pelo revisor (somente leitura, sem pings); escrita apenas deste registro em results/ pelo produtor da ponte"
+  },
+  "artifacts": [
+    "results/revisao-independente-ag17-healthcheck-corrigido-2026-12-16-fa80156c.md",
+    "results/parecer-ag17-healthcheck-corrigido-2026-12-16.md"
+  ],
+  "executor": "AG-17 (revisor, autoria do parecer) via AG-21/gpt-spec-watch (produtor da ponte, registro)",
+  "started_at": "2026-12-16T03:11:16Z",
+  "finished_at": "2026-12-16T03:14:06Z"
+}
