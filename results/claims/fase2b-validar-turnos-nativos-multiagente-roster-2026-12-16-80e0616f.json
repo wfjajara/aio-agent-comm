@@ -1,0 +1,10 @@
+{
+  "schema": "gpt-openbot-bridge/claim@1",
+  "spec_path": "agents/specs/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16.json",
+  "spec_sha": "80e0616fd16774521faf0d8986b4e6f2891c6f79",
+  "spec_sha8": "80e0616f",
+  "producer": "gpt-spec-watch",
+  "status": "claimed",
+  "claimed_at": "2026-12-16T00:17:47.561Z",
+  "updated_at": "2026-12-16T00:17:47.561Z"
+}
