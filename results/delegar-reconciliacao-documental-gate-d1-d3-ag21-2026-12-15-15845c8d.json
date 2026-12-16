@@ -1,0 +1,77 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "delegar-reconciliacao-documental-gate-d1-d3-ag21-2026-12-15",
+  "spec_path": "agents/specs/delegar-reconciliacao-documental-gate-d1-d3-ag21-2026-12-15.json",
+  "spec_sha": "15845c8dbfd57a360736a734b04c214e5be6f827",
+  "delivery_id": "polling-2026-12-16T00:16:58Z",
+  "status": "done",
+  "summary": "AG-21 aceitou coordenação e delegou trabalho documental D1-D3 aos 4 stewards (Dropbox, Box, Google Drive, Notion). Mensagens enviadas e enfileiradas; ACKs e execução documental pendentes dos stewards. Decisões D1-D3 registradas nas delegações; pendentes D3.6, D3.7, D4, D5 preservadas sem inferência de aprovação.",
+  "evidence": {
+    "ag21_ack": "Coordenação aceita pelo AG-21 via gpt-spec-watch em 2026-12-16T00:16:58Z",
+    "delegations": [
+      {
+        "agent": "Dropbox Steward",
+        "agent_id": "agent-710b148c-b7d2-4026-9769-b34a9b45d002",
+        "message_id": "452e2be0-598a-4afb-9aa4-d5ef5114ee15",
+        "delivery_id": "2c80d855-ca93-41a1-bc0b-a4363467fef7",
+        "status": "queued",
+        "scope": "Inventário, registro e reconciliação documental no Dropbox para D1, D2, D3_2, D3_3, D3_4, D3_5"
+      },
+      {
+        "agent": "Box Steward",
+        "agent_id": "agent-79447cb9-4da9-4176-a298-aa654d1583cd",
+        "message_id": "e8fdb4b1-6df6-43a6-9a3d-1e744e65a743",
+        "delivery_id": "0ad41749-d3ad-4517-81f9-c8985c99d1a5",
+        "status": "queued",
+        "scope": "Inventário, registro e reconciliação documental no Box para D1, D2, D3_2"
+      },
+      {
+        "agent": "Google Drive Steward",
+        "agent_id": "agent-438c9262-1a36-40b2-9cbf-6abedd494157",
+        "message_id": "20f0e4c4-95d1-4b9f-a874-605c82e3b8d7",
+        "delivery_id": "a6f20e48-f18b-4293-b445-5723c5ccac12",
+        "status": "queued",
+        "scope": "Inventário, registro e reconciliação documental no Google Drive para D1, D2, D3_5"
+      },
+      {
+        "agent": "Notion Steward",
+        "agent_id": "agent-a113e713-ac27-453b-896b-a04fd9a39d86",
+        "message_id": "83fb69bb-00bc-4b96-9e5d-e9723cbab3d8",
+        "delivery_id": "f173aaa0-429d-4691-968d-666e5c888cde",
+        "status": "queued",
+        "scope": "Registrar decisões D1-D3 no Notion com instructions_version 0.0.6, pesquisar registros existentes, consultar Agent Operating Guide, readback"
+      }
+    ],
+    "ceo_decisions_delegated": {
+      "D1": "Dropbox fonte operacional principal; Box complementar/histórico; 23 arquivos exclusivos do Box permanecem no Box sem cópia",
+      "D2": "NS-D 1.4 canônico no Dropbox; Box/Drive preservam nomes legados; sem renomear/reorganizar",
+      "D3_1": "Espinha dorsal 01-07 para /07 ECOSYSTEM MASTER REPOSITORY no Dropbox",
+      "D3_2": "Dropbox 91 arquivos base canônica Área 01; 23 exclusivos Box como acervo histórico sem cópia",
+      "D3_3": "27 arquivos .paper em formato original; sem exportação .md",
+      "D3_4": "Áreas vazias 02-05 mantidas como pastas-esqueleto",
+      "D3_5": "Cascas 99/Quarentena e /07 no Drive como referências históricas não canônicas"
+    },
+    "pending_decisions_preserved": [
+      "D3.6: subpasta plana '01 — AIO DIGITAL OFFICE (Repositório Mestre)'",
+      "D3.7: snapshot v0.1, montagem de3, parte01 faltante",
+      "D4: pastas vazias e placeholders",
+      "D5: itens hierarquia divergente (HUMANOVA, INTEGRAÇÕES, Documentos do Paper)"
+    ],
+    "constraints_respected": [
+      "Nenhuma exclusão, sobrescrita, movimentação, renomeação, cópia ou reorganização executada",
+      "Nenhuma alteração de permissões, compartilhamentos, integrações, credenciais ou configurações",
+      "Nenhuma criação de pastas físicas ou modificação de estruturas; apenas delegação documental",
+      "Nenhuma evidência, hash, ACK ou resultado fabricado",
+      "Readback exigido dos stewards após escritas; SYNCED/VERIFIED proibido sem evidência"
+    ],
+    "sync_status": "Delegações enfileiradas; execução documental e ACKs pendentes dos stewards em turnos posteriores",
+    "blockers": [],
+    "next_priority": "Aguardar ACKs e resultados dos 4 stewards; consolidar matriz de distribuição, evidências e readbacks; liberar foco para configuração dos bots, Fase 2/2B, handoffs/ACKs e validação funcional"
+  },
+  "artifacts": [
+    "results/delegar-reconciliacao-documental-gate-d1-d3-ag21-2026-12-15-15845c8d.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-16T00:16:58Z",
+  "finished_at": "2026-12-16T00:16:58Z"
+}
