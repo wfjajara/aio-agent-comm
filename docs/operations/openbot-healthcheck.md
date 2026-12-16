@@ -47,6 +47,50 @@ fazem os ticks seguintes serem skipped (`missedPolicy=skip`, 6 ticks em
 Fontes: `results/diagnostico-execucao-gpt-spec-watch-e-fase2b-2026-12-16-89450956.json`,
 `results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json`.
 
+## Correcoes H1-H4 (parecer AG-17, spec `corrigir-h1-h4-healthcheck-ag17-2026-12-16`)
+
+- **H1 (evidencia estruturada do HTTP 202):** `historic_http202_evidenced`
+  so e `true` com registro estruturado rastreavel: campo numerico `202` sob
+  chave de status explicita (`http_status`, `status_code`,
+  `webhook_http_status` ou `http202_status`) no mesmo objeto de uma fonte
+  (`source`, `receipt_id`, `delivery_id`, `run_id` ou
+  `webhook_receipt_id`), sem contradicao irma de recebimento/evidencia.
+  Mencao textual a "HTTP 202", string `"202"` ou registro sem fonte valem
+  `NOT_VERIFIED`. Campos novos: `historic_http202_status`,
+  `historic_http202_evidence`, `historic_http202_basis`.
+- **H2 (confirmacao do CEO derivada, nunca constante):** o booleano fixo foi
+  removido. `local_scripts.ceo_confirmation` so e `true`/`false` a partir do
+  campo estruturado versionado
+  `local_scripts_ceo_confirmation: { confirmed: <bool>, source: <string>,
+  agents?: [<codigos>] }` na spec/fonte (raiz ou `context`), validado em
+  runtime. Fonte ausente, invalida ou sem `source` rastreavel — incluindo
+  apenas a frase em `known_facts` — produz `NOT_VERIFIED`; escopo `agents`
+  valido que nao cobre o agente produz `false` para ele. Ate a spec/fonte
+  declarar esse campo, todos os agentes ficam `NOT_VERIFIED` neste campo
+  (o readback tecnico segue `NOT_VERIFIED` separado).
+- **H3 (snapshot/readback):** cada geracao rele somente os
+  `results/*.json` ja versionados (sem rede, sem pings; ver
+  `evidence_readback` no relatorio). Resposta so aparece depois de
+  versionada; queued nao prova processamento — por isso o historico do
+  AG-17 pos-Fase 2B segue PARTIAL ate readback versionado. Limitacao
+  documentada; status global mantem `PARTIAL`.
+- **H4 (ticks skipped estruturados):** a contagem vem apenas de campo
+  numerico estruturado (`skipped: { count }` ou `skipped_ticks` /
+  `ticks_skipped` / `skipped_count` / `skipped_ticks_observed`). Fonte
+  somente textual => `NOT_VERIFIED` (sem heuristica); valores estruturados
+  conflitantes => `NOT_VERIFIED`. Campos novos:
+  `skipped_ticks_status`, `skipped_ticks_evidence`, `skipped_ticks_basis`.
+  No diagnostico `89450956` a fonte estruturada existe
+  (`routine_readback.lastRun.skipped.count = 6`), logo esse valor permanece
+  `VERIFIED` — agora por parser, nao por regex sobre texto livre.
+
+Regressoes cobrindo ausencia, contradicao, fonte valida e invalida para
+H1-H4 estao em `test/openbot-healthcheck.test.mjs`. A nova revisao do AG-17
+sobre a versao corrigida depende de turno proprio do AG-17 solicitado via
+spec de revisao versionada pelo produtor; este prototipo nao envia ping
+nem presume o parecer, e o status global permanece `PARTIAL` enquanto
+faltarem readback da CLI no PC do CEO e respostas proprias pendentes.
+
 ## Execucao e recuperacao
 
 1. No ambiente Orca/OpenCode sem `openbot-cli`, o relatorio sai PARTIAL com

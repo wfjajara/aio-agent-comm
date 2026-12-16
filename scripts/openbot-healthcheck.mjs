@@ -196,7 +196,51 @@ export function classifyCommunication(code, ev) {
   return { stages, classification };
 }
 
-export function buildAgents(roster, evidenceByCode, live) {
+// H2 (AG-17): CEO confirmation must come from a STRUCTURED, validated,
+// versioned source field - never a hardcoded boolean and never inferred
+// from free text (e.g. a known_facts sentence). Expected shape (either at
+// the top level of the source object or under `context`):
+//   local_scripts_ceo_confirmation: {
+//     confirmed: true|false,          // strictly boolean
+//     source: "spec <path>@<sha8> ...", // non-empty string (traceable origin)
+//     agents: ["AG-01", ...]          // optional; scope when present
+//   }
+// Absent, malformed or unverifiable source => "NOT_VERIFIED" (conservative
+// default). An explicit validated `confirmed: false`, or a valid agents
+// scope not covering this code, yields `false`.
+export function deriveCeoConfirmation(source, code) {
+  const notVerified = (basis) => ({ ceo_confirmation: "NOT_VERIFIED", basis, source: null });
+  if (!source || typeof source !== "object" || Array.isArray(source)) {
+    return notVerified("sem fonte estruturada de confirmacao do CEO (local_scripts_ceo_confirmation ausente)");
+  }
+  const c = source.local_scripts_ceo_confirmation ?? source.context?.local_scripts_ceo_confirmation ?? null;
+  if (!c || typeof c !== "object" || Array.isArray(c)) {
+    return notVerified("campo estruturado local_scripts_ceo_confirmation ausente ou invalido; texto livre nao e inferido");
+  }
+  if (typeof c.source !== "string" || !c.source.trim()) {
+    return notVerified("fonte estruturada sem campo source nao-vazio rastreavel");
+  }
+  if (typeof c.confirmed !== "boolean") {
+    return notVerified("fonte estruturada sem confirmed estritamente booleano");
+  }
+  if (c.agents !== undefined) {
+    if (!Array.isArray(c.agents) || !c.agents.every((a) => typeof a === "string" && a.trim())) {
+      return notVerified("escopo agents da fonte estruturada invalido (esperado lista de codigos)");
+    }
+    if (code && !c.agents.includes(code)) {
+      return { ceo_confirmation: false, basis: `confirmacao estruturada nao abrange ${code}`, source: c.source.trim() };
+    }
+  }
+  return {
+    ceo_confirmation: c.confirmed,
+    basis: c.confirmed
+      ? "confirmacao do CEO derivada de campo estruturado validado na fonte versionada"
+      : "fonte estruturada validada registra confirmacao do CEO como falsa",
+    source: c.source.trim(),
+  };
+}
+
+export function buildAgents(roster, evidenceByCode, live, opts = {}) {
   const cliAvailable = Boolean(live && live.available);
   const listed = cliAvailable ? new Set(live.listedIds || []) : null;
   return roster.map(({ code, id }) => {
@@ -215,11 +259,16 @@ export function buildAgents(roster, evidenceByCode, live) {
             : "id canonico ausente da listagem ao vivo",
         historical: ev ? ev.presence : [],
       },
-      local_scripts: {
-        ceo_confirmation: true,
-        basis: "spec known_facts: CEO confirmou Local Scripts habilitado manualmente nos dez agentes",
-        technical_readback: "NOT_VERIFIED",
-      },
+      local_scripts: (() => {
+        const ceo = deriveCeoConfirmation(opts.ceoConfirmationSource, code);
+        return {
+          ceo_confirmation: ceo.ceo_confirmation,
+          ceo_confirmation_basis: ceo.basis,
+          ceo_confirmation_source: ceo.source,
+          basis: ceo.basis,
+          technical_readback: "NOT_VERIFIED",
+        };
+      })(),
       configuration: {
         status: "NOT_VERIFIED",
         detail: "provider/modelo, reasoning, access, permissions, MCPs, skills, rotinas e backups exigem readback ao vivo do runtime; nao presumidos a partir de evidencia historica",
@@ -250,33 +299,127 @@ export function exitCodeForStatus(status) {
   return 1;
 }
 
+// Recursive walker over parsed JSON values (never over serialized text):
+// paths are kept so every structured finding stays traceable to its file.
+function walkStructured(node, trail, depth, visit) {
+  if (!node || typeof node !== "object" || depth > 10) return;
+  if (Array.isArray(node)) {
+    node.forEach((v, i) => walkStructured(v, [...trail, String(i)], depth + 1, visit));
+    return;
+  }
+  visit(node, trail);
+  for (const [k, v] of Object.entries(node)) walkStructured(v, [...trail, k], depth + 1, visit);
+}
+function dedupeEvidence(items) {
+  const seen = new Set();
+  return items.filter((it) => {
+    const key = `${it.file || ""}|${it.spec_id || ""}|${it.path}|${JSON.stringify(it.value)}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+// H1 (AG-17): a historic HTTP 202 is evidenced ONLY by a structured record:
+// a numeric 202 under an explicit status key (http_status / status_code /
+// webhook_http_status / http202_status) in the same object as a traceable
+// source field (source / receipt_id / delivery_id / run_id /
+// webhook_receipt_id), with no sibling received/evidence contradiction.
+// Mere textual mentions of "HTTP 202" never count, and a string "202" is
+// invalid. Anything else => NOT_VERIFIED (conservative default).
+const HTTP202_STATUS_KEYS = new Set(["http_status", "status_code", "webhook_http_status", "http202_status"]);
+const HTTP202_SOURCE_KEYS = ["source", "receipt_id", "delivery_id", "run_id", "webhook_receipt_id"];
+export function collectStructuredHttp202Evidence(resultsList) {
+  const valid = [];
+  const invalid = [];
+  for (const item of resultsList || []) {
+    const data = item?.data || {};
+    const file = item?.file || null;
+    const specId = data.spec_id || null;
+    walkStructured(data, [], 0, (node, trail) => {
+      for (const [k, v] of Object.entries(node)) {
+        if (!HTTP202_STATUS_KEYS.has(k.toLowerCase()) || typeof v !== "number") continue;
+        if (v !== 202) continue;
+        const sourceKey = HTTP202_SOURCE_KEYS.find((f) => typeof node[f] === "string" && node[f].trim());
+        const contradicted = Object.entries(node).some(([sk, sv]) =>
+          /(received|evidenced)/i.test(sk) && (sv === false || sv === "not_evidenced" || sv === "NOT_VERIFIED"));
+        const rec = {
+          file, spec_id: specId, path: [...trail, k].join("."),
+          value: 202,
+          source: sourceKey ? node[sourceKey].trim() : null,
+          source_field: sourceKey || null,
+          contradicted,
+        };
+        if (sourceKey && !contradicted) valid.push(rec); else invalid.push(rec);
+      }
+    });
+  }
+  return { valid: dedupeEvidence(valid), invalid: dedupeEvidence(invalid) };
+}
+
+// H4 (AG-17): skipped ticks are read ONLY from structured numeric fields:
+// `skipped: { count: <int> }` or a numeric skipped_ticks / ticks_skipped /
+// skipped_count / skipped_ticks_observed field. Text-only sources are NOT
+// counted heuristically => NOT_VERIFIED. Conflicting structured values
+// also => NOT_VERIFIED instead of an arbitrary max.
+const SKIPPED_NUMERIC_KEYS = new Set(["skipped_ticks", "ticks_skipped", "skipped_count", "skipped_ticks_observed"]);
+export function collectStructuredSkippedCounts(resultsList) {
+  const out = [];
+  for (const item of resultsList || []) {
+    const data = item?.data || {};
+    const file = item?.file || null;
+    const specId = data.spec_id || null;
+    walkStructured(data, [], 0, (node, trail) => {
+      for (const [k, v] of Object.entries(node)) {
+        if (k === "skipped" && v && typeof v === "object" && !Array.isArray(v)
+            && typeof v.count === "number" && Number.isInteger(v.count) && v.count >= 0) {
+          out.push({ file, spec_id: specId, path: [...trail, k, "count"].join("."), value: v.count });
+        } else if (SKIPPED_NUMERIC_KEYS.has(k) && typeof v === "number" && Number.isInteger(v) && v >= 0) {
+          out.push({ file, spec_id: specId, path: [...trail, k].join("."), value: v });
+        }
+      }
+    });
+  }
+  return dedupeEvidence(out);
+}
+
 // Flow diagnosis from recorded evidence only. HTTP 202/queued is acceptance,
 // never processing proof (spec known_facts); the watcher bottleneck is the
 // documented serialization of long runs in the producer chat.
 export function diagnoseFlow(diag) {
   const diagText = JSON.stringify(diag.diagnosticResult?.data || {});
-  const allText = diagText + "\n" + (diag.allResults || []).map((r) => JSON.stringify(r.data || {})).join("\n");
-  const skippedPatterns = [
-    /"skipped"\s*:\s*\{[^}]*"count"\s*:\s*(\d+)/g,
-    /skipped[^0-9]{0,30}count\s*=\s*(\d+)/gi,
-    /skipped\s*\(count=(\d+)\)/gi,
-    /skipped\s*\((\d+)\)/gi,
+  const resultsForFlow = [
+    ...(diag.diagnosticResult ? [diag.diagnosticResult] : []),
+    ...(diag.allResults || []),
   ];
-  const skippedCounts = [];
-  for (const re of skippedPatterns) {
-    for (const m of allText.matchAll(re)) skippedCounts.push(Number(m[1]));
-  }
+  const http202 = collectStructuredHttp202Evidence(resultsForFlow);
+  const http202Evidenced = http202.valid.length > 0;
+  const skippedEvidence = collectStructuredSkippedCounts(resultsForFlow);
+  const skippedValues = [...new Set(skippedEvidence.map((e) => e.value))];
+  const skippedObserved = skippedValues.length === 1 ? skippedValues[0] : null;
   return {
     webhook: {
       workflow_present: Boolean(diag.workflowPresent),
       notify_script_present: Boolean(diag.notifyScriptPresent),
-      historic_http202_evidenced: /HTTP 202/.test(allText),
+      historic_http202_evidenced: http202Evidenced,
+      historic_http202_status: http202Evidenced ? "VERIFIED" : "NOT_VERIFIED",
+      historic_http202_evidence: http202.valid,
+      historic_http202_basis: http202Evidenced
+        ? "registro estruturado numerico 202 com fonte rastreavel (mencao textual ignorada)"
+        : "nenhum registro estruturado valido de HTTP 202; mencoes textuais e registros sem fonte/contraditorios nao contam",
       note: "202 comprova aceitacao pelo hook (ACK), nao processamento pelo agente",
     },
     watcher: {
       active_evidenced: /"active"\s*:\s*true|active=true/.test(diagText),
       interval_3min_evidenced: /3\s*min/.test(diagText),
-      skipped_ticks_observed: skippedCounts.length ? Math.max(...skippedCounts) : null,
+      skipped_ticks_observed: skippedObserved,
+      skipped_ticks_status: skippedObserved !== null ? "VERIFIED" : "NOT_VERIFIED",
+      skipped_ticks_evidence: skippedEvidence,
+      skipped_ticks_basis: skippedObserved !== null
+        ? "contagem lida de campo numerico estruturado (skipped.count ou equivalente)"
+        : (skippedValues.length > 1
+          ? `valores estruturados conflitantes (${skippedValues.join(", ")}); nenhuma contagem assumida`
+          : "nenhum campo numerico estruturado de ticks skipped; texto livre nao e contado por heuristica"),
       routine_id: (diagText.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/) || [])[0] || null,
       note: "missedPolicy=skip: ticks durante run longo sao pulados; gargalo e serializacao no chat do produtor",
     },
@@ -331,7 +474,7 @@ export function probeCli(runner, platform) {
 }
 
 export function buildReport(input) {
-  const agents = buildAgents(input.roster, input.evidenceByCode, input.cli);
+  const agents = buildAgents(input.roster, input.evidenceByCode, input.cli, { ceoConfirmationSource: input.ceoConfirmationSource });
   const liveMatch = input.cli && input.cli.available
     ? input.roster.every((r) => (input.cli.listedIds || []).includes(r.id))
     : null;
@@ -372,7 +515,8 @@ export function buildReport(input) {
       never_send_decisions: agents.filter((a) => a.dedupe.action === "never-send").length,
     },
     limitations: [
-      "Sem openbot-cli neste ambiente: presenca ao vivo, Local Scripts (readback tecnico), provider/modelo e demais configuracoes ficam NOT_VERIFIED; confirmacao do CEO registrada separadamente",
+      "Sem openbot-cli neste ambiente: presenca ao vivo, Local Scripts (readback tecnico), provider/modelo e demais configuracoes ficam NOT_VERIFIED; confirmacao do CEO so consta como true/false com fonte estruturada validada (local_scripts_ceo_confirmation) e, sem ela, fica NOT_VERIFIED",
+      "H3: este relatorio e um snapshot por readback dos results/*.json versionados no instante da geracao, sem rede nem novos pings; respostas nao versionadas nao aparecem e queued nao prova processamento, por isso o status segue PARTIAL ate respostas propria serem incorporadas como evidencia versionada",
       "Respostas PONG dos 8 alvos da Fase 2B seguem pendentes nos resultados; comunicacao deles e PARTIAL, nao PASS",
       "AG-21 nao se autoavalia: revisao independente do AG-17 foi solicitada via spec propria; parecer nao e presumido",
       "Nenhuma mensagem foi enviada por este prototipo; decisao de envio exige nova auditoria de dedupe com readback ao vivo",
@@ -405,7 +549,7 @@ export function renderMarkdown(report) {
   lines.push("| Agente | ID | Presenca ao vivo | Local Scripts (CEO / tecnico) | Comunicacao | Estagios | Dedupe |");
   lines.push("|---|---|---|---|---|---|---|");
   for (const a of report.agents) {
-    lines.push(`| ${a.code} | ${a.id} | ${a.presence.live_cli} | sim / ${a.local_scripts.technical_readback} | ${a.communication.classification} | ${stageSummary(a.communication.stages)} | ${a.dedupe.decision} |`);
+    lines.push(`| ${a.code} | ${a.id} | ${a.presence.live_cli} | ${a.local_scripts.ceo_confirmation === true ? "sim" : String(a.local_scripts.ceo_confirmation)} / ${a.local_scripts.technical_readback} | ${a.communication.classification} | ${stageSummary(a.communication.stages)} | ${a.dedupe.decision} |`);
   }
   lines.push("");
   lines.push("## Fluxo hook / watcher e gargalo");
@@ -537,6 +681,7 @@ export function main(argv) {
     commitSha,
     roster,
     evidenceByCode,
+    ceoConfirmationSource: spec,
     cli,
     flow,
     ag17Review,
@@ -546,6 +691,18 @@ export function main(argv) {
     },
   });
   report.results_parse_errors = parseErrors;
+  // H3: a regeneracao le apenas os results/*.json ja versionados (readback
+  // local, sem rede nem pings); respostas posteriores so entram em uma nova
+  // geracao depois de versionadas. O snapshot pode defasar entre geracoes.
+  report.evidence_readback = {
+    mode: "versioned_results_readback_only",
+    generated_at: generatedAt,
+    network_calls: false,
+    messages_sent: false,
+    results_files_scanned: results.length,
+    results_parse_errors: parseErrors,
+    note: "queued/ping enviado nao prova processamento; sem resposta propria versionada o agente segue PARTIAL/NOT_VERIFIED",
+  };
 
   const outDir = path.isAbsolute(outDirRel) ? outDirRel : path.join(root, outDirRel);
   fs.mkdirSync(outDir, { recursive: true });

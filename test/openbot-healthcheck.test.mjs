@@ -12,6 +12,9 @@ import {
   overallStatus,
   exitCodeForStatus,
   diagnoseFlow,
+  deriveCeoConfirmation,
+  collectStructuredHttp202Evidence,
+  collectStructuredSkippedCounts,
   buildReport,
   renderMarkdown,
 } from "../scripts/openbot-healthcheck.mjs";
@@ -141,7 +144,8 @@ test("overall status + exit codes: PARTIAL pending, BLOCKED without evidence/CLI
   assert.equal(exitCodeForStatus("FAIL"), 2);
   assert.equal(exitCodeForStatus("PASS"), 0);
   assert.equal(agents.find((a) => a.code === "AG-01").presence.live_cli, "NOT_VERIFIED");
-  assert.equal(agents.find((a) => a.code === "AG-04").local_scripts.ceo_confirmation, true);
+  // H2: without a structured validated source, never a hardcoded true.
+  assert.equal(agents.find((a) => a.code === "AG-04").local_scripts.ceo_confirmation, "NOT_VERIFIED");
   assert.equal(agents.find((a) => a.code === "AG-04").local_scripts.technical_readback, "NOT_VERIFIED");
 });
 
@@ -153,9 +157,9 @@ test("live CLI listing a missing canonical id is FAIL, not PASS", () => {
   assert.equal(overallStatus(agents, live), "FAIL");
 });
 
-test("diagnoseFlow: 202 is acceptance only; watcher skip bottleneck surfaced", () => {
+test("diagnoseFlow (H1/H4): text-only HTTP 202 mention and text-only skipped count are NOT_VERIFIED", () => {
   const flow = diagnoseFlow({
-    diagnosticResult: { data: { evidence: { routine: { active: true }, note: "intervalo 3 min; ticks skipped count=6" } } },
+    diagnosticResult: { data: { evidence: { routine: { active: true }, note: "intervalo 3 min; ticks skipped count=6", webhook_event_received: "not_evidenced" } } },
     allResults: [{ data: { summary: "validacao E2E webhook (HTTP 202)" } }],
     workflowPresent: true,
     notifyScriptPresent: true,
@@ -163,11 +167,124 @@ test("diagnoseFlow: 202 is acceptance only; watcher skip bottleneck surfaced", (
     specIndexed: false,
     indexedPairs: 3,
   });
-  assert.equal(flow.webhook.historic_http202_evidenced, true);
+  // H1 regression: a mere textual mention must never evidence a historic 202.
+  assert.equal(flow.webhook.historic_http202_evidenced, false);
+  assert.equal(flow.webhook.historic_http202_status, "NOT_VERIFIED");
+  assert.deepEqual(flow.webhook.historic_http202_evidence, []);
   assert.equal(flow.watcher.active_evidenced, true);
   assert.equal(flow.watcher.interval_3min_evidenced, true);
-  assert.ok(flow.watcher.skipped_ticks_observed >= 6);
+  // H4 regression: text-only "skipped count=6" is not counted heuristically.
+  assert.equal(flow.watcher.skipped_ticks_observed, null);
+  assert.equal(flow.watcher.skipped_ticks_status, "NOT_VERIFIED");
   assert.match(flow.bottleneck, /missedPolicy=skip/);
+});
+
+test("H1: only a structured numeric 202 with a traceable source counts; contradictory/invalid do not", () => {
+  const valid = collectStructuredHttp202Evidence([
+    { data: { spec_id: "homologacao-webhook", evidence: { webhook_delivery: { http_status: 202, delivery_id: "delivery-1" } } }, file: "results/homologacao.json" },
+  ]);
+  assert.equal(valid.valid.length, 1);
+  assert.equal(valid.valid[0].source, "delivery-1");
+  assert.equal(valid.valid[0].file, "results/homologacao.json");
+
+  const noSource = collectStructuredHttp202Evidence([
+    { data: { spec_id: "x", evidence: { webhook_delivery: { http_status: 202 } } }, file: "results/x.json" },
+  ]);
+  assert.equal(noSource.valid.length, 0);
+  assert.equal(noSource.invalid.length, 1);
+
+  const stringStatus = collectStructuredHttp202Evidence([
+    { data: { spec_id: "x", evidence: { webhook_delivery: { http_status: "202", delivery_id: "d1" } } }, file: "results/x.json" },
+  ]);
+  assert.equal(stringStatus.valid.length, 0);
+
+  const contradicted = collectStructuredHttp202Evidence([
+    { data: { spec_id: "x", evidence: { webhook_delivery: { http_status: 202, delivery_id: "d1", webhook_received: "not_evidenced" } } }, file: "results/x.json" },
+  ]);
+  assert.equal(contradicted.valid.length, 0);
+  assert.equal(contradicted.invalid.length, 1);
+  assert.equal(contradicted.invalid[0].contradicted, true);
+
+  const flow = diagnoseFlow({
+    diagnosticResult: null,
+    allResults: [{ data: { spec_id: "homologacao-webhook", evidence: { webhook_delivery: { status_code: 202, receipt_id: "r-9" } } }, file: "results/h.json" }],
+    workflowPresent: true, notifyScriptPresent: true, claimPresent: false, specIndexed: false, indexedPairs: 0,
+  });
+  assert.equal(flow.webhook.historic_http202_evidenced, true);
+  assert.equal(flow.webhook.historic_http202_status, "VERIFIED");
+});
+
+test("H4: structured skipped.count is read; conflicting structured values are NOT_VERIFIED", () => {
+  const structured = collectStructuredSkippedCounts([
+    { data: { spec_id: "diag", evidence: { routine_readback: { lastRun: { skipped: { count: 6 } } } } }, file: "results/diag.json" },
+  ]);
+  assert.deepEqual(structured.map((e) => e.value), [6]);
+  assert.match(structured[0].path, /skipped\.count$/);
+
+  const textOnly = collectStructuredSkippedCounts([
+    { data: { spec_id: "x", evidence: { note: "ticks skipped count=6; skipped (6)" } }, file: "results/x.json" },
+  ]);
+  assert.equal(textOnly.length, 0);
+
+  const conflict = diagnoseFlow({
+    diagnosticResult: { data: { evidence: { a: { skipped: { count: 6 } } } }, file: "results/a.json" },
+    allResults: [
+      { data: { evidence: { b: { skipped_ticks: 6 } } }, file: "results/b.json" },
+      { data: { evidence: { c: { skipped: { count: 4 } } } }, file: "results/c.json" },
+    ],
+    workflowPresent: true, notifyScriptPresent: true, claimPresent: false, specIndexed: false, indexedPairs: 0,
+  });
+  assert.equal(conflict.watcher.skipped_ticks_observed, null);
+  assert.equal(conflict.watcher.skipped_ticks_status, "NOT_VERIFIED");
+  assert.match(conflict.watcher.skipped_ticks_basis, /conflitantes/);
+});
+
+test("H2: ceo_confirmation derives only from a validated structured source field", () => {
+  const specShaped = (field) => ({ approved_by_ceo: true, context: { known_facts: ["CEO confirmou Local Scripts habilitado manualmente nos dez agentes."], ...(field ? { local_scripts_ceo_confirmation: field } : {}) } });
+  // Free text alone (the old known_facts sentence) never yields true.
+  assert.equal(deriveCeoConfirmation(specShaped(null), "AG-04").ceo_confirmation, "NOT_VERIFIED");
+  assert.equal(deriveCeoConfirmation(null, "AG-04").ceo_confirmation, "NOT_VERIFIED");
+  assert.equal(deriveCeoConfirmation(undefined, "AG-04").ceo_confirmation, "NOT_VERIFIED");
+  // Valid structured source.
+  const confirmed = deriveCeoConfirmation(specShaped({ confirmed: true, source: "agents/specs/x.json@abcd1234", agents: ["AG-04", "AG-01"] }), "AG-04");
+  assert.equal(confirmed.ceo_confirmation, true);
+  assert.equal(confirmed.source, "agents/specs/x.json@abcd1234");
+  // Valid structured scope not covering this code => false, not inferred.
+  assert.equal(deriveCeoConfirmation(specShaped({ confirmed: true, source: "s", agents: ["AG-01"] }), "AG-04").ceo_confirmation, false);
+  // Explicit validated false.
+  assert.equal(deriveCeoConfirmation(specShaped({ confirmed: false, source: "s" }), "AG-04").ceo_confirmation, false);
+  // Invalid shapes stay NOT_VERIFIED.
+  assert.equal(deriveCeoConfirmation(specShaped({ confirmed: "true", source: "s" }), "AG-04").ceo_confirmation, "NOT_VERIFIED");
+  assert.equal(deriveCeoConfirmation(specShaped({ confirmed: true, source: "  " }), "AG-04").ceo_confirmation, "NOT_VERIFIED");
+  assert.equal(deriveCeoConfirmation(specShaped({ confirmed: true }), "AG-04").ceo_confirmation, "NOT_VERIFIED");
+  assert.equal(deriveCeoConfirmation(specShaped({ confirmed: true, source: "s", agents: "AG-04" }), "AG-04").ceo_confirmation, "NOT_VERIFIED");
+  // buildAgents flows the source through opts.
+  const agents = buildAgents(FALLBACK_ROSTER, new Map(), { available: false, listedIds: [] },
+    { ceoConfirmationSource: specShaped({ confirmed: true, source: "agents/specs/x.json@abcd1234" }) });
+  assert.equal(agents.find((a) => a.code === "AG-04").local_scripts.ceo_confirmation, true);
+});
+
+test("H3: regeneration picks up only versioned replies; limitation is documented in the report", () => {
+  const byCodeBefore = collectEvidence([
+    { data: fase2bResult(), file: "results/fase2b.json" },
+  ]);
+  assert.equal(classifyCommunication("AG-01", byCodeBefore.get("AG-01")).classification, "PARTIAL_SENT_QUEUED_REPLY_PENDING");
+  // A reply becomes visible only once it exists as a versioned result (readback).
+  const id = FALLBACK_ROSTER.find((r) => r.code === "AG-01").id;
+  const byCodeAfter = collectEvidence([
+    { data: fase2bResult(), file: "results/fase2b.json" },
+    { data: { spec_id: "reply-ag01", executor: "AG-01", evidence: { pong: `PONG | AG-01 | ${id} | 2026-12-16T02:00:00Z`, target_agent_id: id } }, file: "results/reply-ag01.json" },
+  ]);
+  assert.equal(classifyCommunication("AG-01", byCodeAfter.get("AG-01")).classification, "VERIFIED");
+  const report = buildReport({
+    generatedAt: "2026-12-16T03:00:00.000Z", specId: "s", specPath: "agents/specs/s.json", specSha: "0".repeat(40), specVersion: 1,
+    commitSha: null, roster: FALLBACK_ROSTER, evidenceByCode: byCodeAfter,
+    cli: { available: false, listedIds: [], listed_count: 0 },
+    flow: diagnoseFlow({ diagnosticResult: null, allResults: [], workflowPresent: true, notifyScriptPresent: true, claimPresent: true, specIndexed: false, indexedPairs: 0 }),
+    ag17Review: { status: "NOT_REQUESTED" }, envPresence: {},
+  });
+  assert.ok(report.limitations.some((l) => /H3:.*readback dos results\/\*\.json versionados/.test(l)));
+  assert.ok(report.limitations.some((l) => /queued nao prova processamento/.test(l)));
 });
 
 test("buildReport + markdown: ten agents, required sections, no secret values", () => {
