@@ -4,6 +4,7 @@
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { specFieldOk, hasLegacyGap } from "./spec-guard.mjs";
 
 const root = process.cwd();
 let failed = 0;
@@ -112,32 +113,9 @@ const specs = fs.existsSync(specsDir)
   ? fs.readdirSync(specsDir).filter((f) => f.endsWith(".json"))
   : [];
 ok(`agent specs present (${specs.length})`, specs.length > 0);
-const legacySpecGaps = {
-  "diagnostico-ag21-2026-11-30.json": ["id", "version", "created_at"],
-  "teste-recusa-fora-escopo-ag21-2026-11-30.json": ["purpose"],
-  // 2026-12-15 survey: executed before the additive contract fields
-  // existed. Editing them would change their spec sha and re-queue
-  // execution, so the gaps are allowlisted (WARN) instead of FAIL.
-  "avaliar-pendencias-aio-digital-office-capacidade-execucao-2026-12-14.json": ["status", "id", "version", "purpose", "created_at"],
-  "estado-atual-e-proxima-fase-criacao-agentes-aio-2026-12-15.json": ["status"],
-  "fase2b-corrigir-ag21-skills-rotinas-testes-openbot-2026-12-15.json": ["purpose", "execution_target"],
-  "n4-baseline-e-primeira-entrega-funcional-aio-digital-office-2026-12-14.json": ["status", "id", "version", "purpose"],
-  // Specs authored on 2026-12-15 before the execution_target rule landed:
-  "auditoria-camada-historico-observabilidade-openbot-orca-2026-12-14.json": ["execution_target"],
-  "fechar-fase1-roster-agentes-openbot-2026-12-14.json": ["execution_target"],
-  "distribuir-rotinas-diarias-dez-agentes-sem-sobreposicao-2026-12-15.json": ["execution_target"],
-  "fase2-especializar-atribuir-agentes-openbot-2026-12-15.json": ["execution_target"],
-  "validacao-funcional-individual-dez-agentes-aio-2026-12-15.json": ["execution_target"],
-  // Authored 2026-12-15T12:15Z without execution_target; already adjudicated
-  // rejected_needs_approval (result c4b8d773, executed=false). Editing the
-  // spec would change its sha and re-queue adjudication, so allowlisted.
-  "uaa-sec-06-execucao-integral-orca-2026-12-15.json": ["execution_target"],
-};
-function specFieldOk(spec, field) {
-  const v = spec[field];
-  if (field === "version") return typeof v === "string" || typeof v === "number";
-  return typeof v === "string" && v.length > 0;
-}
+// legacySpecGaps + specFieldOk live in scripts/spec-guard.mjs (shared
+// with test/spec-guard.test.mjs) so the allowlist rule tested there is
+// the same rule applied below.
 for (const f of specs) {
   let data = null;
   let good = true;
@@ -153,7 +131,7 @@ for (const f of specs) {
   if (!isObject) continue;
   if (specFieldOk(data, "status")) {
     ok(`spec status required: agents/specs/${f}`, true);
-  } else if ((legacySpecGaps[f] || []).includes("status")) {
+  } else if (hasLegacyGap(f, "status")) {
     console.log(`WARN  spec legacy gap status (allowlisted): agents/specs/${f}`);
   } else {
     ok(`spec status required: agents/specs/${f}`, false);
@@ -173,7 +151,7 @@ for (const f of specs) {
   ];
   for (const [field, present] of requiredNow) {
     if (present) continue;
-    if ((legacySpecGaps[f] || []).includes(field)) {
+    if (hasLegacyGap(f, field)) {
       console.log(`WARN  spec legacy gap ${field} (allowlisted): agents/specs/${f}`);
     } else {
       ok(`spec ${field} required for new specs: agents/specs/${f}`, false);
@@ -189,7 +167,7 @@ for (const f of specs) {
       `spec execution_target value: agents/specs/${f}`,
       ["ORCA_LOCAL", "OPENBOT_DIRECT"].includes(data.execution_target),
     );
-  } else if ((legacySpecGaps[f] || []).includes("execution_target")) {
+  } else if (hasLegacyGap(f, "execution_target")) {
     console.log(`WARN  spec legacy gap execution_target (allowlisted): agents/specs/${f}`);
   } else {
     const createdMs = Date.parse(data.created_at || data.createdAt || "");
