@@ -1,0 +1,71 @@
+{
+  "id": "aio-do-technical-backlog-do3-boxsdk-v10-2026-12-16",
+  "version": 1,
+  "created_at": "2026-12-16T05:20:00-04:00",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "execution_target": "ORCA_LOCAL",
+  "priority": "IMPORTANTE",
+  "owner": "Orca Dev / OpenCode",
+  "purpose": "Executar subpendências técnicas reversíveis já identificadas no backlog do AIO Digital Office, sem tocar em ações reservadas ao CEO.",
+  "request": {
+    "title": "AIO Digital Office — DO-3 sync incremental e avaliação/migração boxsdk v10",
+    "context": "O backlog docs/operations/backlog.md registra DO-3 parcialmente implementado e migração boxsdk v10 pendente. Os relatórios T01-T06 e follow-up técnico foram concluídos como diagnóstico, sem correções no repositório AIO Digital Office. Esta tarefa é um follow-up de implementação restrito aos itens abaixo; não repetir auditorias já concluídas.",
+    "ceo_authorization": "APPROVED: executar alterações técnicas reversíveis em branches isoladas, commits rastreáveis e testes não destrutivos. Não é autorização para merge, deploy, sincronização externa, acesso/alteração de secrets ou uso de serviços pagos.",
+    "workstreams": [
+      {
+        "id": "DO3-A",
+        "name": "Stream de arquivos para disco",
+        "priority": "ALTA",
+        "tasks": [
+          "Inspecionar o código atual de sync e os testes existentes para localizar pontos em que arquivos são carregados integralmente em memória.",
+          "Implementar streaming para disco em arquivos grandes quando compatível com os contratos atuais, limites de tamanho, atomicidade e limpeza segura de temporários.",
+          "Adicionar testes unitários/sintéticos para arquivos vazios, pequenos, grandes, falha parcial, cleanup e preservação do comportamento fail-closed.",
+          "Não executar sync real com Dropbox, Notion, Box ou Google Drive; não ler secrets."
+        ]
+      },
+      {
+        "id": "DO3-B",
+        "name": "Hashing incremental Dropbox/Notion",
+        "priority": "ALTA",
+        "tasks": [
+          "Inspecionar o cache incremental existente e localizar hashing integral/repetido nos providers Dropbox e Notion.",
+          "Implementar hashing incremental somente se houver caminho seguro e compatível com a proveniência, invalidation e fallback existentes.",
+          "Adicionar testes sintéticos de cache hit/miss, alteração de conteúdo, alteração de metadados, arquivo truncado e fallback fail-safe.",
+          "Se a implementação exigir mudança de contrato, estado persistente incompatível ou acesso ao vivo, parar e reportar a dependência em vez de improvisar."
+        ]
+      },
+      {
+        "id": "BOXSDK-V10",
+        "name": "Migração boxsdk v10",
+        "priority": "MÉDIA",
+        "tasks": [
+          "Inspecionar a implementação atual sync_box, o pin boxsdk<10 e a API gerada box_sdk_gen.",
+          "Preparar migração em branch isolada apenas se a API suportar autenticação e operações necessárias com testes reproduzíveis; caso contrário, entregar matriz de incompatibilidades e plano técnico sem alterar o pin.",
+          "Criar testes com fakes/mocks para autorização, listagem, download e paginação; não usar credenciais reais nem chamar Box ao vivo.",
+          "Manter fallback/rollback documentado no próprio relatório técnico e não quebrar a compatibilidade existente."
+        ]
+      }
+    ],
+    "execution_rules": {
+      "parallelism": "Executar DO3-A, DO3-B e BOXSDK-V10 em paralelo quando independentes; evitar tocar no mesmo arquivo/branch em paralelo.",
+      "permitted": "Leitura, testes locais/sintéticos, alterações de código reversíveis em branch nova isolada, commits rastreáveis, push somente da branch de trabalho, PR draft se necessário para revisão técnica.",
+      "prohibited_without_separate_approval": "Merge em main; deploy/produção; sync externo ou upload; leitura/criação/alteração de secrets, tokens, credenciais ou permissões; gastos/credits/upgrade; mudanças administrativas; exclusões ou reescrita de histórico; execução real contra provedores externos.",
+      "documentation": "Não editar Notion nem documentação institucional/backlog. Relatório técnico mínimo em results/ do bridge e linha append-only em results/STATUS.md conforme return-contract.md."
+    },
+    "deliverables": [
+      "Branch(s) isolada(s) e commits identificáveis para cada correção implementada.",
+      "Diff resumido e arquivos afetados.",
+      "Comandos, ambiente, testes executados, resultados e exit codes.",
+      "Matriz de itens DO3-A, DO3-B e BOXSDK-V10 com IMPLEMENTED, TESTED e VERIFIED separados.",
+      "Se bloqueado, causa, evidência, dependência, próxima ação e alternativa segura.",
+      "Retorno JSON+Markdown em results/ e claim/linha em results/STATUS.md conforme contrato."
+    ],
+    "completion_criteria": "Cada subitem deve estar implementado e testado com evidência reproduzível, ou permanecer explicitamente BLOQUEADO com causa e próxima ação. Nenhuma alteração em main, integração externa, secret, permissão, gasto ou sync real.",
+    "reporting": {
+      "spec_id": "aio-do-technical-backlog-do3-boxsdk-v10-2026-12-16",
+      "return_path": "results/",
+      "status_index": "results/STATUS.md"
+    }
+  }
+}
