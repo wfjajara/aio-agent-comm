@@ -18,3 +18,8 @@ Repo novo, sem tags/releases ainda.
 - `AGENTS.md` e `CONTRIBUTING.md` com escopo travado (docs-only, anti-segredo,
   hub indexa e nunca duplica contrato mutável).
 - CI mínima: markdown link check (lychee) + gitleaks.
+- Proposta do Canal 3 (Claude → Orca/OpenBot): `channels/claude-code-local/`
+  documenta que Claude Code local pode reusar o transporte do Canal 0
+  (`openbot-cli`) sem código novo; opções A/B/C e decisões pendentes do CEO.
+  Matriz `CHANNELS.md` atualizada (canal 3 = proposto). Nenhum canal foi
+  implementado por esta mudança.

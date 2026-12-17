@@ -26,5 +26,5 @@ status) vive lá; este arquivo **só indexa**.
 
 | ID | Canal | Status |
 |---|---|---|
-| 3 | Claude → Orca/OpenBot | não implementado — seguir `CONTRIBUTING.md` (checklist de novo canal) |
+| 3 | Claude → Orca/OpenBot | ⏳ proposto 2026-12-17 — Claude Code local reusaria o Canal 0 (`openbot-cli`); proposta e decisões pendentes em [channels/claude-code-local/](channels/claude-code-local/claude-code-local-channel.md) |
 | 4 | Cloud → OpenBot | não implementado |
