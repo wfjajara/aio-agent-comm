@@ -32,6 +32,11 @@ export const legacySpecGaps = {
   // historical gaps are allowlisted (WARN) instead of FAIL. New specs
   // keep requiring every mandatory field (diagnostico 4ae2ad07).
   "aio-openbot-healthcheck-runtime-readback-2026-12-16.json": ["status", "version", "purpose"],
+  // 2026-12-17: connectivity ping spec authored 2026-12-16T20:00-04:00 without
+  // execution_target, already adjudicated (result f8197e6b). Editing the spec
+  // would change its sha and re-queue the executed ping, so the gap is
+  // allowlisted (WARN) instead of FAIL.
+  "gpt-openbot-ping-chatgpt-2026-12-16-01.json": ["execution_target"],
 };
 
 export function specFieldOk(spec, field) {
