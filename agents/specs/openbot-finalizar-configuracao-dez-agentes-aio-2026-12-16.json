@@ -1,6 +1,6 @@
 {
   "id": "openbot-finalizar-configuracao-dez-agentes-aio-2026-12-16",
-  "version": 1,
+  "version": 2,
   "created_at": "2026-12-16T15:00:00-04:00",
   "status": "requested",
   "approved_by_ceo": true,
@@ -55,5 +55,9 @@
       "Relatório final separa DOCUMENTADO, CONFIGURADO, TESTADO, VERIFICADO e BLOQUEADO por agente; nenhum agente é declarado operacional sem critérios e evidência."
     ]
   },
-  "restriction": "Esta ordem é para finalizar configuração dos dez agentes AIO já existentes no OpenBot, não para inventariar provedores nem redesenhar a plataforma. Orca/OpenCode é operador técnico local; cada agente deve provar seu próprio comportamento. Preservar capacidades e histórico, operar sem custos e parar diante de falta de fonte, permissão, agenda verificável ou quota gratuita."
+  "restriction": "Esta ordem é para finalizar configuração dos dez agentes AIO já existentes no OpenBot, não para inventariar provedores nem redesenhar a plataforma. Orca/OpenCode é operador técnico local; cada agente deve provar seu próprio comportamento. Preservar capacidades e histórico, operar sem custos e parar diante de falta de fonte, permissão, agenda verificável ou quota gratuita.",
+  "revision_history": [
+    "v1: pedido original de fechamento da configuracao dos dez agentes AIO; execucao canal 2 falhou em 2026-12-16T20:48:15Z (par 9d33a1f2) porque a sessao executora nao tinha superficie nativa do OpenBot (openbot-cli/API indisponivel), sem executar mutacoes.",
+    "v2: retentativa controlada autorizada pelo CEO (2026-12-16) com novo spec sha append-only; OpenBot CLI/API agora acessivel (list/routine validados); execucao permanece canal 2 ORCA_LOCAL via AIO Agent Bridge e contrato original inalterado."
+  ]
 }
