@@ -1,0 +1,23 @@
+# Dependabot: monorepo aio-agent-comm.
+# Diretorios vendor .aiox-core/ ficam fora de escopo (copia congelada AIOX
+# 5.4.1; atualizacao somente via sync do framework).
+version: 2
+updates:
+- package-ecosystem: npm
+  directory: /bridges/gpt-openbot
+  schedule:
+    interval: weekly
+    day: monday
+  open-pull-requests-limit: 3
+- package-ecosystem: npm
+  directory: /bridges/ai-agent
+  schedule:
+    interval: weekly
+    day: monday
+  open-pull-requests-limit: 3
+- package-ecosystem: github-actions
+  directory: /
+  schedule:
+    interval: weekly
+    day: monday
+  open-pull-requests-limit: 3

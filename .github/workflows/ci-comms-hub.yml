@@ -1,0 +1,38 @@
+name: ci-comms-hub
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "comms-hub/**"
+      - ".github/workflows/ci-comms-hub.yml"
+  pull_request:
+    paths:
+      - "comms-hub/**"
+      - ".github/workflows/ci-comms-hub.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  link-check:
+    name: markdown link check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress comms-hub/README.md comms-hub/CHANNELS.md comms-hub/channels/
+          fail: true
+
+  secrets:
+    name: gitleaks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

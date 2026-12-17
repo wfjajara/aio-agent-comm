@@ -63,13 +63,22 @@ export function buildSpecEventBody({ repository, path, commit, spec, occurredAt 
 export function resolveChangedSpecPaths({
   before,
   after,
+  specDir = "agents/specs",
+  pathPrefix = "",
   execGit = (args) => execFileSync("git", args, { encoding: "utf8" }),
 }) {
   const raw =
     !before || /^0+$/.test(before)
-      ? execGit(["ls-files", "-z", "--", "agents/specs"])
+      ? execGit(["ls-files", "-z", "--", specDir])
       : execGit(["diff", "--name-only", "--diff-filter=AMR", "-z", before, after]);
-  return filterSpecPaths(String(raw).split("\0"));
+  // In the monorepo the bridge lives under a prefix (e.g. bridges/gpt-openbot/);
+  // git reports repo-root-relative paths, so strip the prefix to recover the
+  // contract-relative agents/specs/... path used by specs, claims and results.
+  return filterSpecPaths(
+    String(raw)
+      .split("\0")
+      .map((p) => (pathPrefix && p.startsWith(pathPrefix) ? p.slice(pathPrefix.length) : p)),
+  );
 }
 
 export async function notifyChangedSpecs({
@@ -169,8 +178,14 @@ export async function main(env = process.env, deps = {}) {
     throw new Error("Required GitHub event metadata is missing.");
   }
 
+  // BRIDGE_DIR: repo-relative directory of this bridge inside a monorepo
+  // (e.g. "bridges/gpt-openbot"). Empty keeps standalone-repo behavior.
+  const bridgeDir = (env.BRIDGE_DIR ?? "").replace(/\/+$/, "");
+  const specDir = bridgeDir ? `${bridgeDir}/agents/specs` : "agents/specs";
+  const pathPrefix = bridgeDir ? `${bridgeDir}/` : "";
+
   const requestedSpecPath = env.OPENBOT_SPEC_PATH ?? "";
-  let paths = resolveChangedSpecPaths({ before, after, execGit: deps.execGit });
+  let paths = resolveChangedSpecPaths({ before, after, specDir, pathPrefix, execGit: deps.execGit });
   if (requestedSpecPath) {
     const safeRequestedPath = filterSpecPaths([requestedSpecPath]);
     if (safeRequestedPath.length !== 1 || safeRequestedPath[0] !== requestedSpecPath) {
@@ -189,7 +204,9 @@ export async function main(env = process.env, deps = {}) {
     runId,
     runAttempt,
     paths,
-    readSpec: deps.readSpec,
+    readSpec:
+      deps.readSpec ??
+      ((p) => JSON.parse(readFileSync(bridgeDir ? `${bridgeDir}/${p}` : p, "utf8"))),
     postEvent: deps.postEvent,
     writeFailures: deps.writeFailures,
     log: deps.log,

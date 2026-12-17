@@ -1,0 +1,54 @@
+name: Test OpenBot bridge
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - "feat/**"
+      - "phase-a/**"
+    paths:
+      - "bridges/gpt-openbot/scripts/**"
+      - "bridges/gpt-openbot/test/**"
+      - "bridges/gpt-openbot/agents/specs/**"
+      - "bridges/gpt-openbot/docs/**"
+      - "bridges/gpt-openbot/package.json"
+      - "bridges/gpt-openbot/README.md"
+      - "bridges/gpt-openbot/.nvmrc"
+      - "bridges/gpt-openbot/.env.example"
+      - ".github/workflows/ci-gpt-openbot.yml"
+  pull_request:
+    paths:
+      - "bridges/gpt-openbot/scripts/**"
+      - "bridges/gpt-openbot/test/**"
+      - "bridges/gpt-openbot/agents/specs/**"
+      - "bridges/gpt-openbot/docs/**"
+      - "bridges/gpt-openbot/package.json"
+      - "bridges/gpt-openbot/README.md"
+      - "bridges/gpt-openbot/.nvmrc"
+      - "bridges/gpt-openbot/.env.example"
+      - ".github/workflows/ci-gpt-openbot.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-openbot-bridge-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: "bridges/gpt-openbot/.nvmrc"
+      - name: Verify (tests + spec JSON parse + structure guards)
+        working-directory: bridges/gpt-openbot
+        run: node scripts/verify.mjs

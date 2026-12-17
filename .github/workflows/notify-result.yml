@@ -1,0 +1,69 @@
+name: Notify bridge result
+
+# Option A (immediate notice): when the OpenBot producer commits a new
+# result to results/, POST a small JSON payload to a chat webhook
+# (Telegram/Discord/Slack incoming webhook) configured as the repository
+# secret BRIDGE_NOTIFY_WEBHOOK_URL. Without that secret the job warns and
+# exits 0 — the STATUS.md remains the source of truth either way.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "bridges/gpt-openbot/results/STATUS.md"
+      - "bridges/gpt-openbot/results/*.json"
+      - "bridges/gpt-openbot/results/*.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notify-result-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Post result notice to configured webhook (if any)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BRIDGE_NOTIFY_WEBHOOK_URL: ${{ secrets.BRIDGE_NOTIFY_WEBHOOK_URL }}
+          GH_SHA: ${{ github.sha }}
+          GH_MESSAGE: ${{ github.event.head_commit.message }}
+          GH_ACTOR: ${{ github.actor }}
+          GH_COMPARE: ${{ github.event.compare }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # Preferred channel: Telegram bot (configured via scripts/setup-telegram-notify.ps1).
+          # The token lives only in the TELEGRAM_BOT_TOKEN secret and is never printed.
+          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
+            FIRST_LINE=$(printf '%s' "$GH_MESSAGE" | head -n 1)
+            TEXT=$(printf 'Bridge result concluido\nRepo: %s\nCommit: %s\n%s\nSTATUS: https://github.com/%s/blob/main/bridges/gpt-openbot/results/STATUS.md' "$GH_REPO" "$GH_SHA" "$FIRST_LINE" "$GH_REPO")
+            PAYLOAD=$(jq -n --arg chat_id "$TELEGRAM_CHAT_ID" --arg text "$TEXT" '{chat_id: $chat_id, text: $text, disable_web_page_preview: true}')
+            curl -fsS --max-time 10 -X POST \
+              -H "Content-Type: application/json" \
+              -d "$PAYLOAD" \
+              "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" > /dev/null
+            echo "Telegram notification posted."
+            exit 0
+          fi
+          if [ -z "$BRIDGE_NOTIFY_WEBHOOK_URL" ]; then
+            echo "::warning::No notification channel configured (TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID or BRIDGE_NOTIFY_WEBHOOK_URL); STATUS.md remains the source of truth."
+            exit 0
+          fi
+          PAYLOAD=$(jq -n \
+            --arg event "bridge.result.committed" \
+            --arg repo "$GH_REPO" \
+            --arg sha "$GH_SHA" \
+            --arg actor "$GH_ACTOR" \
+            --arg message "$GH_MESSAGE" \
+            --arg compare "$GH_COMPARE" \
+            --arg statusUrl "https://raw.githubusercontent.com/$GH_REPO/main/bridges/gpt-openbot/results/STATUS.md" \
+            '{event:$event, repo:$repo, sha:$sha, actor:$actor, message:$message, compare:$compare, statusUrl:$statusUrl}')
+          curl -fsS --max-time 10 -X POST \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD" \
+            "$BRIDGE_NOTIFY_WEBHOOK_URL"
+          echo "Result notification posted."

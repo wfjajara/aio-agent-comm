@@ -1,0 +1,43 @@
+name: ci-ai-agent
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "bridges/ai-agent/**"
+      - ".github/workflows/ci-ai-agent.yml"
+  pull_request:
+    paths:
+      - "bridges/ai-agent/**"
+      - ".github/workflows/ci-ai-agent.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-ai-agent-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [20.x, 22.x]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Syntax gate (zero-dep node --check)
+        working-directory: bridges/ai-agent
+        run: npm run check
+      - name: Verify (tests + smoke/structure)
+        working-directory: bridges/ai-agent
+        run: node scripts/verify.mjs

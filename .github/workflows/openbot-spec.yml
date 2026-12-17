@@ -1,0 +1,62 @@
+name: Notify OpenBot about agent spec changes
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "bridges/gpt-openbot/agents/specs/*.json"
+      - "bridges/gpt-openbot/agents/specs/**/*.json"
+  # Manual replay is deliberately scoped to one selected spec.
+  workflow_dispatch:
+    inputs:
+      spec_path:
+        description: Bridge-relative path of the single spec to replay (e.g. agents/specs/foo.json)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openbot-agent-spec-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  notify-openbot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: "bridges/gpt-openbot/.nvmrc"
+
+      - name: Send signed events for changed specs
+        env:
+          OPENBOT_WEBHOOK_URL: ${{ secrets.OPENBOT_WEBHOOK_URL }}
+          OPENBOT_WEBHOOK_SECRET: ${{ secrets.OPENBOT_WEBHOOK_SECRET }}
+          BRIDGE_DIR: bridges/gpt-openbot
+          GITHUB_EVENT_BEFORE: ${{ github.event.before }}
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+          OPENBOT_SPEC_PATH: ${{ inputs.spec_path }}
+        run: node bridges/gpt-openbot/scripts/notify-openbot.mjs
+
+      - name: Preserve undelivered events for replay
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: openbot-failed-events
+          path: openbot-failed-events.json
+          if-no-files-found: ignore
+          # Failure details have no long-term value; keep the artifact short
+          retention-days: 7
