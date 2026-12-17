@@ -17,7 +17,7 @@
   e o seu celular recebe o ping na hora.
 #>
 param(
-  [string]$Repo = "wfjajara/gpt-openbot-bridge"
+  [string]$Repo = "wfjajara/aio-agent-comm"
 )
 
 $ErrorActionPreference = "Stop"

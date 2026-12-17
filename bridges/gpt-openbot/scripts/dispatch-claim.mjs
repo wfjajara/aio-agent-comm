@@ -45,8 +45,17 @@ const STALE_RUNNING_MS = 2 * 60 * 60 * 1000;
 const MAX_RUN_MS = 90 * 60 * 1000;
 const MAX_ATTEMPTS = 5;
 const statePath = path.join(root, ".bridge-dispatch-state.json");
+// Executor clone resolution: BRIDGE_EXECUTOR_DIR env wins; then the sibling
+// layout of the standalone repo; then the monorepo layout (repo root is
+// <parent>/aio-agent-comm, bridge at bridges/gpt-openbot).
+const EXECUTOR_CANDIDATES = [
+  process.env.BRIDGE_EXECUTOR_DIR,
+  path.join(path.dirname(root), "gpt-openbot-bridge-executor"),
+  path.join(root, "..", "..", "..", "gpt-openbot-bridge-executor"),
+].filter(Boolean);
 const EXECUTOR_DIR =
-  process.env.BRIDGE_EXECUTOR_DIR || path.join(path.dirname(root), "gpt-openbot-bridge-executor");
+  EXECUTOR_CANDIDATES.find((dir) => fs.existsSync(path.join(dir, ".git"))) ??
+  EXECUTOR_CANDIDATES[0];
 
 if (process.env.BRIDGE_DISPATCH_MODEL && process.env.BRIDGE_DISPATCH_MODEL !== MODEL) {
   console.error(`BRIDGE_DISPATCH refused: model "${process.env.BRIDGE_DISPATCH_MODEL}" != standardized "${MODEL}"`);

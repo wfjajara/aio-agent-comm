@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Canal 2 -> gpt-openbot-bridge adapter CLI.
 //
-//   node scripts/export-gpt-result.mjs <taskId> --bridge-repo <gpt-openbot-bridge-dir> [options]
+//   node scripts/export-gpt-result.mjs <taskId> --bridge-repo <gpt-openbot bridge dir> [options]
 //
 // Options:
 //   --bridge-repo <dir>   gpt-openbot-bridge checkout (or env GPT_BRIDGE_REPO_DIR)
@@ -82,13 +82,13 @@ async function main() {
   const { opts, rest } = parseArgs(process.argv.slice(2));
   const taskId = rest[0];
   if (!taskId) {
-    console.error('usage: export-gpt-result.mjs <taskId> --bridge-repo <gpt-openbot-bridge-dir> [--dry-run]');
+    console.error('usage: export-gpt-result.mjs <taskId> --bridge-repo <gpt-openbot bridge dir> [--dry-run]');
     process.exit(2);
   }
   const dataDir = process.env.BRIDGE_DATA_DIR || path.join(process.cwd(), '.bridge-data');
   const bridgeRepoDir = opts.bridgeRepoDir || process.env.GPT_BRIDGE_REPO_DIR;
   if (!bridgeRepoDir) {
-    console.error('Set --bridge-repo or GPT_BRIDGE_REPO_DIR to the gpt-openbot-bridge checkout.');
+    console.error('Set --bridge-repo or GPT_BRIDGE_REPO_DIR to the gpt-openbot bridge checkout (aio-agent-comm/bridges/gpt-openbot).');
     process.exit(2);
   }
   const { out } = await runExport({
