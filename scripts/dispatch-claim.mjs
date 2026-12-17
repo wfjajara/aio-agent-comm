@@ -129,8 +129,10 @@ function collectPending() {
       blocked.push({ ...item, reason: "spec-json-unparseable" });
     } else if (spec.execution_target === "OPENBOT_DIRECT") {
       openbotDirect.push(item);
-    } else if (spec.execution_target === "ORCA_LOCAL") {
-      orca.push(item);
+    } else if (spec.execution_target === "ORCA_LOCAL" || spec.destination === "ORCA_LOCAL") {
+      // G5: canal 2 (ORCA_LOCAL) is exclusively AIO Agent Bridge territory.
+      // This fallback dispatcher must never claim or execute it.
+      blocked.push({ ...item, reason: "orca-local-only-aio-agent-bridge" });
     } else if (typeof spec.executor_target === "string" && /openbot|ag-21|gpt-spec-watch/i.test(spec.executor_target) && !/orca/i.test(spec.executor_target)) {
       // Legacy free-text routing naming the OpenBot side, without an
       // explicit execution_target: needs explicit routing, not a guess.

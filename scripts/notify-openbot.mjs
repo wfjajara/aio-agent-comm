@@ -15,6 +15,15 @@ export const SPEC_EVENT_LIMIT_BYTES = 64 * 1024;
 export const FAILED_EVENTS_PATH = "openbot-failed-events.json";
 const SPEC_PREFIX = "agents/specs/";
 
+// G1/G5: ORCA_LOCAL specs belong to the AIO Agent Bridge (canal 2),
+// never to the GPT OpenBot Bridge (canal 1). Defense in depth: even if a
+// spec lands in agents/specs/ with this target, it is not delivered to
+// OpenBot and never claimed by the local fallback dispatcher.
+export function isOrcaLocalSpec(spec) {
+  if (!spec || typeof spec !== "object") return false;
+  return spec.execution_target === "ORCA_LOCAL" || spec.destination === "ORCA_LOCAL";
+}
+
 export function filterSpecPaths(paths) {
   return [...new Set(paths.filter(Boolean))].filter(
     (path) =>
@@ -97,6 +106,10 @@ export async function notifyChangedSpecs({
   let accepted = 0;
   for (const path of paths) {
     const spec = readSpec(path);
+    if (isOrcaLocalSpec(spec)) {
+      log(`Skipping ${path}: execution_target=ORCA_LOCAL (canal 2 / ai-agent-bridge; not sent to OpenBot).`);
+      continue;
+    }
     const body = buildSpecEventBody({
       repository,
       path,
