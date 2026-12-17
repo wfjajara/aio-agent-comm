@@ -1,0 +1,9 @@
+{
+  "id": "e2e-orca-local-readonly-synthetic-2026-12-16",
+  "version": 1,
+  "created_at": "2026-12-16T00:00:00Z",
+  "status": "requested",
+  "execution_target": "ORCA_LOCAL",
+  "purpose": "Synthetic read-only homologation spec for canal 2 routing test only. Never execute against production.",
+  "constraints": ["read-only", "synthetic-test-only"]
+}
