@@ -24,20 +24,27 @@ aio-agent-comm/
 
 ## ⛔ Ações do CEO (cutover — sem elas os canais 1 e 2 ficam mudos)
 
-1. **Webhook do OpenBot** — apontar o endpoint `gpt-spec-hook` (e webhook de specs do repo)
-   para `https://github.com/wfjajara/aio-agent-comm`. O secret HMAC é o mesmo
-   (`OPENBOT_WEBHOOK_SECRET`).
-2. **Secrets do GitHub** no repo novo (copiar valores dos repos antigos):
+**Kit de cutover pronto em `cutover/`:**
+- `cutover/ag21-gpt-spec-watch-instruction.txt` — nova instrução da rotina (paths `bridges/gpt-openbot/`).
+- `cutover/cutover-local.ps1` — script que atualiza a rotina do AG-21 e reponta os clones locais.
+
+1. **Secrets do GitHub** no repo novo (valores só existem nos secrets do repo antigo —
+   o GitHub não permite leitura; re-entrar os mesmos valores ou gerar novos e atualizar
+   o hook `gpt-spec-hook` no OpenBot para o novo par URL/secret):
    - `OPENBOT_WEBHOOK_URL`, `OPENBOT_WEBHOOK_SECRET`
    - `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (opcional)
    - `BRIDGE_NOTIFY_WEBHOOK_URL` (opcional)
-3. **Rotina AG-21 (`gpt-spec-watch`)** no OpenBot: atualizar a referência de repo de
-   `wfjajara/gpt-openbot-bridge` → `wfjajara/aio-agent-comm` (e path das specs, se a
-   rotina ler via GitHub API: `bridges/gpt-openbot/agents/specs/`).
-4. **Executor Orca local** (Canal 2): o dispatcher/`dispatch-claim.mjs` e o clone
-   executor (`gpt-openbot-bridge-executor` ou similar) devem apontar para o repo novo.
-   Claims ORCA_LOCAL passam a viver em `bridges/ai-agent/results/claims/`.
-5. **AG-21 repo watch**: se houver watch de pushes no repo antigo, migrar para o novo.
+2. **Rodar `cutover/cutover-local.ps1`** — atualiza a rotina `gpt-spec-watch` do AG-21
+   (via `openbot-cli`) e reponta os clones `OpenBot/gpt-openbot-bridge`,
+   `OpenBot/bridge-repo` e `gpt-openbot-bridge-executor` para `aio-agent-comm`.
+3. **Executor Orca local** (Canal 2): ajustar prompts/workspaces Orca que referenciarem
+   `ai-agent-bridge` → `aio-agent-comm/bridges/ai-agent`. Claims ORCA_LOCAL passam a
+   viver em `bridges/ai-agent/results/claims/`.
+4. **Instruções do lado GPT** (ChatGPT/GPTs de specs): apontar criação de specs para
+   `wfjajara/aio-agent-comm` em `bridges/gpt-openbot/agents/specs/` (Canal 1) e
+   `bridges/ai-agent/` (Canal 2).
+5. **Webhook do OpenBot** — o hook `gpt-spec-hook` deve aceitar eventos do repo novo
+   (a URL/secret HMAC é a mesma configurada nos secrets do passo 1).
 
 ## Depois do cutover verificado
 
