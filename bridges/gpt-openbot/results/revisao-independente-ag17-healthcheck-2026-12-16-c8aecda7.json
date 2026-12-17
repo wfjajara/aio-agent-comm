@@ -1,0 +1,42 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "revisao-independente-ag17-healthcheck-2026-12-16",
+  "spec_path": "agents/specs/revisao-independente-ag17-healthcheck-2026-12-16.json",
+  "spec_sha": "c8aecda725778a27f832befe200dfd4c5fde2824",
+  "delivery_id": "polling-2026-12-16T01:07:00Z",
+  "status": "failed",
+  "summary": "Revisao NAO concluida: AG-21 via gpt-spec-watch nao assina parecer em nome do AG-17 nem autoavalia a execucao. Autoria do AG-17 nao comprovada neste turno; parecer pendente do turno proprio do AG-17. Handoff nativo ao AG-17 enfileirado, nenhum ping novo e nenhuma alteracao de configuracao.",
+  "evidence": {
+    "producer_role": "AG-21 via gpt-spec-watch (ponte, nao revisor)",
+    "claim": "results/claims/revisao-independente-ag17-healthcheck-2026-12-16-c8aecda7.json claimed por gpt-spec-watch antes da execucao",
+    "review_author": "AG-17 (agent-ebe72e02-d02a-42ac-b3c9-96407ab58726) - autoria NAO comprovada neste turno",
+    "review_status": "pending_ag17_own_turn",
+    "verdict": null,
+    "handoff": {
+      "mechanism": "openbot.send_message (nativo)",
+      "messageId": "14200f77-12ca-4b08-ba90-e58ef485e2ce",
+      "deliveryId": "9898836a-233a-414b-8cbc-8a8e21e83f76",
+      "status": "queued",
+      "expectsReply": true
+    },
+    "raw_evidence_files_present": [
+      "reports/openbot-healthcheck-2026-12-16.json",
+      "reports/openbot-healthcheck-2026-12-16.md",
+      "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json",
+      "results/openbot-ping-controlado-ag04-2026-12-15-2cfd7138.json",
+      "results/diagnostico-execucao-gpt-spec-watch-e-fase2b-2026-12-16-89450956.json",
+      "scripts/openbot-healthcheck.mjs",
+      "test/openbot-healthcheck.test.mjs",
+      "docs/operations/openbot-healthcheck.md"
+    ],
+    "prototype_commit": "6423ee024d9caa5868d3297b9b3740ef13385c4a",
+    "mutations": "none - nenhum ping, nenhuma alteracao de agente/permissao/credencial/hook/rotina/configuracao",
+    "why_failed_not_done": "Criterio de aceite exige parecer do AG-17 com autoria explicita; sem turno proprio do AG-17 nao se declara revisao concluida (instrucao expressa da spec)."
+  },
+  "artifacts": [
+    "results/revisao-independente-ag17-healthcheck-2026-12-16-c8aecda7.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch (produtor da ponte; revisao pendente do AG-17)",
+  "started_at": "2026-12-16T01:07:46Z",
+  "finished_at": "2026-12-16T01:08:09Z"
+}

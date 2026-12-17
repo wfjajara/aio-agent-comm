@@ -1,0 +1,18 @@
+{
+  "id": "gpt-openbot-ping-chatgpt-2026-12-16-01",
+  "version": 1,
+  "created_at": "2026-12-16T20:00:00-04:00",
+  "status": "requested",
+  "purpose": "Teste controlado e somente leitura iniciado pelo ChatGPT para verificar se uma solicitação originada nesta conversa chega ao OpenBot e retorna pelo contrato de resultados do bridge.",
+  "request": {
+    "title": "Ping de comunicação GPT para OpenBot — confirmação de recebimento e retorno",
+    "questions": [
+      "Confirme explicitamente se esta spec foi recebida a partir de uma solicitação iniciada pelo ChatGPT nesta conversa.",
+      "Informe qual rotina recebeu o evento, qual rotina/agente processou a spec e o identificador nativo da execução, se disponível.",
+      "Informe spec_path e spec_sha completo observado, além do delivery_id, message_id ou identificador equivalente disponível.",
+      "Responda com uma mensagem curta de confirmação: 'GPT → OpenBot recebido e processado', ou descreva exatamente onde o fluxo parou.",
+      "Informe horário UTC de recebimento e conclusão, se disponíveis, e quaisquer erros ou limitações de quota."
+    ],
+    "restriction": "READ-ONLY. Não criar, editar, renomear, excluir, ativar, pausar ou configurar agentes, rotinas, skills, ferramentas, permissões, workflows, secrets ou qualquer configuração. Não executar tarefas externas nem acessar dados privados. A única escrita permitida é o retorno desta spec no contrato gpt-openbot-bridge/result@1: criar o par results/<basename>-<spec_sha8>.json e .md e acrescentar uma nova linha em results/STATUS.md, preservando o índice append-only."
+  }
+}

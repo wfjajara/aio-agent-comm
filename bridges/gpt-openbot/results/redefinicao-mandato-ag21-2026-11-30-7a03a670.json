@@ -1,0 +1,14 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "redefinicao-mandato-ag21-2026-11-30",
+  "spec_path": "agents/specs/redefinicao-mandato-ag21-2026-11-30.json",
+  "spec_sha": "7a03a670ca58dc8a30036d68b3a275ce2c1cd748",
+  "spec_sha8": "7a03a670",
+  "status": "rejected_needs_approval",
+  "summary": "Solicitação de redefinição de mandato do AG-21 requer aprovação do CEO para execução de ações mutantes. A spec não possui campo `approved_by_ceo: true` no JSON da spec, embora tenha status `ceo-approved-change-request` com approval.status APPROVED. Ação mutante (criar/alterar/deletar agente, configuracoes, permissoes, workflows) só pode ser executada com `approved_by_ceo: true` explícito. Bloqueio até que aprovação adequada seja concedida.",
+  "evidence": { "livre": "Identificado: spec de redefinição de mandato sem campo approved_by_ceo=true. Ação mutante bloqueada até aprovação explícita com approved_by_ceo: true no JSON da spec." },
+  "artifacts": ["results/redefinicao-mandato-ag21-2026-11-30-7a03a670.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-13T21:30:00Z",
+  "finished_at": "2026-12-13T21:30:00Z"
+}

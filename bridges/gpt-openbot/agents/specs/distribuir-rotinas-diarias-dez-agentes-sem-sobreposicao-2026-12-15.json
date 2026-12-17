@@ -1,0 +1,49 @@
+{
+  "id": "distribuir-rotinas-diarias-dez-agentes-sem-sobreposicao-2026-12-15",
+  "version": 1,
+  "created_at": "2026-12-15T20:00:00-04:00",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "approval_source": "Aprovação explícita do CEO nesta conversa: autoriza criar/distribuir as rotinas diárias dos agentes em qualquer horário ao longo das 24 horas, desde que nenhuma nova rotina sobreponha tarefas já programadas em outros agentes. O computador permanece ligado 24 horas.",
+  "purpose": "Inventariar as agendas reais do OpenBot e distribuir/agendar as rotinas diárias dos dez agentes AIO ao longo de 24 horas, sem sobreposição, sem duplicar rotinas existentes e sem alterar tarefas previamente programadas.",
+  "executor_target": "Orca Bridge executor (gpt-openbot-bridge), execução mutante aprovada somente para criação de rotinas diárias ausentes após inventário e prova de slots livres. Não delegar ao AG-21 a administração do scheduler.",
+  "timezone": "America/Campo_Grande",
+  "references": {
+    "validation_spec": "agents/specs/validacao-funcional-individual-dez-agentes-aio-2026-12-15.json",
+    "openbot_configuration_matrix": "https://app.notion.com/p/425fd84ad77781c0843ecf9b26144bbc",
+    "bridge_canonical_record": "https://app.notion.com/p/434fd84ad77781b48684c91b1ff49c9d",
+    "operating_guide": "https://app.notion.com/p/410fd84ad7778106974bcde88ff124f5",
+    "return_contract": "docs/operations/return-contract.md",
+    "backlog": "docs/operations/backlog.md"
+  },
+  "request": {
+    "title": "Distribuição das rotinas diárias dos dez agentes AIO — janela de 24h sem sobreposição",
+    "task": "Leia o roster e os perfis canônicos dos dez agentes AIO e faça readback do scheduler/rotinas no ambiente OpenBot efetivamente utilizado. Escopo de agentes: AG-01 (agent-0512d340), AG-02 (agent-9391058a), AG-04 (agent-e6fbad16), AG-05 (agent-73949c74-6b9c-4ff1-9ffb-573d6fe0b800), AG-06 (agent-397103c7-9a6e-480e-aaeb-a6b9a3dffb5f), AG-08 (agent-ddc7b0dc), AG-09 (agent-7ed10491), AG-17 (agent-ebe72e02), AG-21 (agent-86cc7020) e AG-ORCH (agent-421b6021). Não presuma que todos já tenham rotina diária: registre o estado real por readback, inclusive rotinas de outros agentes que ocupem horários. O CEO autorizou que as rotinas diárias sejam distribuídas por qualquer horário, durante as 24 horas, no fuso America/Campo_Grande, pois o computador permanece ligado continuamente. REGRA INEGOCIÁVEL: nenhuma rotina nova pode sobrepor-se temporalmente a qualquer tarefa/rotina já programada em qualquer agente, nem a outra rotina nova criada neste lote. Não deslocar, pausar, desativar, editar, encurtar, excluir ou substituir nenhuma rotina preexistente. Antes de criar qualquer rotina: (1) inventariar todas as tarefas programadas de todos os agentes, não apenas os dez do escopo; (2) ler frequência, horário, timezone, duração/timeout, política de concorrência e histórico de duração quando disponíveis; (3) identificar janelas realmente livres considerando duração máxima/timeout e margem de segurança; (4) planejar os dez horários em uma grade distribuída ao longo das 24 horas, respeitando slots livres e evitando que a execução de uma tarefa possa invadir a janela da próxima. Considere que os horários de início, isoladamente, não provam ausência de sobreposição: compare janelas completas de execução. Se duração máxima, timezone, política de concorrência ou agenda de algum agente não puder ser determinada, não adivinhe; não crie nesse slot e reporte o bloqueio. Para cada agente, se já existir rotina diária equivalente e ativa, preserve-a sem duplicar; contabilize sua janela como ocupada. Se existir apenas rotina semanal/inativa, não a altere: apresente-a como existente e só crie uma rotina diária separada se houver mandato/definição diária canônica e slot livre comprovado. Para AG-21, preserve integralmente gpt-spec-watch (intervalo, timezone e configuração atuais), gpt-spec-hook e qualquer outro mecanismo da ponte; nenhuma rotina de integração pode ser modificada. Se o scheduler suportar fila/serialização nativa já existente, documente e use somente se isso não modificar tarefas atuais; não invente lock, serviço, integração ou mecanismo novo. Criar apenas as rotinas diárias ausentes para os agentes em escopo, usando os mandatos e limites já aprovados, com instrução de silêncio quando não houver mudança, sem varredura integral desnecessária, sem relatórios repetidos e sem efeitos externos. Se o inventário revelar que a rotina diária de um agente não está definida/canônica, não invente escopo de trabalho; registre a lacuna e deixe apenas esse agente sem agendamento até resolução documental. Após cada criação, faça readback imediato do identificador, agente, instrução, recorrência, horário, timezone, estado ativo e duração/timeout; depois leia novamente a agenda global e demonstre matematicamente que nenhuma janela se sobrepõe às preexistentes ou às novas. Não alegar ausência de conflito sem comparar todas as janelas relevantes. Se não for possível garantir a não sobreposição, interrompa a criação restante e reporte as opções de slots livres ou o bloqueio. Não executar testes funcionais dos agentes nesta spec; isso é tratado pela spec de validação funcional referenciada. Não instalar/atribuir Skills, MCPs, ferramentas, credenciais, secrets, permissões, grants ou Computer Use; não alterar modelos/provedores; não gerar custos; não modificar perfis, mandatos, IDs, tarefas existentes, workflows, bridge watcher, gpt-spec-watch, gpt-spec-hook, executor Orca, arquivos fora do repositório ou Notion. Produza matriz com: agente, rotina diária existente, rotina nova criada (ID), horário, timezone, recorrência, duração/timeout, janela ocupada, tarefas conflitantes verificadas, readback e status. Registrar resultado no par JSON/Markdown e STATUS append-only conforme return-contract.md, commit somente em results/.",
+    "allowed_mutations": [
+      "Criar novas rotinas diárias individuais apenas para agentes AIO do escopo que não possuam rotina diária equivalente ativa, desde que o mandato diário esteja documentado e um slot sem conflito esteja comprovado.",
+      "Ativar somente as novas rotinas criadas nesta execução, após readback dos campos obrigatórios e comprovação da janela livre.",
+      "Gravar os artefatos de resultado em results/ e acrescentar uma linha append-only em results/STATUS.md."
+    ],
+    "explicitly_not_authorized": [
+      "Qualquer alteração, pausa, desativação, deslocamento, exclusão, edição ou substituição de rotina preexistente.",
+      "Alterar gpt-spec-watch, gpt-spec-hook, Bridge executor, repo-maintainer, watcher ou qualquer mecanismo da ponte.",
+      "Criar rotinas sem mandato diário documentado, sem timezone/duração/timeout conhecido ou sem janela livre comprovada.",
+      "Criar ou alterar tarefas para agentes fora dos dez agentes AIO listados.",
+      "Alterar perfis, mandatos, IDs, modelos, provedores, access, Computer Use, Skills, MCPs, credenciais, secrets, permissões ou grants.",
+      "Criar serviços externos, integrações, locks, filas ou mecanismos novos; gerar custos; usar serviços pagos.",
+      "Alterar arquivos fora de results/, Notion, outros repositórios ou dados de produção."
+    ],
+    "acceptance_criteria": [
+      "Readback do roster e inventário de todas as rotinas agendadas de todos os agentes no ambiente OpenBot real.",
+      "Grade de 24 horas no fuso America/Campo_Grande com ocupação por tarefa e duração/timeout, incluindo margem de segurança documentada.",
+      "Rotinas diárias equivalentes já ativas preservadas sem duplicação.",
+      "Novas rotinas criadas somente para agentes com mandato diário documentado e slot livre comprovado.",
+      "Nenhuma rotina existente foi alterada; readback antes/depois comprova preservação.",
+      "Nenhuma janela de execução nova sobrepõe tarefas existentes ou novas; verificação baseada em duração/janela, não somente horário de início.",
+      "Readback individual de cada nova rotina e readback global final do scheduler.",
+      "Relatório lista agentes sem agenda nova e explica lacunas ou bloqueios.",
+      "Par JSON/Markdown e STATUS append-only gravados conforme result@1, commit somente de results/."
+    ]
+  },
+  "restriction": "Autorização mutante limitada exclusivamente à criação e ativação de rotinas diárias ausentes para os dez agentes AIO indicados, condicionada a inventário global, mandato diário canônico, duração/timeout conhecido e janela comprovadamente livre. Não tocar em qualquer rotina preexistente. Se não for possível provar ausência de sobreposição, não criar. Preservar access=full e Computer Use exatamente como estão. Sem custos, integrações externas, Skills/MCPs ou alterações fora do escopo."
+}

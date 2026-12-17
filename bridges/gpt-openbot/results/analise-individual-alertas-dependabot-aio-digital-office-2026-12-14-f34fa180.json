@@ -1,0 +1,29 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "analise-individual-alertas-dependabot-aio-digital-office-2026-12-14",
+  "spec_path": "agents/specs/analise-individual-alertas-dependabot-aio-digital-office-2026-12-14.json",
+  "spec_sha": "f34fa180ac256f010a47b29a5b9e4c46bc66fc0b",
+  "delivery_id": "polling-gpt-spec-watch-2026-12-15T00:04Z",
+  "status": "failed",
+  "summary": "Nao foi possivel ler os alertas Dependabot individuais: a credencial disponivel (GitHub App/OAuth do OpenBot) recebe HTTP 403 'Resource not accessible by integration' em GET /repos/wfjajara/aio-digital-office/dependabot/alerts e o GraphQL vulnerabilityAlerts retorna totalCount=0 sem erro. Nenhuma analise individual foi produzida; nada foi alterado.",
+  "evidence": {
+    "collected_at_utc": "2026-12-15T00:07:36Z",
+    "repository": "wfjajara/aio-digital-office",
+    "branch_head": "main @ 1199457c247c0ce009ec478b48092290490f420b",
+    "sources": [
+      "GET /repos/wfjajara/aio-digital-office/dependabot/alerts?state=open&per_page=1 -> HTTP 403 {\"message\":\"Resource not accessible by integration\"}",
+      "POST /graphql query repository.vulnerabilityAlerts -> data.repository.vulnerabilityAlerts.totalCount = 0 (sem erro, resultado nao confiavel para contagem)",
+      "GET /repos/wfjajara/aio-digital-office/vulnerability-alerts -> HTTP 204 (alerta Dependabot habilitado, endpoint legado acessivel)",
+      "GET /repos/wfjajara/aio-digital-office -> HTTP 200 (repo publico, default branch main)"
+    ],
+    "counts_observed": "Nao verificavel nesta execucao. Snapshot anterior de 2026-12-14T11:36:08Z registrou 30 alertas abertos (22 high, 8 medium); nao foi assumido como estado atual.",
+    "limitations": "Credencial de integracao sem permissao de leitura de Dependabot alerts; nenhum login GitHub salvo no Vault/browser para leitura pela UI. Nenhum alerta individual pode ser lido; todos ficam NAO VERIFICADOS nesta execucao.",
+    "mutations": "nenhuma"
+  },
+  "artifacts": [
+    "results/analise-individual-alertas-dependabot-aio-digital-office-2026-12-14-f34fa180.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-15T00:04:00Z",
+  "finished_at": "2026-12-15T00:07:36Z"
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "revisao-independente-ag17-healthcheck-2026-12-16",
+  "spec_path": "agents/specs/revisao-independente-ag17-healthcheck-2026-12-16.json",
+  "spec_sha": "78ff83dc342c85bb740b77f8989074a8f0f5b9e3",
+  "delivery_id": "polling-2026-12-16T01:09:00Z-reply-93b58504-9cb4-4893-8365-f632ff339625",
+  "status": "done",
+  "summary": "Parecer do AG-17 registrado com autoria explicita: veredito PARTIAL com ressalvas, sem bloqueante. Dedupe, separacao de estagios e gargalo webhook/watcher conferidos; achados MEDIO H1/H2 e BAIXO H3/H4. Nenhum ping novo, nenhuma configuracao alterada.",
+  "evidence": {
+    "review_author": "AG-17 | Independent Assurance & Auditor (agent-ebe72e02-d02a-42ac-b3c9-96407ab58726), assurance interna, em turno proprio",
+    "producer_role": "AG-21 via gpt-spec-watch (ponte): apenas registrou/publicou o parecer; nao o assinou nem autoavaliou a propria execucao",
+    "verdict": "PARTIAL",
+    "verdict_rationale": "Concordante com o overall PARTIAL (exit 1) do relatorio; sem achado bloqueante. PARTIAL permanece porque presenca ao vivo, Local Scripts tecnico e configuracao seguem NOT_VERIFIED sem openbot-cli e respostas pos-Fase 2B aguardam incorporacao via readback, sem reenvio.",
+    "parecer_file": "results/parecer-ag17-healthcheck-2026-12-16.md",
+    "parecer_sha256": "48eb5cf8dedbfec7ef8ba841baca43e47aa6b2f57f34f168d8b474c62ed3029e",
+    "parecer_message_id": "93b58504-9cb4-4893-8365-f632ff339625",
+    "handoff_message_id": "14200f77-12ca-4b08-ba90-e58ef485e2ce",
+    "parecer_timestamp_utc": "2026-12-16T01:09:00Z",
+    "prototype_commit_reviewed": "6423ee024d9caa5868d3297b9b3740ef13385c4a",
+    "checks_ok": [
+      "Deduplicacao correta: AG-04 SKIP_NEVER_REPEAT com PONG 2cfd7138; 8 alvos Fase 2B 80e0616f SKIP_ALREADY_SENT_REPLY_PENDING (queued); AG-21 COORDINATOR_EVIDENCED",
+      "Separacao correta entre presenca em lista, Local Scripts (confirmacao do CEO vs readback tecnico NOT_VERIFIED), configuracao e estagios de comunicacao",
+      "Gargalo webhook/watcher conforme diagnostico 89450956: HTTP 202 ACK nao e execucao, missedPolicy=skip, serializacao no chat do produtor",
+      "Script somente-leitura: sem envio/rede; escritas apenas nos reports de saida"
+    ],
+    "findings": [
+      "MEDIO H1: historic_http202_evidenced por regex de mencao superestima evidencia (diagnostico: webhook not_evidenced)",
+      "MEDIO H2: ceo_confirmation=true fixo no codigo, nao re-derivado da spec/fonte em runtime",
+      "BAIXO H3: snapshot results/ defasado por desenho; PONG do AG-17 a Fase 2B (2026-12-16T00:18:56Z, queued) existe no turno, mas relatorio segue PARTIAL ate readback",
+      "BAIXO H4: contagem de ticks por 5 regexes (max=6 hoje confere, fragil a dupla contagem futura)"
+    ],
+    "pending": [
+      "Rodar com openbot-cli para readback ao vivo (presenca, Local Scripts tecnico, configuracao)",
+      "Incorporar respostas proprias pos-Fase 2B via evidencia/readback, sem reenviar pings",
+      "Corrigir H1 (campo estruturado, nao regex de mencao) e H2 (derivar ceo_confirmation da fonte, default NOT_VERIFIED)"
+    ],
+    "prior_pair": "c8aecda7 failed (append-only, nao reescrito); v2 da spec gerou este novo par conforme contrato de retentativa",
+    "limitations": "Run/turn ID nao exposto pelo AG-17 (ausente); sem execucao local do prototipo/testes nem CLI ao vivo no turno da revisao. Parecer estatico + confronto documental.",
+    "mutations": "none alem deste registro em results/ - nenhum ping, nenhuma alteracao de agente/permissao/credencial/hook/rotina/configuracao pelo revisor"
+  },
+  "artifacts": [
+    "results/revisao-independente-ag17-healthcheck-2026-12-16-78ff83dc.md",
+    "results/parecer-ag17-healthcheck-2026-12-16.md"
+  ],
+  "executor": "AG-17 (revisor, autoria do parecer) via AG-21/gpt-spec-watch (produtor da ponte, registro)",
+  "started_at": "2026-12-16T01:09:00Z",
+  "finished_at": "2026-12-16T01:09:59Z"
+}

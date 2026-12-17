@@ -1,0 +1,10 @@
+{
+  "schema": "gpt-openbot-bridge/claim@1",
+  "spec_path": "agents/specs/openbot-ping-controlado-ag04-2026-12-15.json",
+  "spec_sha": "2cfd7138ebd6104f7a8b92e5a9fdead82ddb75be",
+  "spec_sha8": "2cfd7138",
+  "producer": "gpt-spec-watch",
+  "status": "done",
+  "claimed_at": "2026-12-15T14:58:37.019Z",
+  "updated_at": "2026-12-15T14:59:59.274Z"
+}

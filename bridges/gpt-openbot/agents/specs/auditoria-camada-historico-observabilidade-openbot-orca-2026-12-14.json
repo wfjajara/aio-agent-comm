@@ -1,0 +1,31 @@
+{
+  "id": "auditoria-camada-historico-observabilidade-openbot-orca-2026-12-14",
+  "version": 1,
+  "created_at": "2026-12-14T20:00:00-04:00",
+  "status": "requested",
+  "purpose": "Auditar em modo somente leitura a captura, retenção, correlação e acessibilidade dos históricos e logs de execução dos agentes OpenBot/Orca, identificando lacunas antes de propor uma camada documental complementar.",
+  "executor_target": "Orca local — Bridge executor (gpt-openbot-bridge). Não encaminhar para OpenBot/AG-21; a inspeção de runtime OpenBot deve ser feita pelo executor local somente se já houver acesso local autorizado e disponível.",
+  "references": {
+    "canonical_bridge_notion": "https://app.notion.com/p/434fd84ad77781b48684c91b1ff49c9d",
+    "agent_operating_guide": "https://app.notion.com/p/410fd84ad7778106974bcde88ff124f5",
+    "global_requirement_req_88": "https://app.notion.com/p/40bfd84ad77781f4bc98c14e3784d381",
+    "return_contract": "docs/operations/return-contract.md",
+    "architecture": "docs/architecture/ARCHITECTURE.md",
+    "orca_executor": "docs/operations/orca-executor.md",
+    "gpt_loop": "docs/operations/gpt-loop.md"
+  },
+  "request": {
+    "title": "Auditoria read-only — histórico, logs, rastreabilidade e observabilidade OpenBot/Orca",
+    "task": "Realize uma auditoria técnica SOMENTE-LEITURA, com evidências concretas e timestamps, sobre o caminho completo de histórico e logs. (1) No OpenBot local, se o ambiente e os acessos existentes permitirem sem elevação ou alteração, inventarie onde ficam os registros de conversas, tarefas, execuções, eventos, erros, scheduler/rotinas, ACKs e resultados; identifique banco(s)/arquivos, tabelas/estruturas relevantes, campos/IDs, timestamps, retenção/limpeza, limites de consulta/exportação e como correlacionar agente, tarefa e execução. Não copie conteúdo privado de conversas sem necessidade; use metadados e amostras sanitizadas. (2) Diferencie logs nativos do OpenBot, logs do processo/runtime, histórico da UI, logs de rotinas agendadas e artefatos de execução; informe o que existe, o que não existe e o que não foi possível verificar. (3) No Orca, inspecione somente leitura o Bridge executor, watcher, logs operacionais, agenda efetiva, últimas execuções e caminhos de armazenamento; verifique especialmente se o watcher grava em Dropbox operacional e se há log append-only, qual seu escopo e retenção. (4) No GitHub, reconcilie specs, results JSON/Markdown, results/STATUS.md, GitHub Actions runs/artifacts e commits; identifique quais etapas geram evidência, quais só geram ACK e quais não deixam rastro persistente. Correlacione exemplos reais recentes de ponta a ponta, incluindo IDs, hashes, timestamps, executor e estado final, sem inferir sucesso a partir de HTTP 202 ou sucesso do workflow. (5) Construa uma matriz por fonte: tipo de evento, identificador de correlação, local, formato, retenção conhecida/desconhecida, sensibilidade, acessibilidade pelo GPT via conectores/fontes disponíveis, lacunas e confiança da evidência. (6) Avalie a cobertura histórica: possibilidade de reconstruir solicitação → entrega → ACK → execução → handoff → artefatos → testes → resultado → revisão independente; identifique perdas, duplicidades, lacunas de correlação, divergências documentais e pontos únicos de falha. (7) Proponha, sem implementar, uma arquitetura mínima de registro complementar para consulta pelo GPT, aproveitando primeiro os componentes existentes. Compare destinos e funções possíveis (GitHub para metadados sanitizados e resultados versionados; Notion para índice/decisões e links; Dropbox/Box apenas se já acessíveis e adequados para logs privados completos), sem criar integrações, pastas, bases, arquivos fora do resultado da auditoria ou sincronizações. Indique quais dados devem permanecer privados e quais podem ser publicados, retenção, esquema mínimo de evento, correlation_id, agent_id, task/spec_id, run_id, timestamps, source, status, artifact_refs, evidence_refs e verificação de integridade. (8) Apresente recomendação faseada e estimativa qualitativa de esforço/complexidade, dependências e riscos, distinguindo claramente o que já está IMPLEMENTADO, o que foi apenas DOCUMENTADO e o que não foi TESTADO/VERIFICADO. Entregue relatório objetivo com evidências e links/caminhos, incluindo limites e lacunas.",
+    "restriction": "SOMENTE-LEITURA. Não criar/alterar/ativar/pausar agentes ou rotinas; não modificar configurações, arquivos operacionais, bancos, workflows, código, permissões, Skills, MCPs, credenciais, secrets, variáveis de ambiente ou outros repositórios; não instalar software, não iniciar/parar/reiniciar processos, não chamar APIs/webhooks/endpoints reais, não fazer sincronizações nem exportações em massa. Não ler, registrar ou reproduzir segredos. Não copiar logs privados completos para o repositório público. Não alterar Notion, Dropbox ou Box. Se acesso, permissão, UI, banco ou evidência não estiver disponível, registrar como NÃO VERIFICADO/BLOQUEADO e parar nesse ponto. Gravar somente o par JSON/Markdown de resultado e uma linha append-only em results/STATUS.md conforme result@1; commit somente dos arquivos de resultado. Não alterar esta spec nem documentação operacional.",
+    "acceptance_criteria": [
+      "Inventário baseado em evidência das fontes reais de histórico/logs no OpenBot, Orca, GitHub Actions, GitHub results e Dropbox/Box quando acessíveis.",
+      "Matriz que distingue logs nativos, logs de runtime, histórico da UI, ACKs, artefatos e resultados finais.",
+      "Pelo menos dois exemplos reais correlacionados ou declaração explícita de que não foi possível obter essa evidência.",
+      "Retenção, acessibilidade pelo GPT, sensibilidade e lacunas identificadas sem suposições.",
+      "Arquitetura complementar proposta sem implementação, custo ou integração nova.",
+      "Relatório JSON/Markdown e STATUS append-only correlacionados conforme return-contract v1."
+    ]
+  },
+  "restriction": "Executar somente inspeção read-only dentro do acesso já existente. Não fazer mudanças nem publicar logs privados. A auditoria pode recomendar alterações futuras, mas não as executar."
+}

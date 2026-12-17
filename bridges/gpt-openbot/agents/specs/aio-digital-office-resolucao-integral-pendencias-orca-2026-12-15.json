@@ -1,0 +1,122 @@
+{
+  "id": "aio-digital-office-resolucao-integral-pendencias-orca-2026-12-15",
+  "version": 1,
+  "created_at": "2026-12-15T20:00:00Z",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "execution_target": "ORCA_LOCAL",
+  "purpose": "Receber, reconciliar, priorizar e resolver o backlog consolidado do AIO DIGITAL OFFICE, executando todas as ações técnicas e documentais reversíveis autorizadas, com evidências e retorno por item.",
+  "request": {
+    "title": "AIO DIGITAL OFFICE — resolução integral do backlog autorizado pelo CEO",
+    "context": "O CEO e responsável final pelo projeto autorizou expressamente o Orca e seu agente executor a resolver todas as pendências desta relação consolidada. Projeto: AIO DIGITAL OFFICE. Não misturar com projetos independentes (HUMANOVA, Autonomous Genesis Network, AI Business Studio) nem com a frente separada de criação/especialização de agentes. A tarefa é abrangente: primeiro reconciliar o estado real, depois executar em paralelo o que for independente e seguro, sem aguardar uma pendência bloquear as demais. Usar exclusivamente o canal existente GPT→GitHub→OpenBot/AG-21→Orca e o contrato de retorno do repositório bridge. Não criar agentes, bridges, repositórios ou integrações novas.",
+    "ceo_authorization": "APPROVED pelo CEO em 2026-12-15 para executar e resolver o backlog listado, incluindo auditorias, inventários, diagnósticos, testes não destrutivos, correções reversíveis em branches de trabalho, commits rastreáveis, documentação de evidências e criação/atualização de branches de correção. Esta autorização não equivale a aprovação de merge, deploy, mudança de visibilidade, alteração de permissões/secrets, exclusão ou ação irreversível.",
+    "known_work_and_dependencies": {
+      "security_task": "Existe a spec agents/specs/uaa-sec-06-execucao-integral-orca-2026-12-15.json. Ler results/STATUS.md e o retorno correspondente antes de repetir qualquer tarefa. Reutilizar o trabalho concluído; completar apenas lacunas.",
+      "n4_baseline": "Existe a spec agents/specs/n4-baseline-e-primeira-entrega-funcional-aio-digital-office-2026-12-14.json, com retorno done no STATUS em 2026-12-15T04:59:05Z. Ler o resultado integral e reconciliar as entregas antes de refazer trabalho.",
+      "repository_inventory": "Inventário remoto atualizado para 14 repositórios e reconciliação Base44/portal foram documentados na branch n4-baseline-revalidation-2026-12-15, commits e00502739369da81921ad86ceda352fdc755a7f4 e b851b2ee97383be8e2a8ca55b2d1809f841f18d7. Não presumir que isso foi merged em main.",
+      "security_prs": "PRs #45, #48 e #49 em wfjajara/aio-digital-office estavam abertas/draft/unmerged no último snapshot; revalidar. PR #7 sobre segurança do sincronizador Dropbox também consta no histórico e deve ser revalidada para determinar se ainda é pendência.",
+      "maturity_baseline": "Última reconciliação: maturidade global formal N3; matriz MMI 210 células, 70 aprovadas documentalmente para N3 e 140 NOT VERIFIED para gates N4–N6; 98 scorecards com 490 critérios NOT VERIFIED, não NOT MET; reviewer NOT_ASSIGNED nos 98.",
+      "base44": "AIO Digital Office — Premium Prototype, App ID 6aed1a8ffd540df7ba6d60b2. Estado reportado pela plataforma em 2026-12-15: build ERROR, checkpoint 227eb0ede89ac6b0424a4f4f8c7311c5766d0633; inspeção de arquivos/schemas bloqueada por ausência de integration credits. Não comprar créditos nem fazer upgrade.",
+      "main_protection": "Snapshot anterior indicou branch protection enabled=true, required check unit-tests, enforcement non_admins. Revalidar sem alterar configurações."
+    },
+    "workstreams": [
+      {
+        "id": "WS-01",
+        "name": "Segurança e riscos — UAA-SEC-06 / M06",
+        "priority": "URGENTE",
+        "tasks": [
+          "Ler primeiro o STATUS e o resultado da spec UAA-SEC-06 já enviada; evitar duplicação e executar apenas lacunas.",
+          "Revalidar PR #45: workflow documental, gatilhos, permissões mínimas, credenciais, gates e testes. Corrigir na branch existente da PR quando necessário.",
+          "Revalidar PR #48: allowlist, containment, path traversal, symlink, destino e WriteMode add; corrigir e testar na branch existente.",
+          "Revalidar PR #49 e F-SEC-PUB-06: inventariar os 25 candidatos, conferir extrato sanitizado, executar scanners seguros e avaliar exposição na árvore atual e histórica sem reproduzir conteúdo sensível.",
+          "Revalidar PR #7 e sincronizador Dropbox: estado da PR, política de snapshots/candidates, idempotência, observabilidade, cobertura de testes e risco de sobrescrita. Não disparar workflow de sincronização.",
+          "Dependabot: tentar novamente somente GET read-only; documentar permissões, endpoints, HTTP status e alertas individualmente acessíveis; 403 deve permanecer NÃO VERIFICADO com causa/escopo documentados.",
+          "Revalidar Secret Scanning, Push Protection, Dependabot Alerts, Dependabot Security Updates e proteção da main.",
+          "Registrar reviewer independente como NÃO DESIGNADO caso não exista evidência de nomeação; não inventar parecer independente."
+        ]
+      },
+      {
+        "id": "WS-02",
+        "name": "Baseline técnico N4 e arquitetura M01–M14",
+        "priority": "URGENTE",
+        "tasks": [
+          "Ler o resultado done da spec N4 anterior e reconciliar N4-BASE-01..07 com evidência atual; não reabrir N4-BASE-03 e N4-BASE-07 se os critérios de encerramento continuarem comprovados.",
+          "N4-BASE-01: identificar a origem/exportação e o código executável do portal Base44; obter diagnóstico de build/logs/arquivos somente se acesso gratuito/read-only estiver disponível. Se integration credits forem necessários, parar e registrar BLOQUEADO sem comprar ou solicitar upgrade.",
+          "N4-BASE-02: completar matriz dos 14 módulos com repositório, branch, caminho, componentes, owner, evidência, estado de implementação e lacunas. Reconciliar todos os 14 repositórios inventariados; distinguir produto/protótipo/infra/documentação.",
+          "N4-BASE-03: verificar se placeholders do README foram corrigidos no branch/commit documentado e se a correção está ou não em main; não declarar sincronizado sem merge/readback.",
+          "N4-BASE-05: diagnosticar workflow de sincronização e falha GH006, reconciliar o histórico de runs e destinos sem acessar, solicitar, criar ou modificar secrets; preparar correção em branch se tecnicamente possível.",
+          "N4-BASE-06: revalidar branch protection e Dependabot; preparar recomendação de risco se ainda houver gaps, sem alterar regras.",
+          "N4-BASE-07: verificar a intenção e a documentação da visibilidade pública; não alterar visibilidade."
+        ]
+      },
+      {
+        "id": "WS-03",
+        "name": "MMI — matriz 210 e scorecards 98/490",
+        "priority": "URGENTE",
+        "tasks": [
+          "Preservar a separação entre matriz de evidências 210 células e scorecards 98 registros/490 critérios.",
+          "Para cada módulo e domínio, recuperar fonte primária, versão, escopo, artefato e evidência verificável; classificar somente com prova suficiente.",
+          "Não converter NOT VERIFIED em NOT MET nem atribuir score sem evidência.",
+          "Identificar lacunas de reviewer/owner e propor atribuição; não se autoatribuir como revisor independente.",
+          "Não alterar diretamente bases/scorecards Notion sem permissão e fluxo documental aplicável; produzir matriz de reconciliação e proposta de atualização no retorno."
+        ]
+      },
+      {
+        "id": "WS-04",
+        "name": "IMIC-001 e infraestrutura de conhecimento",
+        "priority": "IMPORTANTE",
+        "tasks": [
+          "Verificar se IMIC-001 é registro canônico existente, localizar especificação e baseline de origem e confirmar dimensões/escala; não assumir dados da lista resumida como fonte primária.",
+          "Avaliar arquitetura de conhecimento, fontes, proveniência, indexação, ingestão, sincronização, recuperação, permissões, retenção, observabilidade e testes somente com evidência acessível.",
+          "Separar nível de maturidade do IMIC da maturidade global do AIO Digital Office.",
+          "Se não houver acesso ao Notion ou fonte primária, registrar NÃO VERIFICADO e listar exatamente o documento/acesso necessário."
+        ]
+      },
+      {
+        "id": "WS-05",
+        "name": "Governança, contratos e operação M01–M14",
+        "priority": "IMPORTANTE",
+        "tasks": [
+          "Identificar owners funcionais/operacionais dos módulos e lacunas; não atribuir responsáveis sem evidência ou aprovação.",
+          "Inventariar contratos de interface AIO-IF e confirmar quais estão draft, aprovados documentalmente ou ratificados; não promover draft a contrato ratificado.",
+          "Avaliar SoR, autoridade de domínio, trilha de auditoria, observabilidade, gestão de recursos/custos, controles de acesso, continuidade, recuperação e tratamento de falhas.",
+          "Preparar planos de fechamento por capacidade, dependência, owner sugerido e critério objetivo de conclusão.",
+          "Não misturar a frente de criação de agentes; não alterar capacidade/permissão full de nenhum agente."
+        ]
+      },
+      {
+        "id": "WS-06",
+        "name": "Workflows, CI, documentação e qualidade transversal",
+        "priority": "IMPORTANTE",
+        "tasks": [
+          "Inventariar workflows e runs atuais do repositório AIO Digital Office; separar workflows de teste de workflows com efeitos externos.",
+          "Executar testes unitários, estáticos e não destrutivos disponíveis em branches isoladas; registrar comandos, ambiente, commit e resultado.",
+          "Inspecionar documentação com problemas de codificação e licenças institucionais, apontando arquivos e correções necessárias; corrigir somente em branch isolada, sem sobrescrever originais.",
+          "Identificar bloqueios de sincronização, GH006, dependências e artefatos sem paridade; não disparar sincronização externa.",
+          "Propor a primeira entrega funcional integrada com menor dependência e maior valor demonstrável, baseada no mapa técnico real."
+        ]
+      }
+    ],
+    "execution_rules": {
+      "order": "Primeiro ler results/STATUS.md e os resultados das specs anteriores; depois fazer inventário read-only; em seguida executar frentes independentes em paralelo, no máximo conforme capacidade operacional. Não esperar uma frente bloqueada para avançar nas outras.",
+      "permitted": "Auditorias, inventários, diagnósticos, scanners sem custo, testes não destrutivos, correções reversíveis em branches existentes ou branches isoladas de trabalho, commits rastreáveis, atualização de documentação em branch e relatórios de evidência. Push em branches de trabalho permitido. Preservar todos os originais e histórico.",
+      "must_preserve": "Todos os agentes mantêm capacidade/permissão full. Não alterar configuração, escopo ou permissões de agentes.",
+      "prohibited_without_separate_explicit_approval": "Merge ou promoção para main; deploy/produção/publicação; alteração de visibilidade; exclusão de dados/arquivos; reescrita de histórico/force-push/purge de blobs/forks/caches; alteração de branch protection ou permissões; criação/leitura/rotação/alteração de secrets, tokens ou credenciais; upload/sync externo para Dropbox/Box/Notion/Drive; compra de créditos, upgrades, serviços pagos, gastos ou contratos; integração externa nova; ações irreversíveis.",
+      "notion": "Não gravar/alterar bases ou páginas Notion nesta execução. Entregar recomendações e conteúdo de atualização no relatório; preservar fontes e IDs.",
+      "security": "Nunca incluir secrets, tokens, .env, credenciais ou dados pessoais nos logs, commits, specs ou relatórios. Minimizar trechos de documentos públicos potencialmente sensíveis."
+    },
+    "deliverables": [
+      "Relatório mestre por workstream e por pendência, com status EM ANDAMENTO / AGUARDANDO TERCEIRO / AGUARDANDO DECISÃO / BLOQUEADO / CONCLUÍDO.",
+      "Para cada item: prioridade, evidência de origem, ações realizadas, responsável executor, próxima ação, dependências, prazo apenas se conhecido, critério de conclusão e risco residual.",
+      "Matriz PR #45/#48/#49/#7 com HEAD, diff, checks, testes, correções, commits, estado e gates restantes.",
+      "Relatório F-SEC-PUB-06, Dependabot e controles de segurança com limites de acesso explicitados.",
+      "Matriz M01–M14 de implementação/repositório/branch/caminho/owner/evidência/estado.",
+      "Reconciliação MMI 210 células e 98 scorecards/490 critérios, preservando NOT VERIFIED quando não houver prova.",
+      "Diagnóstico Base44, IMIC-001, workflows, sincronização, contratos e governança com bloqueios explícitos.",
+      "Plano priorizado para a primeira entrega funcional integrada do AIO Digital Office.",
+      "Retorno obrigatório JSON+Markdown em results/ e linha append-only em results/STATUS.md conforme docs/operations/return-contract.md, contendo spec_path e spec_sha completos."
+    ],
+    "completion_criteria": "Não declarar backlog global concluído por ausência de erro ou por documentação. Cada item só pode ser encerrado com evidência objetiva. Distinguir APPROVED, IMPLEMENTED, TESTED, VERIFIED e SYNCED. Itens bloqueados por permissões, terceiros, créditos ou decisões devem permanecer abertos com o impedimento exato. O backlog geral só pode ser marcado concluído quando todos os itens forem resolvidos ou formalmente aceitos pelo CEO como exceções.",
+    "restrictions": "Não repetir trabalho já comprovadamente concluído; não ocultar falhas; não inventar owners, prazos, métricas ou resultados; não misturar outros projetos/frentes; não aguardar bloqueios para executar tarefas independentes; não alterar main, agentes, secrets ou serviços externos."
+  }
+}

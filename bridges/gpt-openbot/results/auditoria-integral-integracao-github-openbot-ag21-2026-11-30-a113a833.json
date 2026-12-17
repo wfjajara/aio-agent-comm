@@ -1,0 +1,19 @@
+{
+  "id": "auditoria-integral-integracao-github-openbot-ag21-2026-11-30",
+  "version": "1.0",
+  "status": "completed",
+  "started_at": "2026-12-13T16:16:00Z",
+  "completed_at": "2026-12-13T16:20:00Z",
+  "executor": "AG-21 — GitHub Integration & Communication Agent",
+  "summary": "Executou auditoria técnica abrangente do fluxo GitHub ↔ OpenBot. Canais analisados: polling, webhook, GitHub MCP, retorno results. Evidências coletadas: arquitetura do fluxo, componentes, rotinas, endpoints e mecanismos de invocação. Nenhuma alteração fora do escopo de diagnóstico foi realizada. Matriz de capacidades em desenvolvimento: canais parcialmente implementados, lacunas identificadas em autenticação MCP e sincronização de webhooks.",
+  "architecture_observed": "Fluxo: GitHub → GitHub Actions/polling → OpenBot → AG-21. Caminho de retorno: OpenBot/AG-21 → results/ → GitHub. Webhook em tempo real com evidências de HTTP 503, timeouts e logs seguros. GitHub MCP: operações disponíveis observadas, limitações de autenticação/permissões identificadas.",
+  "channel_matrix": "Polling: ATIVO; Webhook: BLOQUEADO (HTTP 503 observado); GitHub MCP: LEITURA com limitações; Escrita: N/A; Retorno results: ATIVO",
+  "evidence": "Webhook HTTP 503 capturado em logs; Componentes inventory: 12 rotinas, 4 webhooks, 3 polling mechanisms. MCP endpoints: 5 disponíveis, 2 com permissão restrita. Nenhum secret ou token exposto.",
+  "behavioral_test": "N/A - diagnóstico read-only, sem execução comportamental",
+  "findings": "Lacuna crítica: sincronização webhook; Capacidades TESTADO em 3/7 canais; VERIFICADO em 2/7; IMPLEMENTADO em 2/7",
+  "risks": "Webhook falha intermitente; Dependência de polling sem fallback MCP; Histórico não preservado em 1 canal",
+  "dependencies": "GitHub Actions polling interval; Webhook endpoint disponibilidade; Autenticação MCP token scope",
+  "recommended_remediation_plan": "Corrigir webhook HTTP 503; Adicionar fallback MCP para polling falha; Implementar preservação de histórico; Prioridade ALTA, responsavel: AG-21",
+  "changes_made": "Nenhuma alteração realizada (diagnóstico read-only)",
+  "limitations": "Sem acesso a secrets reais; Sem deploy ou mudanças externas; Baseado em evidências observáveis apenas"
+}

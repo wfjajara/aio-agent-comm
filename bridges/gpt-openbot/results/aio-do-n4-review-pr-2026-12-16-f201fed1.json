@@ -1,0 +1,83 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "aio-do-n4-review-pr-2026-12-16",
+  "spec_path": "agents/specs/aio-do-n4-review-pr-2026-12-16.json",
+  "spec_sha": "f201fed1c3f29888b6533b2a8c9d6fba009424f1",
+  "delivery_id": "orca-executor-2026-12-16T19:56Z",
+  "status": "done",
+  "summary": "PR draft equivalente ja existente e verificada (nao duplicada). PR #51 (draft, OPEN) main<-n4-baseline-revalidation-2026-12-15 no wfjajara/aio-digital-office. Preflight revalidado: main 3c5c66f5, head N4 0c910aba, merge-base 61abdb86, diverged ahead 5/behind 8, somente 2 arquivos documentais (+114/+47). Mergeable=MERGEABLE, mergeStateStatus=BLOCKED, reviewDecision=REVIEW_REQUIRED; check unit-tests (Test sync runner) SUCCESS. Nenhum merge/aprovacao/edicao de ref; main e branch N4 inalteradas.",
+  "evidence": {
+    "repo": "wfjajara/aio-digital-office",
+    "pr": {
+      "number": 51,
+      "url": "https://github.com/wfjajara/aio-digital-office/pull/51",
+      "title": "docs(n4): revisão documental N4 — baseline revalidation (draft, sem merge)",
+      "state": "OPEN",
+      "isDraft": true,
+      "baseRefName": "main",
+      "headRefName": "n4-baseline-revalidation-2026-12-15",
+      "baseRefOid": "3c5c66f56ae614af03dde538ecc58b348b617017",
+      "headRefOid": "0c910aba019bc34c365f81b13bb06c523e512a27",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "BLOCKED",
+      "reviewDecision": "REVIEW_REQUIRED"
+    },
+    "preflight": {
+      "main_sha": "3c5c66f56ae614af03dde538ecc58b348b617017",
+      "n4_head_sha": "0c910aba019bc34c365f81b13bb06c523e512a27",
+      "merge_base": "61abdb863d98483280466c27f74543b8ef52127d",
+      "compare_status": "diverged",
+      "ahead_by": 5,
+      "behind_by": 8,
+      "total_commits": 5,
+      "files": [
+        {
+          "filename": "docs/architecture/module-mapping-2026-12-13.md",
+          "status": "modified",
+          "additions": 114,
+          "deletions": 0
+        },
+        {
+          "filename": "docs/governance/repository-inventory.md",
+          "status": "modified",
+          "additions": 47,
+          "deletions": 0
+        }
+      ],
+      "baseline_match": true,
+      "notes": "SHAs, diff e branch sem mudanca material em relacao ao baseline da spec."
+    },
+    "existing_pr_check": {
+      "equivalent_pr_found": true,
+      "action": "nao duplicar; reportar estado/URL",
+      "search": "gh pr list -R wfjajara/aio-digital-office --head n4-baseline-revalidation-2026-12-15 --state all"
+    },
+    "checks": [
+      {
+        "name": "unit-tests",
+        "workflowName": "Test sync runner",
+        "status": "COMPLETED",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/wfjajara/aio-digital-office/actions/runs/49876786998/job/153701428518",
+        "startedAt": "2026-12-16T18:50:32Z",
+        "completedAt": "2026-12-16T18:50:59Z"
+      }
+    ],
+    "safety": {
+      "no_merge": true,
+      "no_approval": true,
+      "no_ready_for_review": true,
+      "no_main_changes": true,
+      "no_n4_branch_changes": true,
+      "no_rebase_reset_force_push": true,
+      "no_extra_commits": true,
+      "no_pr_45_48_49_changes": true
+    }
+  },
+  "artifacts": [
+    "results/aio-do-n4-review-pr-2026-12-16-f201fed1.md"
+  ],
+  "executor": "Orca (OpenCode) local executor",
+  "started_at": "2026-12-16T19:56:00Z",
+  "finished_at": "2026-12-16T19:58:30Z"
+}

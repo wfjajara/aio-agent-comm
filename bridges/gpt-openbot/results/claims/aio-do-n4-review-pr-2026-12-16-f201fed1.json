@@ -1,0 +1,10 @@
+{
+  "schema": "gpt-openbot-bridge/claim@1",
+  "spec_path": "agents/specs/aio-do-n4-review-pr-2026-12-16.json",
+  "spec_sha": "f201fed1c3f29888b6533b2a8c9d6fba009424f1",
+  "spec_sha8": "f201fed1",
+  "producer": "orca-executor",
+  "status": "claimed",
+  "claimed_at": "2026-12-16T18:49:31.947Z",
+  "updated_at": "2026-12-16T18:49:31.947Z"
+}

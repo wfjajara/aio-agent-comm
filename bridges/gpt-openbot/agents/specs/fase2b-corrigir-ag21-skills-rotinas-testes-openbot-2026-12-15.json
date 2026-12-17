@@ -1,0 +1,86 @@
+{
+  "id": "fase2b-corrigir-ag21-skills-rotinas-testes-openbot-2026-12-15",
+  "version": 1,
+  "created_at": "2026-12-15T21:29:00-04:00",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "approval_source": "Mensagem explícita do CEO: 'Autorizado, aprovado.' em resposta à proposta de especialização e ativação operacional da Fase 2.",
+  "executor_target": "OpenBot nativo / gpt-spec-watch e agentes AIO existentes",
+  "references": {
+    "phase2_result": "results/fase2-especializar-atribuir-agentes-openbot-2026-12-15-5d536f13.json",
+    "blueprint": "docs/architecture/openbot-agent-operating-blueprints-phase2-2026-12-15.md",
+    "canonical_bridge_notion": "https://app.notion.com/p/434fd84ad77781b48684c91b1ff49c9d",
+    "agent_operating_guide": "https://app.notion.com/p/410fd84ad7778106974bcde88ff124f5"
+  },
+  "request": {
+    "title": "Fase 2B — corrigir AG-21, atribuir Skills existentes, agendar rotinas diárias e testar dez agentes",
+    "task": "Leia integralmente docs/architecture/openbot-agent-operating-blueprints-phase2-2026-12-15.md, este adendo e os mandatos canônicos atuais. A execução anterior confirmou dez IDs e aplicou seções aditivas aos perfis, mas não agendou rotinas, não atribuiu Skills e não executou testes pelos próprios agentes. Corrija o blueprint/perfil AG-21 para refletir seu mandato canônico atual GitHub Integration & Communication Agent (exclusivo), removendo da orientação nova a função antiga de Agent Operating Guide & Process Governance; preserve o texto histórico e faça a correção de forma aditiva, sem reescrever o histórico. Não alterar o mandato dos demais agentes. Para cada agente, inventarie as Skills locais disponíveis, leia conteúdo, versão, dependências, anti-jobs e requisitos, selecione o conjunto mínimo compatível com o papel e atribua somente Skills que já existam localmente, sem custo e sem novos acessos. Preserve Skills preexistentes; não remova Skills em caso de dúvida ou conflito. Se nenhuma Skill adicional for necessária, registrar NO_ADDITIONAL_SKILL_REQUIRED. Não criar, baixar, importar ou instalar Skills externas. Configure rotinas diárias individuais no scheduler nativo do OpenBot nos horários do documento de fase2B, timezone America/Campo_Grande: AG-01 08:00, AG-02 08:10, AG-04 08:20, AG-05 08:30, AG-06 08:40, AG-08 08:50, AG-09 09:00, AG-17 09:10, AG-21 09:20, AG-ORCH 09:30. Antes de gravar, confirme suporte nativo a cron diário e timezone; preserve todas as rotinas semanais existentes e o gpt-spec-watch de 3 min. Se houver conflito ou risco de sobrescrever rotina existente, não agende o agente afetado e reporte. AG-21 não deve duplicar o polling de 3 min. Execute teste positivo e negativo sintético pelo próprio agente, teste de silêncio e handoff/ACK quando suportado; correlacione cada execução com ID do agente e readback. AG-17 não audita a própria execução; AG-21 não audita a si próprio. Não alterar modelo/provedor, permissões, grants, Computer Use, MCPs, ferramentas, credenciais, secrets, conectores, serviços externos, código/workflows da ponte ou outros repositórios. Não criar, excluir, duplicar ou renomear agentes. Atualize perfil apenas no escopo descrito. Gere relatório JSON e Markdown, atualize results/STATUS.md append-only e faça commit somente dos arquivos de resultado. Pare e registre qualquer incompatibilidade, custo, falta de recurso ou conflito de mandato. Não declare agente operacional sem execução própria, testes, rotina acionável, readback e evidência.",
+    "allowed_mutations": [
+      "Corrigir aditivamente o mandato/documentação de AG-21 para GitHub Integration & Communication Agent conforme mandato canônico vigente.",
+      "Atribuir Skills que já existam no inventário local do OpenBot após revisão integral de compatibilidade, sem instalar ou importar novas Skills.",
+      "Criar rotinas diárias nativas nos horários escalonados especificados, preservando rotinas preexistentes e polling.",
+      "Executar testes sintéticos funcionais pelos próprios agentes e registrar evidências."
+    ],
+    "prohibited": [
+      "Criar, baixar, importar ou instalar Skills externas.",
+      "Criar MCPs, integrações, conectores, ferramentas, credenciais ou secrets.",
+      "Ampliar permissões, grants, Computer Use ou escopo de acesso.",
+      "Alterar modelo/provedor, iniciar trial, gerar custos ou usar serviços pagos.",
+      "Alterar workflows, rotinas da ponte, outros repositórios ou fontes canônicas fora do escopo.",
+      "Excluir, duplicar, renomear ou substituir agentes/Skills preexistentes."
+    ],
+    "schedule_timezone": "America/Campo_Grande",
+    "schedule": [
+      {
+        "agent": "AG-01",
+        "time": "08:00"
+      },
+      {
+        "agent": "AG-02",
+        "time": "08:10"
+      },
+      {
+        "agent": "AG-04",
+        "time": "08:20"
+      },
+      {
+        "agent": "AG-05",
+        "time": "08:30"
+      },
+      {
+        "agent": "AG-06",
+        "time": "08:40"
+      },
+      {
+        "agent": "AG-08",
+        "time": "08:50"
+      },
+      {
+        "agent": "AG-09",
+        "time": "09:00"
+      },
+      {
+        "agent": "AG-17",
+        "time": "09:10"
+      },
+      {
+        "agent": "AG-21",
+        "time": "09:20"
+      },
+      {
+        "agent": "AG-ORCH",
+        "time": "09:30"
+      }
+    ],
+    "acceptance_criteria": [
+      "Dez IDs únicos confirmados antes e depois.",
+      "AG-21 alinhado ao mandato vigente GitHub Integration & Communication.",
+      "Skills existentes analisadas e atribuições compatíveis readback-confirmadas ou NO_ADDITIONAL_SKILL_REQUIRED.",
+      "Rotinas diárias criadas no scheduler nativo, timezone America/Campo_Grande, sem sobrescrever rotinas existentes; exceções reportadas.",
+      "Teste positivo e negativo executados pelo próprio agente.",
+      "Teste de silêncio e handoff/ACK testados quando suportados.",
+      "Relatório JSON/Markdown e STATUS append-only correlacionados."
+    ]
+  },
+  "restriction": "Executar somente ações limitadas explicitamente aprovadas. Parar diante de conflito, falta de suporte, custo, permissão adicional ou risco de sobrescrita. Não declarar operacional sem evidências."
+}

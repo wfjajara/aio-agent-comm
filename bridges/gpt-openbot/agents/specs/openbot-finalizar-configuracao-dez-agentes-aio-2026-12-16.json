@@ -1,0 +1,63 @@
+{
+  "id": "openbot-finalizar-configuracao-dez-agentes-aio-2026-12-16",
+  "version": 2,
+  "created_at": "2026-12-16T15:00:00-04:00",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "approval_source": "Solicitação expressa do CEO nesta conversa para finalizar a configuração dos agentes e bots no OpenBot, mantendo OrcaDev/OpenCode como executor técnico gratuito. Reafirma as aprovações anteriores para continuar a criação/configuração da equipe e preparar as rotinas diárias.",
+  "execution_target": "ORCA_LOCAL",
+  "purpose": "Concluir a configuração funcional e documental dos dez agentes AIO já existentes no OpenBot, incluindo perfis, responsabilidades, limites, skills disponíveis, rotinas diárias autorizadas e testes individuais, sem duplicar agentes nem reduzir capacidades.",
+  "request": {
+    "title": "OpenBot — fechamento da configuração dos dez agentes AIO existentes",
+    "executor": "OrcaDev, usando OpenCode como executor técnico local gratuito. OpenCode atua como operador de configuração e não substitui os agentes AIO nas provas de execução.",
+    "context": "O CEO esclareceu que OrcaDev é o ambiente de desenvolvimento e OpenCode é o agente gratuito atualmente utilizado dentro dele. O foco desta ordem é exclusivamente finalizar a configuração dos agentes/bots no OpenBot; não executar inventário de provedores, chaves ou modelos. O estado documentado anterior informa 10 IDs AIO preservados, 9 ready e AG-21 working=self no readback de 2026-12-16T02:05:24Z; a Fase 2B enviou pings assíncronos a oito agentes, com respostas posteriores ainda pendentes naquele snapshot. A validação mais recente deve ser lida antes de qualquer ação.",
+    "agent_roster": [
+      {"code":"AG-01","id":"agent-0512d340-7f34-41af-9b5b-eaad34e7a7f8"},
+      {"code":"AG-02","id":"agent-9391058a-1def-4677-b21d-4120cc3d40cb"},
+      {"code":"AG-04","id":"agent-e6fbad16-922b-4efa-b4be-99aae729da6a"},
+      {"code":"AG-05","id":"agent-73949c74-6b9c-4ff1-9ffb-573d6fe0b800"},
+      {"code":"AG-06","id":"agent-397103c7-9a6e-480e-aaeb-a6b9a3dffb5f"},
+      {"code":"AG-08","id":"agent-ddc7b0dc-404d-4dcb-8047-acf713bc4197"},
+      {"code":"AG-09","id":"agent-7ed10491-1c88-4c9b-a6a4-16656e52ff80"},
+      {"code":"AG-17","id":"agent-ebe72e02-d02a-42ac-b3c9-96407ab58726"},
+      {"code":"AG-21","id":"agent-86cc7020-dba8-4ef1-9dbc-63a094555756"},
+      {"code":"AG-ORCH","id":"agent-421b6021-27cc-4b3d-a239-90a6e24c182a"}
+    ],
+    "task": "1) Leia primeiro results/STATUS.md e os resultados anteriores relacionados à configuração, Fase 2B, roster, skills, rotinas e healthcheck. Não repita pings já enviados; localize e consolide as respostas pendentes por message ID. 2) Faça readback atual dos dez agentes pelo mecanismo nativo OpenBot, confirme identidade/ID, estado, perfil, prompt/instruções, responsabilidades, limites, skills atribuídas, rotinas, ferramentas e permissões; não inferir configuração pela presença do ID. 3) Leia as fontes canônicas autorizadas do AIO (Agent Operating Guide, organização v3.0, registry e perfis individuais) via conector/documentos locais já disponíveis. Não invente papéis, mandatos, skills nem rotinas. Se uma fonte canônica estiver inacessível, registre a lacuna e peça ao GPT o material específico em vez de improvisar. 4) Compare cada agente com seu perfil aprovado e prepare uma matriz de gaps. 5) Aplique somente as correções necessárias nos perfis/instruções dos dez agentes existentes, preservando IDs e histórico. Configure nome, missão, responsabilidades, entregáveis, limites, critérios de escalonamento, idioma e comportamento conforme as fontes canônicas. Não duplicar, excluir, renomear ou substituir agentes. 6) Skills: inspecione a biblioteca existente; atribua somente skills já disponíveis e compatíveis com o mandato de cada agente, após leitura do conteúdo e confirmação de compatibilidade. Não instalar, baixar, criar ou modificar skills globais. Quando nenhuma skill aplicável existir, registrar NO_ADDITIONAL_SKILL_REQUIRED e gap, sem inventar. 7) Rotinas: inspecione todas as rotinas e agendas existentes antes de propor horários. Preservar gpt-spec-watch (intervalo observado de 3 minutos) e gpt-spec-hook, bem como rotinas dos Stewards. Para cada um dos dez agentes, documentar rotina diária proposta, entradas, saídas, janela, dependências, condição de silêncio, prevenção de sobreposição e critério de conclusão. Criar/ativar somente rotinas diárias que estejam ausentes e cuja janela não sobreponha nenhuma rotina existente, aproveitando a aprovação anterior do CEO para a distribuição de rotinas diárias. Se a agenda completa ou a não sobreposição não puder ser comprovada, não criar nem ativar; devolver a matriz pronta para decisão. Não alterar rotinas existentes nem o intervalo de gpt-spec-watch. 8) Testes: primeiro consolidar os PONGs já pendentes; não reenviar mensagens a quem já recebeu ping. Depois executar um teste individual mínimo por agente somente se o agente estiver pronto e houver quota gratuita disponível. Usar o próprio turno do agente via mecanismo nativo OpenBot; capturar agent ID, message ID, run/turn ID se exposto, timestamp, resultado e readback. Não simular respostas nem usar OpenCode/AG-21 para se passar por outro agente. Testar missão, limite, silêncio e handoff de forma segura e de baixo consumo. Sem quota gratuita, registrar BLOCKED_FREE_QUOTA e parar, sem recorrer a API paga, OpenRouter pago ou outro custo. 9) Atualize a matriz final por agente e entregue relatório no canal de retorno existente, com evidência antes/depois e readback.",
+    "allowed_mutations": [
+      "Atualizar instruções/perfis dos dez agentes existentes, estritamente conforme fontes canônicas e mantendo os IDs.",
+      "Atribuir skills já existentes e previamente aprovadas, sem instalar ou alterar a biblioteca.",
+      "Criar e ativar apenas rotinas diárias ausentes para os dez agentes, se a aprovação anterior do CEO continuar aplicável e a agenda completa provar ausência de sobreposição; não alterar rotinas preexistentes.",
+      "Executar testes individuais não destrutivos pelos próprios agentes, usando somente quota gratuita disponível.",
+      "Criar backup local sanitizado antes de cada alteração e fazer readback após cada escrita.",
+      "Registrar relatório e evidências pelo contrato existente results/ e atualizar results/STATUS.md de forma append-only."
+    ],
+    "prohibited": [
+      "Não realizar inventário de provedores, chaves, credenciais ou modelos; esse assunto está fora do escopo desta ordem.",
+      "Não criar, excluir, duplicar, renomear ou substituir agentes; preservar os dez IDs informados.",
+      "Não reduzir access=full, capacidades, ferramentas ou permissões atuais; não conceder grants nem ampliar permissões.",
+      "Não alterar modelos, provedores, chaves, secrets, tokens, credenciais, MCPs, integrações externas ou configurações de segurança.",
+      "Não instalar, baixar, criar ou modificar skills globais; não usar serviços pagos nem consumir créditos pagos.",
+      "Não alterar gpt-spec-watch, gpt-spec-hook, rotinas dos Stewards ou rotinas existentes; não mudar intervalos existentes.",
+      "Não criar rotinas se a agenda completa ou a não sobreposição não puder ser demonstrada.",
+      "Não usar AG-21/gpt-spec-watch como administrador de scheduler nem como executor substituto dos outros agentes.",
+      "Não executar tarefas de domínio via OpenCode em nome dos agentes AIO; não fabricar PONGs, turn IDs ou evidências.",
+      "Não fazer merge/deploy/produção, publicar, compartilhar, apagar dados, alterar repositórios externos ou executar ações irreversíveis."
+    ],
+    "acceptance_criteria": [
+      "Readback atual dos dez agentes e matriz antes/depois com estado por ID.",
+      "Cada perfil configurado corresponde à fonte canônica aprovada; gaps e fontes indisponíveis explicitados.",
+      "Skills atribuídas apenas quando existentes e compatíveis; caso contrário NO_ADDITIONAL_SKILL_REQUIRED com evidência.",
+      "Rotinas diárias documentadas para os dez agentes; rotinas ausentes criadas somente com agenda completa e prova de não sobreposição; rotinas existentes preservadas.",
+      "PONGs pendentes anteriores consolidados sem reenvio; testes próprios registrados por agente quando quota gratuita e estado permitirem.",
+      "Cada teste contém agent ID e timestamp; run/turn ID quando o runtime o expuser; resultado lido de volta.",
+      "Nenhum ID, capacidade full, permissão, provedor, credencial ou integração foi alterado.",
+      "Relatório final separa DOCUMENTADO, CONFIGURADO, TESTADO, VERIFICADO e BLOQUEADO por agente; nenhum agente é declarado operacional sem critérios e evidência."
+    ]
+  },
+  "restriction": "Esta ordem é para finalizar configuração dos dez agentes AIO já existentes no OpenBot, não para inventariar provedores nem redesenhar a plataforma. Orca/OpenCode é operador técnico local; cada agente deve provar seu próprio comportamento. Preservar capacidades e histórico, operar sem custos e parar diante de falta de fonte, permissão, agenda verificável ou quota gratuita.",
+  "revision_history": [
+    "v1: pedido original de fechamento da configuracao dos dez agentes AIO; execucao canal 2 falhou em 2026-12-16T20:48:15Z (par 9d33a1f2) porque a sessao executora nao tinha superficie nativa do OpenBot (openbot-cli/API indisponivel), sem executar mutacoes.",
+    "v2: retentativa controlada autorizada pelo CEO (2026-12-16) com novo spec sha append-only; OpenBot CLI/API agora acessivel (list/routine validados); execucao permanece canal 2 ORCA_LOCAL via AIO Agent Bridge e contrato original inalterado."
+  ]
+}

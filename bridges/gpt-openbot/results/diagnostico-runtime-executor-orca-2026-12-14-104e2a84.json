@@ -1,0 +1,65 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "diagnostico-runtime-executor-orca-2026-12-14",
+  "spec_path": "agents/specs/diagnostico-runtime-executor-orca-2026-12-14.json",
+  "spec_sha": "104e2a847a7dfc69775e330f76d477f7af7616fe",
+  "delivery_id": "polling-gpt-spec-watch-2026-12-15T01:07:00Z",
+  "status": "rejected_needs_approval",
+  "summary": "Spec destinada exclusivamente ao executor local do Orca e proibida para OpenBot/AG-21: nao executada. Evidencia: clone do Orca 5 commits atras de origin/main (HEAD b4044d9; FETCH_HEAD 2026-12-15T01:11Z sem pull) e nenhum commit de result do Orca desde a implantacao; spec pendente desde 2026-12-14T19:53Z. CEO decide: executar no Orca ou reescopar para gpt-spec-watch.",
+  "evidence": {
+    "motivo_da_nao_execucao": "A spec declara executor_target 'Orca local - Bridge executor' e proibe executar/delegar via OpenBot/AG-21 (campo restriction). Sem approved_by_ceo e sem autorizacao para reescopo, o produtor de polling apenas registra o retorno.",
+    "produtor_polling": {
+      "rotina": "gpt-spec-watch",
+      "routine_id": "1d54842a-6054-4596-b871-719a46eeab32",
+      "estado": "active=1",
+      "agenda_efetiva": "interval 3 minutos",
+      "timezone": "America/Campo_Grande",
+      "proxima_execucao": "2026-12-15T01:13:00Z",
+      "ultima_execucao_sucesso": "2026-12-15T01:04:00Z",
+      "observacao_overlap": "run de 2026-12-15T01:10Z cancelado com 'Skipped: the last run had not finished' (execucoes passam de 3 min).",
+      "clone_local": "C:/Users/WFJA/OpenBot/gpt-openbot-bridge",
+      "clone_estado": "main == origin/main em f6f4c6a (2026-12-14T00:42:23Z)"
+    },
+    "executor_orca": {
+      "clone_local": "C:/Users/WFJA/orca/projects/gpt-openbot-bridge",
+      "branch": "main",
+      "head": "b4044d9e90d99d1e20cb9e6a1fb09b66c5042f51",
+      "head_data": "2026-12-14T20:08:06-04:00",
+      "arvore": "limpa (sem alteracoes)",
+      "atras_de_origin_main": 5,
+      "commits_atrasados": [
+        "f6f4c6a",
+        "5d536f1",
+        "cbbabe1",
+        "81c4078",
+        "1de8a28"
+      ],
+      "fetch_head_mtime": "2026-12-14T21:11:16-04:00",
+      "leitura": "Houve fetch as 2026-12-15T01:11Z sem pull/avanco de HEAD: atividade observada, progresso nao verificado."
+    },
+    "evidencia_de_processamento": {
+      "status_md_tem_linha_para_spec": false,
+      "spec_commit": "2026-12-14T19:53:30Z",
+      "tempo_pendente_aproximado": "~5h na hora deste run",
+      "commits_de_result_do_orca": "nenhum no historico de results/",
+      "commits_de_result_apos_implantacao_046894a": "todos por aio.io (produtor OpenBot), ex.: 81c4078, f6f4c6a",
+      "conclusao": "Nao ha evidencia observavel de que o executor Orca tenha executado qualquer spec desde a implantacao (commit 046894a, 2026-12-14T11:48Z)."
+    },
+    "conflitos_documentais": [
+      "orca-executor.md: spec read-only e executada na hora pelo Orca; o watcher horario 7434cffc foi substituido.",
+      "orca-commander.md: descreve 7434cffc como automacao horaria ativa e afirma que gpt-spec-watch e o unico executor/produtor de results.",
+      "return-contract.md: tabela de canais diz que o polling e o unico produtor que escreve no repo.",
+      "Nao editado nenhum documento por restricao da spec."
+    ],
+    "fora_do_escopo_desta_execucao": [
+      "Itens 4-6 da spec (leitura de SQLite em mode=ro, comparacao banco da UI x banco da rotina, readback do roster AG-05/AG-06 por ambiente, matriz de reconciliacao): nao executados por vedacao de executor.",
+      "Restricao somente-leitura foi respeitada em todas as verificacoes feitas."
+    ]
+  },
+  "artifacts": [
+    "results/diagnostico-runtime-executor-orca-2026-12-14-104e2a84.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-15T01:07:00Z",
+  "finished_at": "2026-12-15T01:12:03Z"
+}

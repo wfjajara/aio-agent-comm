@@ -1,0 +1,10 @@
+{
+  "schema": "gpt-openbot-bridge/claim@1",
+  "spec_path": "agents/specs/openbot-finalizar-configuracao-dez-agentes-aio-2026-12-16.json",
+  "spec_sha": "9d33a1f273d43678ee53177addf83c5585931db6",
+  "spec_sha8": "9d33a1f2",
+  "producer": "gpt-spec-watch",
+  "status": "claimed",
+  "claimed_at": "2026-12-16T20:18:43.833Z",
+  "updated_at": "2026-12-16T20:18:43.833Z"
+}

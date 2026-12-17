@@ -1,0 +1,171 @@
+{
+  "id": "aio-openbot-healthcheck-2026-12-16",
+  "title": "AIO OpenBot Healthcheck — diagnóstico consolidado da CLI e roster",
+  "created_at": "2026-12-16",
+  "approved_by_ceo": true,
+  "approval_scope": "Construir e executar protótipo de diagnóstico local no ambiente Orca/OpenCode, com auditoria somente leitura e testes sintéticos de comunicação controlados.",
+  "execution_target": "ORCA_LOCAL",
+  "executor": "Orca / OpenCode",
+  "project": "AIO Digital Office",
+  "front": "Agent Ecosystem & Multiplatform Operations",
+  "priority": "URGENTE",
+  "objective": "Substituir auditorias fragmentadas por um único comando local que valide CLI, Local Scripts, roster de dez agentes, configuração, comunicação nativa e fluxo gpt-spec-hook/gpt-spec-watch, produzindo relatório consolidado.",
+  "context": {
+    "canonical_roster": [
+      {
+        "code": "AG-01",
+        "id": "agent-0512d340-7f34-41af-9b5b-eaad34e7a7f8"
+      },
+      {
+        "code": "AG-02",
+        "id": "agent-9391058a-1def-4677-b21d-4120cc3d40cb"
+      },
+      {
+        "code": "AG-04",
+        "id": "agent-e6fbad16-922b-4efa-b4be-99aae729da6a"
+      },
+      {
+        "code": "AG-05",
+        "id": "agent-73949c74-6b9c-4ff1-9ffb-573d6fe0b800"
+      },
+      {
+        "code": "AG-06",
+        "id": "agent-397103c7-9a6e-480e-aaeb-a6b9a3dffb5f"
+      },
+      {
+        "code": "AG-08",
+        "id": "agent-ddc7b0dc-404d-4dcb-8047-acf713bc4197"
+      },
+      {
+        "code": "AG-09",
+        "id": "agent-7ed10491-1c88-4c9b-a6a4-16656e52ff80"
+      },
+      {
+        "code": "AG-17",
+        "id": "agent-ebe72e02-d02a-42ac-b3c9-96407ab58726"
+      },
+      {
+        "code": "AG-21",
+        "id": "agent-86cc7020-dba8-4ef1-9dbc-63a094555756"
+      },
+      {
+        "code": "AG-ORCH",
+        "id": "agent-421b6021-27cc-4b3d-a239-90a6e24c182a"
+      }
+    ],
+    "known_facts": [
+      "CEO confirmou Local Scripts habilitado manualmente nos dez agentes.",
+      "CLI list --json foi executada com exit 0 e listou 14 agentes, incluindo AG-21.",
+      "gpt-spec-hook ACKa webhook; gpt-spec-watch é o consumidor/polling que deve produzir resultados.",
+      "HTTP 202 comprova aceitação do webhook, não processamento pelo agente.",
+      "AG-04 já respondeu a um ping controlado; não repetir.",
+      "Há specs anteriores de Fase 2B e diagnóstico do watcher sem claim/resultado; verificar antes de qualquer novo ping."
+    ]
+  },
+  "deliverables": [
+    "Um comando único de execução (PowerShell) para o healthcheck.",
+    "Implementação versionada no repositório correto, com testes unitários/sintéticos.",
+    "Relatório JSON e Markdown com timestamp UTC, versão CLI/OpenBot, IDs, evidências e classificação.",
+    "Matriz consolidada dos dez agentes.",
+    "Diagnóstico explícito do gargalo entre webhook, watcher, dispatch, resposta e escrita do resultado.",
+    "Instruções de execução local e recuperação."
+  ],
+  "requirements": [
+    "Inspecionar primeiro o código, CLI instalada e documentação real; não presumir endpoints ou flags.",
+    "Usar somente comandos/API confirmados por código/documentação local.",
+    "Verificar CLI, versão, autenticação sem expor credenciais, listagem e comparação dos dez IDs canônicos.",
+    "Validar Local Scripts pela evidência disponível; distinguir confirmação do CEO de readback técnico atual.",
+    "Inventariar provider/modelo, reasoning, access, permissions, MCPs, skills, rotinas e backups.",
+    "Auditar hook, watcher, fila, cursor, histórico, claims, STATUS e resultados.",
+    "Classificar separadamente CREATED, SENT, RECEIVED, ACKED, QUEUED, PROCESSING, REPLIED, RESULT_WRITTEN e VERIFIED.",
+    "Implementar timeout, retry limitado, correlação de IDs, deduplicação e saída não zero quando houver falha.",
+    "Não usar polling curto como substituto de mecanismo de evento funcional.",
+    "Gerar resultados com spec SHA, commit SHA, request ID, agente, timestamps UTC, evidências e limitações.",
+    "Revisão independente do AG-17; AG-21 não pode revisar a própria execução.",
+    "Evitar repetir testes/pings anteriores: consultar claims, mensagens, logs e resultados; excluir AG-04 da nova rodada."
+  ],
+  "communication_test_policy": {
+    "mode": "controlled_synthetic",
+    "send_only_after": "Auditar evidências existentes e confirmar ausência de ping/reply recente para o mesmo agente e finalidade.",
+    "targets": [
+      "AG-01",
+      "AG-02",
+      "AG-05",
+      "AG-06",
+      "AG-08",
+      "AG-09",
+      "AG-17",
+      "AG-ORCH"
+    ],
+    "skip": [
+      "AG-04"
+    ],
+    "max_messages_per_agent": 1,
+    "expects_reply": true,
+    "record": [
+      "message_id",
+      "delivery_id",
+      "ack_status",
+      "reply_id",
+      "raw_reply",
+      "timestamp_utc"
+    ],
+    "no_retries_without_readback": true
+  },
+  "safety": {
+    "read_only_configuration": true,
+    "allowed_side_effects": [
+      "Criar arquivos do protótipo e testes no repositório de engenharia",
+      "Executar verificações locais não destrutivas",
+      "Enviar no máximo um ping sintético por agente elegível após deduplicação"
+    ],
+    "prohibited": [
+      "Não alterar Local Scripts, agentes, perfis, permissões, access=full, Computer Use, modelos, MCPs, credenciais, secrets, hooks, watchers ou rotinas.",
+      "Não instalar serviços, criar tarefas agendadas ou automações em background.",
+      "Não realizar deploy, merge, push para runtime local ou publicação de produção sem novo gate específico.",
+      "Não exibir tokens, secrets, cookies ou dados sensíveis em logs/relatórios."
+    ],
+    "preserve_existing_state": true
+  },
+  "acceptance_criteria": [
+    "Protótipo executável no ambiente local real.",
+    "Um único comando produz inventário consolidado e código de saída coerente.",
+    "Os dez IDs canônicos são comparados sem confundir presença na lista com disponibilidade funcional.",
+    "Cada agente tem estado separado de configuração e teste de comunicação.",
+    "Watcher e hook são diagnosticados com evidência do estado real, não inferência de HTTP 202.",
+    "AG-17 revisa o relatório e registra ressalvas.",
+    "Nenhuma configuração operacional foi alterada.",
+    "Readback do código e dos relatórios confirma integridade."
+  ],
+  "reporting": {
+    "statuses": [
+      "PASS",
+      "FAIL",
+      "PARTIAL",
+      "NOT_VERIFIED",
+      "BLOCKED"
+    ],
+    "files": [
+      "reports/openbot-healthcheck-YYYY-MM-DD.json",
+      "reports/openbot-healthcheck-YYYY-MM-DD.md"
+    ],
+    "final_summary_fields": [
+      "STATUS",
+      "EVIDÊNCIA",
+      "FALHAS",
+      "AÇÃO IMEDIATA",
+      "RESPONSÁVEL",
+      "CRITÉRIO DE CONCLUSÃO",
+      "DEPENDÊNCIAS"
+    ]
+  },
+  "escalation": "Se o acesso ao runtime OpenBot não estiver disponível a partir do ambiente Orca/OpenCode, não simular resultados. Entregar a prova do limite, identificar o canal local necessário e preparar um único comando/script para execução no PC do CEO.",
+  "final_instruction": "Começar imediatamente pelo reconhecimento e implementação do protótipo. Não parar para pedir microaprovações dentro do escopo acima. Parar e reportar antes de qualquer ação proibida ou que exija autorização adicional.",
+  "version": 2,
+  "status": "requested",
+  "revision_history": [
+    "v1: diagnostico somente-leitura executado pelo AG-21 via gpt-spec-watch (par 53db11e3, done em 2026-12-16T00:23:29Z); prototipo Orca/OpenCode e revisao AG-17 pendentes nesse resultado.",
+    "v2: execucao ORCA_LOCAL ordenada pelo CEO em 2026-12-15 — construir prototipo local, relatorio consolidado dos dez agentes e solicitar revisao independente do AG-17, sem repetir pings (Fase 2B 80e0616f ja enviou 1 ping aos 8 alvos elegiveis em 2026-12-16T00:18Z; AG-04 respondeu em 2026-12-15)."
+  ],
+  "purpose": "Construir e executar um healthcheck local consolidado para validar a CLI OpenBot, Local Scripts, roster de dez agentes, configuração, comunicação nativa e fluxo hook/watcher, reduzindo auditorias manuais fragmentadas."
+}

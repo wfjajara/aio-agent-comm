@@ -1,0 +1,20 @@
+{
+  "id": "roster-openbot-inventory-2026-12-13",
+  "version": 1,
+  "created_at": "2026-12-13T20:30:00Z",
+  "status": "requested",
+  "purpose": "Obter inventario read-only e atualizado das instancias de agentes existentes no OpenBot para continuar a configuracao do roster sem duplicar agentes nem inventar identidades.",
+  "request": {
+    "title": "Inventario atual do roster de agentes OpenBot",
+    "questions": [
+      "Liste todos os agentes/instancias atualmente existentes no OpenBot, com agent ID ou identificador nativo, nome, funcao/mandato, versao/modelo se visivel e estado atual (ativo, pausado, rascunho, desabilitado ou desconhecido).",
+      "Identifique explicitamente quais dos oito agentes previamente registrados/validados estao presentes, usando os IDs e nomes reais observados; nao presuma que a lista historica corresponda ao estado atual.",
+      "Para cada agente, informe somente metadados de skills, ferramentas e escopos/permissoes configurados. Nunca leia, revele ou copie tokens, secrets, credenciais, valores de variaveis de ambiente ou dados privados.",
+      "Compare as instancias encontradas com o roster/mandatos institucionais que estiverem disponiveis no contexto compartilhado. Separe correspondencias confirmadas, possiveis correspondencias, lacunas e conflitos.",
+      "Indique quais agentes do roster ainda nao possuem instancia identificavel e quais registros parecem duplicados, sem recomendar renomear ou excluir nada.",
+      "Confirme o estado observado das rotinas gpt-spec-hook e gpt-spec-watch, incluindo se estao ativas ou pausadas, sem alterar suas configuracoes.",
+      "Informe limitacoes de acesso, quota, contexto ou visibilidade que impeçam confirmar qualquer item."
+    ],
+    "restriction": "READ-ONLY. Nao criar, editar, renomear, excluir, ativar, pausar ou configurar agentes, rotinas, skills, ferramentas, permissoes, workflows ou arquivos. Nao alterar outros repositorios. Nao executar tarefas externas. Nao ler nem exibir segredos. A unica escrita permitida e o retorno desta spec no contrato gpt-openbot-bridge/result@1: criar o par results/<basename>-<spec_sha8>.json e .md e acrescentar uma linha em results/STATUS.md, preservando o indice append-only. Entregar o inventario e a comparacao com evidencias observadas."
+  }
+}

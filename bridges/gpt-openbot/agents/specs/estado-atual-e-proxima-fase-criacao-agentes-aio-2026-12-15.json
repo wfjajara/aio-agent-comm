@@ -1,0 +1,54 @@
+{
+  "id": "estado-atual-e-proxima-fase-criacao-agentes-aio-2026-12-15",
+  "version": 1,
+  "created_at": "2026-12-15T20:00:00-04:00",
+  "approved_by_ceo": true,
+  "approval_source": "Autorização contínua do CEO para solicitar diretamente ao OpenBot auditorias, inventários, diagnósticos, verificações e documentação quando necessários; solicitação read-only.",
+  "purpose": "Reconciliar o estado real do programa de criação e evolução dos dez agentes AIO e indicar a próxima fase, sem repetir auditorias já solicitadas.",
+  "execution_target": "OPENBOT_DIRECT",
+  "mode": "read_only",
+  "scope": {
+    "agents": [
+      "AG-01",
+      "AG-02",
+      "AG-04",
+      "AG-05",
+      "AG-06",
+      "AG-08",
+      "AG-09",
+      "AG-17",
+      "AG-21",
+      "AG-ORCH"
+    ],
+    "existing_requests": [
+      "agents/specs/execucao-direta-openbot-auditoria-funcional-dez-agentes-2026-12-15.json",
+      "agents/specs/distribuir-rotinas-diarias-dez-agentes-sem-sobreposicao-2026-12-15.json",
+      "agents/specs/validacao-funcional-individual-dez-agentes-aio-2026-12-15.json"
+    ],
+    "instructions": [
+      "Execute esta reconciliação diretamente pelo runtime/control plane do OpenBot. Não usar Orca local, Bridge executor, AG-21 nem executor externo.",
+      "Não repetir nem duplicar as auditorias funcionais ou o trabalho de schedules já solicitado. Consulte seus estados e resultados reais e informe o que permanece pendente.",
+      "Leia o histórico canônico das fases 1, 2 e 2b, os resultados disponíveis, roster, perfis, mandatos, Skills, MCPs, rotinas e handoff/ACK.",
+      "Confirme a fase efetivamente concluída e a fase atual com evidências e timestamps. Separe implementação de teste funcional e verificação independente.",
+      "Identifique a próxima fase lógica da criação/evolução dos agentes, seus pré-requisitos, entregáveis, critérios de aceite, dependências e riscos. Não invente uma fase que não esteja sustentada pelos artefatos canônicos.",
+      "Informe se a Fase 2 pode ser encerrada ou quais gates ainda faltam; identifique exatamente quais testes próprios, handoffs, revisões e rotinas diárias ainda estão pendentes.",
+      "Confirme a situação individual de AG-05 e AG-06 após criação; hierarquia entre eles permanece A DEFINIR, não decida por conta própria.",
+      "Mantenha AG-21 exclusivamente GitHub Integration & Communication Agent.",
+      "Faça readback do estado antes e depois; não altere absolutamente nenhuma configuração."
+    ]
+  },
+  "constraints": [
+    "READ ONLY: nenhuma mudança de agente, perfil, mandato, modelo, provedor, permissão, access=full, Computer Use, Skills, MCP, credencial, rotina, watcher, hook, executor ou configuração.",
+    "Não criar, editar, ativar, desativar, instalar, atribuir, remover, agendar, pausar ou reprogramar nada.",
+    "Não declarar agente operacional sem testes funcionais próprios e evidências.",
+    "Não duplicar solicitações anteriores nem executar via Orca."
+  ],
+  "output": {
+    "files": [
+      "results/estado-atual-e-proxima-fase-criacao-agentes-aio-2026-12-15-<shortsha>.json",
+      "results/estado-atual-e-proxima-fase-criacao-agentes-aio-2026-12-15-<shortsha>.md"
+    ],
+    "append_status": true,
+    "include": "fase atual; histórico de gates; estado por agente; estado das solicitações pendentes; evidências; bloqueios; próxima fase recomendada; pré-requisitos; critérios de aceite; mudanças realizadas (deve ser nenhuma)."
+  }
+}

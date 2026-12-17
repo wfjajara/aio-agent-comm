@@ -1,0 +1,10 @@
+{
+  "schema": "gpt-openbot-bridge/claim@1",
+  "spec_path": "agents/specs/exemplo.json",
+  "spec_sha": "6446505086c5664e704f3e53c769bfa61336f8d8",
+  "spec_sha8": "64465050",
+  "producer": "gpt-spec-watch",
+  "status": "claimed",
+  "claimed_at": "2026-12-16T19:52:48.148Z",
+  "updated_at": "2026-12-16T19:52:48.148Z"
+}

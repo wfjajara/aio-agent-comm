@@ -1,0 +1,10 @@
+{
+  "schema": "gpt-openbot-bridge/claim@1",
+  "spec_path": "agents/specs/aio-openbot-healthcheck-2026-12-16.json",
+  "spec_sha": "2b0cd5ff12f61805fd59bef7ab33902daee092a3",
+  "spec_sha8": "2b0cd5ff",
+  "producer": "orca-opencode",
+  "status": "done",
+  "claimed_at": "2026-12-16T00:59:27.242Z",
+  "updated_at": "2026-12-16T01:07:15.284Z"
+}

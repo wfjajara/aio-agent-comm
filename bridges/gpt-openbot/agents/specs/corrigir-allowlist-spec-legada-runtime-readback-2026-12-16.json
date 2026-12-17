@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "status": "requested",
+  "id": "corrigir-allowlist-spec-legada-runtime-readback-2026-12-16",
+  "created_at": "2026-12-16",
+  "purpose": "Ajustar o allowlist do guard de specs para preservar a spec histórica runtime-readback sem enfraquecer a validação de specs novas.",
+  "project": "AIO Digital Office",
+  "front": "Agent Ecosystem & Multiplatform Operations",
+  "priority": "IMPORTANTE",
+  "execution_target": "ORCA_LOCAL",
+  "executor": "Orca / OpenCode",
+  "approved_by_ceo": true,
+  "approval_scope": "Continuação da autorização explícita do CEO para corrigir a falha CI dentro do repositório. Escopo estrito: adicionar allowlist explícito para gaps históricos de uma spec já executada. Não autoriza qualquer alteração no runtime OpenBot ou em configurações externas.",
+  "context": {
+    "repository": "wfjajara/gpt-openbot-bridge",
+    "previous_task": "agents/specs/corrigir-ci-spec-legada-healthcheck-2026-12-16.json",
+    "previous_task_commit": "578491bbc867cd4baa5cd18b6dadf5fb41e5d48f",
+    "metadata_commit": "f84186d660ea03a81762edc2f2f5c1b61c78bd11",
+    "failing_workflow": "https://github.com/wfjajara/gpt-openbot-bridge/actions/runs/49710664620",
+    "root_cause_evidence": "scripts/verify.mjs contém legacySpecGaps; a spec aio-openbot-healthcheck-runtime-readback-2026-12-16.json está ausente desse allowlist. CI falha exclusivamente nos campos status, version e purpose dessa spec legada. Os 55 testes unitários passam.",
+    "target_file": "agents/specs/aio-openbot-healthcheck-runtime-readback-2026-12-16.json",
+    "guard_file": "scripts/verify.mjs"
+  },
+  "task": "No objeto legacySpecGaps de scripts/verify.mjs, adicione somente a entrada da spec aio-openbot-healthcheck-runtime-readback-2026-12-16.json com os gaps históricos exatos [\"status\", \"version\", \"purpose\"]. Não edite a spec legada, não adicione outros gaps e não altere a lógica geral do guard. Confirme que novas specs ainda falham se omitirem status, id, version, purpose ou created_at. Acrescente teste de regressão se a arquitetura de testes existente permitir sem grande refatoração; caso contrário, execute verify e documente o teste negativo por fixture isolada. Rode npm test e node scripts/verify.mjs.",
+  "constraints": [
+    "Alteração estrita somente em scripts/verify.mjs e testes diretamente necessários.",
+    "Preservar byte a byte a spec legada e todos os resultados/claims.",
+    "Não afrouxar validação geral de specs novas.",
+    "Não alterar workflows, runtime, agentes, credenciais, secrets, endpoints, webhooks, watchers, rotinas, permissões ou integrações.",
+    "Não enviar mensagens/pings a agentes OpenBot.",
+    "Não fazer deploy nem publicar fora do repositório.",
+    "Relatar se teste negativo para spec nova inválida foi comprovado."
+  ],
+  "deliverables": [
+    "Commit mínimo com allowlist explícito.",
+    "Resultados de npm test e node scripts/verify.mjs.",
+    "Relatório JSON e Markdown.",
+    "Linha append-only em results/STATUS.md.",
+    "Claim done/failed e readback dos artefatos."
+  ],
+  "acceptance_criteria": [
+    "CI deixa de falhar nos três campos legados dessa spec.",
+    "Novas specs continuam exigindo todos os metadados obrigatórios.",
+    "55+ testes passam.",
+    "node scripts/verify.mjs retorna ALL OK.",
+    "GitHub Actions Test success no commit final.",
+    "Spec histórica permanece inalterada."
+  ],
+  "reporting": {
+    "statuses": [
+      "done",
+      "failed",
+      "blocked"
+    ],
+    "files": [
+      "results/corrigir-allowlist-spec-legada-runtime-readback-2026-12-16-<sha8>.json",
+      "results/corrigir-allowlist-spec-legada-runtime-readback-2026-12-16-<sha8>.md"
+    ]
+  },
+  "final_instruction": "Executar esta alteração mínima agora pelo Orca/OpenCode. Não aguardar nova aprovação dentro deste escopo e não fazer alterações além das expressamente autorizadas."
+}

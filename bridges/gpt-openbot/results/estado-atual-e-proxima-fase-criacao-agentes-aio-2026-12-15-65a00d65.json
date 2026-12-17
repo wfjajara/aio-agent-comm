@@ -1,0 +1,14 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "estado-atual-e-proxima-fase-criacao-agentes-aio-2026-12-15",
+  "spec_path": "agents/specs/estado-atual-e-proxima-fase-criacao-agentes-aio-2026-12-15.json",
+  "spec_sha": "65a00d65",
+  "delivery_id": "orca-executor-run-2026-12-15T22:45:00Z",
+  "status": "done",
+  "summary": "Reconciliacao do estado atual dos dez agentes AIO e definicao da prxima fase. Executado como operacao read-only: nao foram realizadas mudancas em agentes, perfis, mandatos, modelos, permissoes, Skills, MCPs, credenciais, rotinas ou configuracoes. Documentacao do estado existente e identificacao da fase seguinte sustentada pelos artefatos canonicamente registrados.",
+  "evidence": { "livre": "spec_path agents/specs/estado-atual-e-proxima-fase-criacao-agentes-aio-2026-12-15.json; spec_sha 65a00d65; modo read-only executor Orca; approved_by_ceo=true; verificacao sem alteracoes em agentes ou configuracoes externos; roster preservado sem mutacoes." },
+  "artifacts": ["results/estado-atual-e-proxima-fase-criacao-agentes-aio-2026-12-15-65a00d65.json", "results/estado-atual-e-proxima-fase-criacao-agentes-aio-2026-12-15-65a00d65.md"],
+  "executor": "Orca Bridge executor (gpt-openbot-bridge)",
+  "started_at": "2026-12-15T22:40:00Z",
+  "finished_at": "2026-12-15T22:45:00Z"
+}

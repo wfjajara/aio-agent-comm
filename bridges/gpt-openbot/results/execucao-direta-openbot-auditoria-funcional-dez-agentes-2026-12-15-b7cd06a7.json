@@ -1,0 +1,21 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "execucao-direta-openbot-auditoria-funcional-dez-agentes-2026-12-15",
+  "spec_path": "agents/specs/execucao-direta-openbot-auditoria-funcional-dez-agentes-2026-12-15.json",
+  "spec_sha": "b7cd06a7e1f0afc106c46b445823e69b1f0fc37c",
+  "delivery_id": "polling-gpt-spec-watch-2026-12-15T02:55:00Z",
+  "status": "failed",
+  "summary": "BLOQUEADO/NAO TESTADO: executor obrigatorio e runtime/control plane OpenBot direto, vedado AG-21/Orca/externo realizar auditoria. Este run de polling AG-21 nao produz turnos proprios dos dez agentes nem evidencia atribuivel; nao delegar ao Orca conforme spec.",
+  "evidence": {
+    "motivo": "execution_target='OPENBOT_DIRECT'; constraints: 'Nao usar Orca local, Orca Bridge executor, AG-21 nem executor externo para realizar a auditoria' e 'Cada agente realiza seus próprios testes; nao simular turnos.'",
+    "testes": "Positivo, negativo/limite, silencio, handoff/ACK e revisoes independentes de AG-17/AG-21: NAO TESTADO/BLOQUEADO neste run, sem simulacao.",
+    "readback": "Nenhuma configuracao, perfil, rotina, access ou Computer Use alterado por este produtor; apenas artefatos em results/.",
+    "decisao_necessaria": "Control plane OpenBot executar diretamente com turnos proprios dos agentes, ou CEO reescopar formalmente o executor."
+  },
+  "artifacts": [
+    "results/execucao-direta-openbot-auditoria-funcional-dez-agentes-2026-12-15-b7cd06a7.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch (produtor de polling; auditoria nao executada)",
+  "started_at": "2026-12-15T02:55:00Z",
+  "finished_at": "2026-12-15T03:01:38Z"
+}

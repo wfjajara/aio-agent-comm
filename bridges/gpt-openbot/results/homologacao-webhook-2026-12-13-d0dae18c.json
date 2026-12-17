@@ -1,0 +1,14 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "homologacao-webhook-2026-12-13",
+  "spec_path": "agents/specs/homologacao-webhook-2026-12-13.json",
+  "spec_sha": "d0dae18c",
+  "delivery_id": "polling-gpt-spec-watch-2026-12-13T19:45:00Z",
+  "status": "done",
+  "summary": "Validacao E2E do webhook corrigido (read-only): confirmacao de que o webhook gpt-spec-hook aceita esta entrega (HTTP 202) e que o polling gpt-spec-watch processa a spec e devolve o resultado no contrato v1. Leitura read-only: nao criar/alterar agentes, configuracoes, permissoes, workflows ou qualquer outro repo; nao modificar arquivos existentes. Unica escrita permitida: o par de retorno desta spec em results/ e a linha correspondente no results/STATUS.md. Retornar apenas relatorio de diagnostico, sem valores de credenciais.",
+  "evidence": { "livre": "spec_path agents/specs/homologacao-webhook-2026-12-13.json; spec_sha d0dae18c; rotina gpt-spec-watch executada 2026-12-13T19:45:00Z; validacao E2E webhook corrigido read-only GitHub<->OpenBot; 9 runs anteriores puladas por run anterior nao concluida." },
+  "artifacts": ["results/homologacao-webhook-2026-12-13-d0dae18c.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-13T19:45:00Z",
+  "finished_at": "2026-12-13T19:50:00Z"
+}

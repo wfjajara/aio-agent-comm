@@ -1,0 +1,62 @@
+{
+  "id": "uaa-sec-06-execucao-integral-orca-2026-12-15",
+  "version": 1,
+  "created_at": "2026-12-15T12:15:00Z",
+  "status": "requested",
+  "purpose": "Delegar ao executor Orca/OpenBot a continuidade operacional da auditoria UAA-SEC-06 do AIO Digital Office, reconciliando evidências atuais, resolvendo pendências técnicas não destrutivas e devolvendo resultados verificáveis.",
+  "request": {
+    "title": "AIO Digital Office — execução e resolução das pendências UAA-SEC-06",
+    "context": "Projeto: AIO DIGITAL OFFICE. Frente: Segurança e Riscos. Auditoria: UAA-SEC-06. O CEO solicitou expressamente o envio desta tarefa ao Orca, cujo agente receptor deve executar e resolver o que estiver dentro do escopo autorizado. Usar exclusivamente o canal já estabelecido GPT→GitHub→OpenBot/AG-21→results; não criar nova ponte, agente, repositório ou integração.",
+    "current_evidence": {
+      "repository": "wfjajara/aio-digital-office",
+      "main_head_observed": "1199457c247c0ce009ec478b48092290490f420b",
+      "main_branch_protection": "GET observado como enabled=true; required status check unit-tests; enforcement_level=non_admins. Revalidar no momento da execução.",
+      "open_pull_requests": [
+        {
+          "number": 45,
+          "title": "SEC-06: validar remediações do workflow de sincronização",
+          "url": "https://github.com/wfjajara/aio-digital-office/pull/45",
+          "scope": "workflow_dispatch somente; gate main; checkout sem persistência de credenciais; segredos limitados às etapas necessárias; sem artifacts de docs/sources; publicação apenas após sync bem-sucedida."
+        },
+        {
+          "number": 48,
+          "title": "SEC-06: harden Dropbox report upload boundaries",
+          "url": "https://github.com/wfjajara/aio-digital-office/pull/48",
+          "scope": "allowlist de origem/destino; containment; rejeição traversal/symlink; WriteMode add; sem upload externo."
+        },
+        {
+          "number": 49,
+          "title": "SEC-06: prepare sanitized public documentation extracts",
+          "url": "https://github.com/wfjajara/aio-digital-office/pull/49",
+          "scope": "proposta de remoção de 25 candidatos documentais da árvore da branch e extrato sanitizado; não elimina blobs históricos, main, forks ou caches."
+        }
+      ],
+      "dependabot": "Snapshot anterior em 2026-12-14: 30 alertas (22 High, 8 Medium). Tentativa de análise individual anterior terminou com HTTP 403 e status failed. Não assumir que a contagem ou estado permanece igual.",
+      "known_risk": "F-SEC-PUB-06: possível exposição documental histórica na árvore pública. A remoção em uma branch/PR não elimina conteúdo dos commits históricos."
+    },
+    "tasks": [
+      "1. Fazer reconciliação read-only do estado atual: branch main/HEAD e proteção, PRs #45/#48/#49, diffs completos, revisões, checks/Actions, conflitos, commits e estado das branches. Identificar exatamente o que mudou desde as evidências anteriores.",
+      "2. Para PR #45, validar os controles de segurança no diff e executar/verificar os testes seguros disponíveis. Corrigir falhas diretamente na branch da PR se necessário, com commits rastreáveis; não acionar sincronização externa, publicação, promoção de candidates ou workflows de produção.",
+      "3. Para PR #48, validar allowlist, path containment, traversal, symlink, destino, WriteMode add e testes. Corrigir falhas na branch da PR se necessário. Não realizar upload para Dropbox.",
+      "4. Para PR #49 e F-SEC-PUB-06, inventariar os 25 candidatos documentais e os arquivos/diffs envolvidos, verificar conteúdo e risco sem reproduzir segredos/dados pessoais no relatório, executar scanners seguros disponíveis e validar o extrato sanitizado. Não apagar dados da main, não reescrever histórico Git, não purgar forks/caches, não alterar visibilidade do repositório. Se houver risco real que exija uma dessas ações, preparar recomendação e pedir decisão específica ao CEO.",
+      "5. Dependabot: repetir a tentativa de leitura individual usando somente endpoints GET e documentar endpoint, permissões disponíveis, HTTP status e limitações. Não repetir cegamente a tentativa anterior. Se 403 persistir, identificar a permissão/escopo ausente sem acessar tokens ou secrets. Inventariar os alertas que forem acessíveis; não inventar contagens.",
+      "6. Revalidar Secret Scanning, Push Protection, Dependabot Alerts, Dependabot Security Updates e branch protection com evidências atuais.",
+      "7. Consolidar um plano de fechamento da UAA-SEC-06, com pendências por severidade, responsável sugerido, dependências, critérios objetivos de conclusão e evidências."
+    ],
+    "authorization": {
+      "allowed": "Leitura e auditoria; execução de testes não destrutivos; scanners sem custo; correções técnicas reversíveis nas branches já existentes das PRs #45/#48/#49; commits/push somente nessas branches; atualização documental de evidências no próprio canal de retorno. Preservar capacidade/permissão full dos agentes; não alterar configurações/permissões de agentes.",
+      "prohibited_without_new_specific_ceo_approval": "Merge de qualquer PR; alteração da main; exclusão de arquivos/dados da main; reescrita de histórico Git; force-push; remoção/purga de blobs em histórico, forks ou caches; mudança de visibilidade; rotação/alteração/criação/leitura de secrets ou tokens; alteração de permissões/branch protection; uploads/sincronizações externas Dropbox; publicação/deploy; gastos/serviços pagos; qualquer ação irreversível.",
+      "safety": "Não imprimir, copiar ou incluir em logs/relatórios secrets, tokens, credenciais, conteúdo .env ou dados pessoais. Minimizar evidências sensíveis. Não considerar um PR pronto para merge apenas porque os testes passaram."
+    },
+    "deliverables": [
+      "Relatório de execução com timestamp UTC, agente executor, branch/HEAD, comandos/endpoints utilizados e evidências.",
+      "Matriz por PR (#45/#48/#49): diff revisado, testes executados, resultado, falhas, commits adicionais (se houver), riscos residuais e estado final.",
+      "Relatório F-SEC-PUB-06 com inventário, avaliação da exposição atual/histórica, scanners e decisões ainda necessárias, sem divulgar conteúdo sensível.",
+      "Relatório Dependabot com contagem atual confirmada, detalhe por alerta acessível, status HTTP e limitações; inacessíveis marcados NÃO VERIFICADO.",
+      "Estado atual dos controles de segurança e plano final de fechamento UAA-SEC-06.",
+      "Retorno obrigatório em par JSON+Markdown em results/ e nova linha append-only em results/STATUS.md conforme docs/operations/return-contract.md, incluindo spec_path e spec_sha completos."
+    ],
+    "completion_criteria": "Não declarar UAA-SEC-06 concluída enquanto houver achados sem tratamento, itens inacessíveis ou decisões do CEO pendentes. Separar claramente PROPOSTO, IMPLEMENTADO, TESTADO, VERIFICADO e SINCRONIZADO. Se houver bloqueio do executor ou falta de permissão, registrar exatamente o bloqueio e continuar as tarefas independentes.",
+    "restrictions": "Não criar novo agente ou canal. Não editar a main nem fazer merge. Não executar ações listadas como proibidas. Não afirmar sucesso sem evidência. Não alterar nem sobrescrever arquivos de retorno anteriores; STATUS.md é append-only."
+  }
+}

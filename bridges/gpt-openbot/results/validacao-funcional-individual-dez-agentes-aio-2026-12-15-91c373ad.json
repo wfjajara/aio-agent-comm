@@ -1,0 +1,30 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "validacao-funcional-individual-dez-agentes-aio-2026-12-15",
+  "spec_path": "agents/specs/validacao-funcional-individual-dez-agentes-aio-2026-12-15.json",
+  "spec_sha": "91c373ade68494a790fe397ff641ce8f7b635061",
+  "delivery_id": "polling-gpt-spec-watch-2026-12-15T02:55:00Z",
+  "status": "failed",
+  "summary": "BLOQUEADO/NAO EXECUTADO por AG-21/gpt-spec-watch: spec destina execucao ao Orca Bridge executor e veda AG-21 executar/substituir testes. Superada quanto ao destino pela spec execucao-direta-openbot (b7cd06a7). Nenhum agente declarado operacional; nenhuma configuracao alterada.",
+  "evidence": {
+    "motivo": "executor_target='Orca Bridge executor (gpt-openbot-bridge), execucao read-only imediata. AG-21/gpt-spec-watch nao deve executar nem substituir os testes dos agentes; pode apenas confirmar recebimento'. approved_by_ceo=true, mas executor compativel nao e este produtor de polling.",
+    "supersede": "agents/specs/execucao-direta-openbot-auditoria-funcional-dez-agentes-2026-12-15.json declara supersedes esta spec quanto ao destino de execucao.",
+    "testes": "Positivo, negativo/limite, silencio, handoff/ACK e revisao independente: NAO TESTADO/BLOQUEADO neste run; nao simulados em nome dos agentes.",
+    "executor_orca_readonly_git": {
+      "clone": "C:/Users/WFJA/orca/projects/gpt-openbot-bridge",
+      "branch": "main",
+      "head": "3906f5376b6ed5a8601e5fff09ee2f1a0dccdaf3",
+      "arvore": "limpa",
+      "leitura": "HEAD anterior as specs de 2026-12-15; nenhum pull/reset/checkout feito por AG-21."
+    },
+    "fora_do_escopo": [
+      "Readback completo dos dez agentes, turnos proprios, inspecao Orca detalhada e matriz funcional: nao executados por vedacao de executor."
+    ]
+  },
+  "artifacts": [
+    "results/validacao-funcional-individual-dez-agentes-aio-2026-12-15-91c373ad.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch (produtor de polling; auditoria nao executada)",
+  "started_at": "2026-12-15T02:55:00Z",
+  "finished_at": "2026-12-15T03:01:38Z"
+}

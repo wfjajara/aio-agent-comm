@@ -1,0 +1,80 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "diagnostico-execucao-gpt-spec-watch-e-fase2b-2026-12-16",
+  "spec_path": "agents/specs/diagnostico-execucao-gpt-spec-watch-e-fase2b-2026-12-16.json",
+  "spec_sha": "8945095675ef00decf90e92ba619e6219cd13822",
+  "delivery_id": "polling-2026-12-16T00:19:52Z",
+  "status": "done",
+  "summary": "Diagnóstico somente-leitura: a spec Fase 2B foi publicada em origin/main em 2026-12-16T00:02:59Z (commit 80e0616f), DEPOIS do início deste run (00:01:05Z) e nenhum run do watcher a detectou antes deste: ticks 00:04Z-00:19Z foram skipped (6) por missedPolicy=skip enquanto este run longo não terminava. Esta execução detectou, reivindicou (claim 7e3fa91) e executou a Fase 2B (8 pings queued); conclusão aguarda respostas PONG. Readback confirma o estado de 2026-12-14: gpt-spec-watch active=true, intervalo 3 min, executor AG-21; alvo 60s segue não aplicado. Nenhuma mutação de configuração feita.",
+  "evidence": {
+    "fase2b_spec_state": {
+      "spec_path": "agents/specs/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16.json",
+      "spec_sha": "80e0616fd16774521faf0d8986b4e6f2891c6f79",
+      "spec_sha8": "80e0616f",
+      "published_at_utc": "2026-12-16T00:02:59Z",
+      "published_commit": "80e0616 feat(openbot): validate native multi-agent turns for roster",
+      "status_line_before_this_run": "absent (par pendente; nenhum claim anterior no ledger; nenhum result Fase 2B em results/ antes deste run)",
+      "detected_by_watcher": "yes — neste run (gpt-spec-watch agendado 2026-12-16T00:01:00Z, iniciado 00:01:05Z), via git fetch/pull para origin/main=53db11e e comparação (spec_path, spec_sha8) contra results/STATUS.md",
+      "state_received": "pending at run start (sem linha no STATUS, sem claim prévio); claim criado neste run: results/claims/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json, commit 7e3fa91",
+      "task_started_by_ag21": "yes — neste run: claim ok, list_agents confirmou 8/8 ready, 8 pings enviados via openbot.send_message (message IDs em results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json)",
+      "task_completed": "partial — envio concluído (8/8 queued); respostas PONG pendentes em turnos posteriores; matriz final PASS/PARTIAL/FAIL e revisão AG-17 ainda pendentes. Não declarar concluída."
+    },
+    "stage_separation": {
+      "webhook_event_received": "not_evidenced — nenhuma superfície de log de delivery de webhook acessível pelas ferramentas OpenBot disponíveis neste run; canal usado foi polling (gpt-spec-watch). Não afirmo recebimento nem ausência sem evidência direta.",
+      "spec_detected": "yes — neste run (polling 2026-12-16T00:01:00Z), após fetch incluir commits 15845c8/80e0616/8945095/1218dab/53db11e",
+      "task_started_by_ag21": "yes — claim 7e3fa91 + 8 envios queued neste run",
+      "task_completed": "no/partial — aguarda respostas PONG dos 8 alvos"
+    },
+    "routine_readback": {
+      "tool": "openbot.list_routines (routineId 1d54842a-6054-4596-b871-719a46eeab32)",
+      "read_at_utc": "2026-12-16T00:19:52Z",
+      "name": "gpt-spec-watch",
+      "active": true,
+      "executor_agent_id": "agent-86cc7020-dba8-4ef1-9dbc-63a094555756 (AG-21)",
+      "trigger": "interval 3 minutes, anchorAt 2026-12-01T00:58:00Z",
+      "nextRunAt": "2026-12-16T00:22:00Z",
+      "missedPolicy": "skip",
+      "limitPolicy": "wait",
+      "timezone": "America/Campo_Grande",
+      "lastRun": {
+        "status": "cancelled",
+        "at": "2026-12-16T00:19:00.013Z",
+        "skipped": {"scheduledFor": "2026-12-16T00:04:00.000Z", "until": "2026-12-16T00:19:00.000Z", "count": 6},
+        "reason": "Skipped: the last run had not finished"
+      },
+      "createdAt": "2026-11-30T23:37:20.226Z",
+      "updatedAt": "2026-12-13T17:45:06.044Z"
+    },
+    "prior_result_confirmation": {
+      "file": "results/ajustar-interval-gpt-spec-watch-2026-12-14-f2215ddb.json",
+      "claimed_then": "active=1, intervalo 3 min (180s), executor AG-21; ajuste para 60s bloqueado por falta de ferramenta/UI de rotinas desde o repo git",
+      "still_current": "yes — readback 2026-12-16T00:19:52Z confirma active=true, intervalo 3 min, executor AG-21. O alvo de 60s segue NÃO aplicado (intervalo permanece 3 min)."
+    },
+    "why_no_prior_evidence": [
+      "Fase 2B publicada em origin/main às 2026-12-16T00:02:59Z, cerca de 2 minutos após o início deste run (00:01:05Z) — runs anteriores (23:49Z-23:58Z, 0 pendentes) são anteriores à publicação e corretamente nada detectaram.",
+      "Entre a publicação e a conclusão deste run, os ticks 00:04Z, 00:07Z, 00:10Z, 00:13Z, 00:16Z e 00:19Z foram skipped (count=6) porque este run ainda não havia terminado (missedPolicy=skip; lastRun.reason). Ou seja, não houve outra execução do watcher para detectar/processar a Fase 2B nesse intervalo — a ausência de evidência prévia decorre de janela sem run efetivo, não de falha de leitura da spec.",
+      "Este run leu a spec normalmente (fetch -> STATUS -> pendência por (spec_path, spec_sha8) -> claim -> execução). Polling funcional."
+    ],
+    "limitations": [
+      "Log de deliveries de webhook (agent.spec.updated) não exposto pelas ferramentas disponíveis neste run — recebimento de webhook para a Fase 2B: não evidenciado (nem afirmado nem negado).",
+      "openbot.list_routines expõe apenas o resumo do último run (status/at/skipped/reason); histórico completo de execuções, durações e erros por run não exposto nesta superfície.",
+      "Run/turn IDs dos 8 pings Fase 2B não expostos pelo runtime; evidência disponível é message ID + delivery ID por alvo.",
+      "Histórico de chats/execuções anteriores além do transcript recente e dos results em results/ não foi consultado além do necessário; conclusões limitadas às evidências diretas acima."
+    ],
+    "smallest_blocker": "Nenhum bloqueio de configuração para concluir a Fase 2B: falta apenas o retorno assíncrono (respostas PONG em turnos posteriores) e a consolidação/revisão AG-17. O gargalo estrutural identificado é a duração longa do run fazendo ticks subsequentes serem skipped (missedPolicy=skip) — se o CEO quiser detecção mais rápida, a menor ação separada e autorizada seria reduzir o intervalo (ex.: 60s) e/ou rever a missedPolicy da rotina gpt-spec-watch; esta tarefa diagnóstica NÃO alterou intervalo, estado, instrução, executor ou qualquer configuração (somente leitura + gravação do próprio result).",
+    "mutations_performed": "nenhuma mutação de configuração/estado da rotina, agentes, Skills, MCPs, permissões, workflows ou repositórios; apenas claim ledger + arquivos de resultado desta execução em results/ (caminho autorizado do contrato)",
+    "constraints_respected": [
+      "Somente leitura quanto a rotinas/configurações/agentes",
+      "Nenhuma mensagem enviada a agentes-alvo; nenhum ping repetido (AG-04 ou demais)",
+      "Validação Fase 2B não reexecutada por esta spec (os envios Fase 2B deste run pertencem à spec fase2b-...80e0616f, processada antes no mesmo polling)",
+      "HTTP 202/queued não tratado como iniciado/concluído",
+      "Nenhum segredo, token, header ou credencial incluído"
+    ]
+  },
+  "artifacts": [
+    "results/diagnostico-execucao-gpt-spec-watch-e-fase2b-2026-12-16-89450956.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-16T00:19:52Z",
+  "finished_at": "2026-12-16T00:19:52Z"
+}

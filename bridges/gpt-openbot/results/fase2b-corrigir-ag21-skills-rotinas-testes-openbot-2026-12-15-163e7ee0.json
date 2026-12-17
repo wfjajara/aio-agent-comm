@@ -1,0 +1,41 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "fase2b-corrigir-ag21-skills-rotinas-testes-openbot-2026-12-15",
+  "spec_path": "agents/specs/fase2b-corrigir-ag21-skills-rotinas-testes-openbot-2026-12-15.json",
+  "spec_sha": "163e7ee0b7ea04b3ae377d20bc68ec4793985076",
+  "delivery_id": "polling-gpt-spec-watch-2026-12-15T01:32:08Z",
+  "status": "failed",
+  "summary": "Parcial/bloqueado: 10 IDs AIO reconfirmados inalterados e mandato AG-21 ja alinhado a GitHub Integration por readback; inventario local de Skills relistado e codigos candidatos do blueprint ausentes, sem instalar/atribuir/remover Skills. Rotinas diarias e testes proprios nao executados nesta run de polling (criar/testar rotinas proibido nesta execucao); nenhum agente declarado operacional.",
+  "evidence": {
+    "method": "git fetch origin + merge --ff-only 4c40a02..163e7ee em main (sem force-push/branch); leitura de results/STATUS.md, docs/operations/return-contract.md, blueprint phase2b e spec; openbot.list_agents; openbot.list_local_skills; openbot.read_agent (proprio AG-21). Nenhuma rotina criada/alterada/testada, nenhuma Skill instalada/atribuida/removida, nenhum perfil de outro agente alterado nesta run.",
+    "ids_confirmed_before": [
+      "AG-01 agent-0512d340-7f34-41af-9b5b-eaad34e7a7f8",
+      "AG-02 agent-9391058a-1def-4677-b21d-4120cc3d40cb",
+      "AG-04 agent-e6fbad16-922b-4efa-b4be-99aae729da6a",
+      "AG-05 agent-73949c74-6b9c-4ff1-9ffb-573d6fe0b800",
+      "AG-06 agent-397103c7-9a6e-480e-aaeb-a6b9a3dffb5f",
+      "AG-08 agent-ddc7b0dc-404d-4dcb-8047-acf713bc4197",
+      "AG-09 agent-7ed10491-1c88-4c9b-a6a4-16656e52ff80",
+      "AG-17 agent-ebe72e02-d02a-42ac-b3c9-96407ab58726",
+      "AG-21 agent-86cc7020-dba8-4ef1-9dbc-63a094555756",
+      "AG-ORCH agent-421b6021-27cc-4b3d-a239-90a6e24c182a"
+    ],
+    "ag21_mandate": "ALINHADO por readback existente: descricao vigente GitHub Integration & Communication exclusivo, com marcador Fase 2 registrando conflito e nao-aplicacao da secao antiga do blueprint; texto historico do blueprint preservado no repo, sem reescrita. Nenhuma alteracao de perfil feita nesta run.",
+    "ag21_routines_preserved": "gpt-spec-watch ativa a cada 3 min (1d54842a) + AG-21 saude semanal do bridge sex 09:30, conforme readback; polling nao alterado nem duplicado.",
+    "skills_inventory": "openbot.list_local_skills relistado nesta run; grep dos codigos candidatos do blueprint (M07-SK-02, GCES-001, AIO-DO-SK-02/04, AIO-M08-SK-01/02, AIO-SEC-SK-01, AIO-UAA-SK-001, M09-SK-04, M11-SK-02, AIO-DO-SK-03, EIP) = ausentes. Skills locais genericas existentes nao foram atribuidas nesta run sem leitura integral+readback por agente; nenhuma instalada/importada/removida. Estado por agente: atribuicao adicional NAO_VERIFICADA nesta run (nao declarar NO_ADDITIONAL_SKILL_REQUIRED sem esse readback).",
+    "daily_routines": "NAO criadas. Bloqueio: instrucao desta execucao de rotina proibe criar/deletar/testar rotinas durante esta run; ademais a spec manda parar diante de conflito. Horarios America/Campo_Grande da spec preservados como pendencia, sem sobrescrever semanais/polling.",
+    "own_agent_tests": "NAO executados/verificados: positivo/negativo/silencio/handoff-ACK pelos proprios agentes exigem turnos proprios com reply correlacionado; AG-21 nao audita a si proprio e AG-17 nao audita a propria execucao. Nenhum agente declarado OPERACIONAL.",
+    "not_done": [
+      "Nenhuma rotina diaria criada/alterada",
+      "Nenhuma Skill atribuida/instalada/removida",
+      "Nenhum teste proprio/handoff executado",
+      "Nenhum modelo/permissao/MCP/credencial/workflow/outro repo alterado"
+    ]
+  },
+  "artifacts": [
+    "results/fase2b-corrigir-ag21-skills-rotinas-testes-openbot-2026-12-15-163e7ee0.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-15T01:31:00Z",
+  "finished_at": "2026-12-15T01:32:08Z"
+}

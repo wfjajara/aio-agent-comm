@@ -1,0 +1,10 @@
+{
+  "schema": "gpt-openbot-bridge/claim@1",
+  "spec_path": "agents/specs/uaa-sec-06-execucao-integral-orca-2026-12-15.json",
+  "spec_sha": "c4b8d773f762579aa0a9399dbf63a33e44739d64",
+  "spec_sha8": "c4b8d773",
+  "producer": "gpt-spec-watch",
+  "status": "done",
+  "claimed_at": "2026-12-15T12:14:59.691Z",
+  "updated_at": "2026-12-15T12:15:36.394Z"
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "gpt-openbot-bridge/claim@1",
+  "spec_path": "agents/specs/aio-openbot-healthcheck-runtime-readback-2026-12-16.json",
+  "spec_sha": "acc0be735c8d7b094a0d2616b28d6ac150b4b08a",
+  "spec_sha8": "acc0be73",
+  "producer": "gpt-spec-watch",
+  "status": "done",
+  "claimed_at": "2026-12-16T02:04:39.384Z",
+  "updated_at": "2026-12-16T02:05:56.945Z"
+}

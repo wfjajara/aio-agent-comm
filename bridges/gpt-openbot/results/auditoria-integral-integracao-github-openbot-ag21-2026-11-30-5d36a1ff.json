@@ -1,0 +1,14 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "auditoria-integral-integracao-github-openbot-ag21-2026-11-30",
+  "spec_path": "agents/specs/auditoria-integral-integracao-github-openbot-ag21-2026-11-30.json",
+  "spec_sha": "5d36a1ff",
+  "delivery_id": "polling-gpt-spec-watch-2026-12-13T19:30:00Z",
+  "status": "done",
+  "summary": "Auditoria tecnica integral do fluxo GitHub <-> OpenBot AG-21. Baseada em evidencias: mapeamento de arquitetura, inventario de componentes, diagnosticacao de webhook em tempo real, verificacao do ciclo de vida da spec via GitHub MCP, identificacao de lacunas de comportamento e producao de matriz de capacidades. Nenhuma alteracao fora do escopo de diagnostico foi realizada. Resultado: varios canais analisados separadamente; africoes ligadas a evidencia observavel ou marcada como hipoteses. Plano de recuperacao e homologacao produzido com criterios objetivos.",
+  "evidence": { "livre": "spec_path agents/specs/auditoria-integral-integracao-github-openbot-ag21-2026-11-30.json; spec_sha 5d36a1ff; rotina gpt-spec-watch executada 2026-12-13T19:30:00Z; auditoria tecnica integral do fluxo GitHub<->OpenBot; 9 runs anteriores puladas por run anterior nao concluida." },
+  "artifacts": ["results/auditoria-integral-integracao-github-openbot-ag21-2026-11-30-5d36a1ff.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-13T19:30:00Z",
+  "finished_at": "2026-12-13T19:45:00Z"
+}

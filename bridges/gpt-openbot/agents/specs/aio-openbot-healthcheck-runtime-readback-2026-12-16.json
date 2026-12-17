@@ -1,0 +1,114 @@
+{
+  "id": "aio-openbot-healthcheck-runtime-readback-2026-12-16",
+  "title": "AIO OpenBot Healthcheck — readback pelo runtime OpenBot",
+  "created_at": "2026-12-16",
+  "approved_by_ceo": true,
+  "approval_scope": "Delegar ao runtime OpenBot a execução imediata de um diagnóstico somente-leitura, aproveitando o acesso nativo do próprio runtime. Não executar alterações de configuração nem repetir mensagens/pings.",
+  "execution_target": "OPENBOT_DIRECT",
+  "executor": "AG-21 via gpt-spec-watch / runtime OpenBot",
+  "project": "AIO Digital Office",
+  "front": "Agent Ecosystem & Multiplatform Operations",
+  "priority": "URGENTE",
+  "objective": "Executar o healthcheck do roster e do estado operacional usando as APIs nativas já disponíveis no runtime OpenBot, sem depender do computador do CEO. Produzir evidências versionadas e declarar explicitamente o que não puder ser lido.",
+  "context": {
+    "canonical_roster": [
+      {
+        "code": "AG-01",
+        "id": "agent-0512d340-7f34-41af-9b5b-eaad34e7a7f8"
+      },
+      {
+        "code": "AG-02",
+        "id": "agent-9391058a-1def-4677-b21d-4120cc3d40cb"
+      },
+      {
+        "code": "AG-04",
+        "id": "agent-e6fbad16-922b-4efa-b4be-99aae729da6a"
+      },
+      {
+        "code": "AG-05",
+        "id": "agent-73949c74-6b9c-4ff1-9ffb-573d6fe0b800"
+      },
+      {
+        "code": "AG-06",
+        "id": "agent-397103c7-9a6e-480e-aaeb-a6b9a3dffb5f"
+      },
+      {
+        "code": "AG-08",
+        "id": "agent-ddc7b0dc-404d-4dcb-8047-acf713bc4197"
+      },
+      {
+        "code": "AG-09",
+        "id": "agent-7ed10491-1c88-4c9b-a6a4-16656e52ff80"
+      },
+      {
+        "code": "AG-17",
+        "id": "agent-ebe72e02-d02a-42ac-b3c9-96407ab58726"
+      },
+      {
+        "code": "AG-21",
+        "id": "agent-86cc7020-dba8-4ef1-9dbc-63a094555756"
+      },
+      {
+        "code": "AG-ORCH",
+        "id": "agent-421b6021-27cc-4b3d-a239-90a6e24c182a"
+      }
+    ],
+    "existing_healthcheck_script": "scripts/openbot-healthcheck.mjs",
+    "existing_healthcheck_command": "node scripts/openbot-healthcheck.mjs",
+    "existing_h1_h4_task": "agents/specs/corrigir-h1-h4-healthcheck-ag17-2026-12-16.json@de839024",
+    "existing_phase2b_report": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+  },
+  "instructions": [
+    "Assumir esta tarefa no runtime OpenBot e registrar claim, timestamps UTC, executor e evidências.",
+    "Primeiro consultar o estado atual do repositório, results/STATUS.md, claims e relatórios; não duplicar tarefas nem substituir artefatos existentes.",
+    "Tentar executar o healthcheck existente somente se o runtime possuir checkout do repositório, Node.js e openbot-cli funcional. Não instalar CLI nem alterar ambiente.",
+    "Independentemente da CLI, usar apenas as APIs nativas já suportadas pelo runtime (por exemplo openbot.list_agents) para obter readback ao vivo dos dez IDs canônicos e respectivos status. Registrar método e timestamp.",
+    "Verificar se respostas próprias dos oito agentes da Fase 2B já chegaram, consultando apenas histórico/inbox/readback suportado. Não enviar novas mensagens, não reenviar pings e não criar novas rodadas de teste. AG-04 nunca deve ser pingado novamente.",
+    "Não presumir acesso a configuração de Local Scripts, provider/modelo, permissões, MCPs, skills, rotinas ou backups se a API não expuser esses dados. Marcar cada campo como NOT_VERIFIED quando não houver leitura direta.",
+    "Se o runtime não puder executar o script por ausência de openbot-cli, não declarar falha do script: registrar CLI_NOT_AVAILABLE_IN_OPENBOT_RUNTIME e concluir a parte nativa que for possível.",
+    "Manter a tarefa de correção H1-H4 atribuída ao Orca/OpenCode em paralelo; não reivindicar, sobrescrever ou duplicar sua execução.",
+    "Produzir relatório JSON e Markdown próprios, com status PASS/PARTIAL/BLOCKED, roster por agente, respostas lidas, limitações, claims, timestamps UTC e evidências; registrar linha em results/STATUS.md conforme contrato append-only.",
+    "Solicitar revisão independente do AG-17 somente se a revisão não duplicar uma revisão ainda em andamento; verificar claims/status antes de solicitar."
+  ],
+  "safety": {
+    "read_only_configuration": true,
+    "allowed_side_effects": [
+      "Executar diagnóstico de leitura no runtime OpenBot",
+      "Criar novos arquivos de relatório exclusivos para esta tarefa",
+      "Adicionar entrada append-only em results/STATUS.md"
+    ],
+    "prohibited": [
+      "Não enviar mensagens nem pings aos agentes",
+      "Não alterar perfis, agentes, Local Scripts, modelos, provider, access, permissions, Computer Use, MCPs, credenciais, secrets, hooks, watchers ou rotinas",
+      "Não instalar software nem criar automações em background",
+      "Não fazer deploy, merge ou publicação em produção",
+      "Não modificar o script existente nem os arquivos da tarefa H1-H4",
+      "Não expor tokens, secrets, cookies ou dados pessoais"
+    ],
+    "preserve_existing_state": true
+  },
+  "acceptance_criteria": [
+    "Claim próprio registrado e tarefa executada pelo runtime OpenBot, não apenas aceita pelo webhook",
+    "Readback nativo dos dez agentes documentado, ou limitação explícita por agente",
+    "Nenhum ping ou mensagem nova enviada",
+    "Respostas Fase 2B incorporadas apenas quando encontradas em evidência própria verificável",
+    "Campos não acessíveis marcados NOT_VERIFIED",
+    "Relatórios JSON e Markdown gravados e referenciados em results/STATUS.md",
+    "Status geral coerente com evidência: não declarar PASS sem todos os critérios verificáveis",
+    "Readback dos artefatos e hashes confirmado"
+  ],
+  "reporting": {
+    "files": [
+      "results/aio-openbot-healthcheck-runtime-readback-2026-12-16-<sha8>.json",
+      "results/aio-openbot-healthcheck-runtime-readback-2026-12-16-<sha8>.md"
+    ],
+    "statuses": [
+      "PASS",
+      "PARTIAL",
+      "BLOCKED",
+      "NOT_VERIFIED"
+    ]
+  },
+  "escalation": "Se as APIs nativas não permitirem obter as respostas próprias ou detalhes de configuração, registrar a limitação e não inventar acesso. O readback via openbot-cli no PC do CEO continua sendo uma verificação distinta e pode permanecer pendente.",
+  "final_instruction": "Executar agora, sem aguardar o CEO. Não solicitar microaprovação dentro do escopo read-only autorizado. Reportar resultados com evidências, sem declarar execução com base apenas em HTTP 202/queued."
+}

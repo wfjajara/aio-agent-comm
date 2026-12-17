@@ -1,0 +1,60 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "corrigir-h1-h4-healthcheck-ag17-2026-12-16",
+  "spec_path": "agents/specs/corrigir-h1-h4-healthcheck-ag17-2026-12-16.json",
+  "spec_sha": "de839024cb736ced4c8d7ad5c862bb0b3b36e228",
+  "delivery_id": "orca-opencode-2026-12-16-de839024",
+  "status": "done",
+  "summary": "H1-H4 corrigidos no prototipo healthcheck (commit 8558528): evidencia HTTP 202 e ticks skipped agora so estruturada (202 historico vira NOT_VERIFIED; skipped=6 VERIFIED via skipped.count), ceo_confirmation derivado de fonte estruturada validada (sem ela, NOT_VERIFIED) e limitacao H3 documentada. 55 testes + verify ALL OK; healthcheck PARTIAL exit 1, zero pings. Parecer AG-17 sobre a versao corrigida: bloqueio documentado (sem ping nesta spec), nao presumido.",
+  "evidence": {
+    "STATUS": "PARTIAL (healthcheck; nao promovido a PASS: sem readback CLI no PC do CEO e com 8 respostas Fase 2B pendentes)",
+    "ACHADOS": {
+      "H1_medio": "historic_http202_evidenced usava regex de mencao textual; substituida por walker estruturado: so conta 202 numerico sob chave de status explicita com fonte rastreavel no mesmo objeto e sem contradicao irma; texto, string '202' ou registro sem fonte => NOT_VERIFIED",
+      "H2_medio": "ceo_confirmation=true hardcoded removido; deriveCeoConfirmation so aceita campo estruturado validado local_scripts_ceo_confirmation {confirmed bool, source nao-vazia, agents?} na spec/fonte; ausente/invalido (incl. so a frase em known_facts) => NOT_VERIFIED; escopo agents valido fora do agente => false",
+      "H3_baixo": "verificado: regeneracao rele apenas results/*.json versionados (evidence_readback no relatorio: mode versioned_results_readback_only, network_calls=false, messages_sent=false); resposta nao versionada nao aparece e queued nao prova processamento; limitacao documentada no codigo, no relatorio e em docs; PARTIAL mantido",
+      "H4_baixo": "contagem por 5 regexes substituida por walker estruturado (skipped.count ou campo numerico equivalente); fonte somente textual ou valores conflitantes => NOT_VERIFIED, sem max heuristico"
+    },
+    "ALTERACOES": {
+      "correction_commit": "8558528e84fad30d2f5db9d059c39e63d012ef81",
+      "files": [
+        "scripts/openbot-healthcheck.mjs (collectStructuredHttp202Evidence, collectStructuredSkippedCounts, deriveCeoConfirmation; buildAgents/buildReport/diagnoseFlow/main atualizados)",
+        "test/openbot-healthcheck.test.mjs (regressoes H1-H4: ausente, contraditorio, valido e invalido; healthcheck 13 testes)",
+        "docs/operations/openbot-healthcheck.md (secao Correcoes H1-H4 com formato esperado das fontes estruturadas)"
+      ]
+    },
+    "TESTES": {
+      "healthcheck_suite": "13/13 pass (node --test test/openbot-healthcheck.test.mjs)",
+      "full_suite": "npm test: 55/55 pass (5 arquivos)",
+      "repo_gate": "node scripts/verify.mjs: ALL OK (apos a correcao, antes do par de resultado)"
+    },
+    "EVIDENCIAS": {
+      "real_readback": "node scripts/openbot-healthcheck.mjs --out-dir <temp> (sem sobrescrever reports/ anteriores): overall PARTIAL exit 1, cli_available=false, verified=1, partial_pending_reply=8, coordinator=1",
+      "h1_real": "historic_http202_evidenced=false, historic_http202_status=NOT_VERIFIED, evidence=[] (diagnostico 89450956 registra webhook_event_received=not_evidenced; mencoes textuais ignoradas)",
+      "h4_real": "ticks pulados observados=6, status VERIFIED, fonte estruturada evidence.routine_readback.lastRun.skipped.count em results/diagnostico-execucao-gpt-spec-watch-e-fase2b-2026-12-16-89450956.json",
+      "h2_real": "ceo_confirmation=NOT_VERIFIED nos 10 agentes (a spec vigente nao declara o campo estruturado; frase em known_facts nao e inferida) - mudanca honesta versus o true anterior",
+      "h3_real": "evidence_readback: 52 arquivos results escaneados, 0 erros de parse; regeneracao com reply versionada de teste vira VERIFIED apenas apos versionada (teste H3)",
+      "claim": "results/claims/corrigir-h1-h4-healthcheck-ag17-2026-12-16-de839024.json (producer=orca-opencode, claimed_at 2026-12-16T01:55:59.724Z, commit 011e61d)",
+      "pings_enviados": 0,
+      "config_runtime_alterada": "nenhuma (sem agentes, permissoes, credenciais, hooks, rotinas, MCPs, servicos ou automacoes; escritas apenas no repo da ponte)"
+    },
+    "PARECER_AG17": "BLOQUEADO/documentado: esta spec proibe novos pings e nao-ping nao contata o AG-17; nenhum parecer novo sobre o commit 8558528 foi presumido nem autoassinado. O parecer anterior (results/parecer-ag17-healthcheck-2026-12-16.md, sobre 6423ee0) segue sendo a revisao vigente ate turno proprio do AG-17 sobre a versao corrigida.",
+    "ACAO_IMEDIATA": "Produtor versionar nova spec de revisao independente do AG-17 sobre 8558528 (padrao da v2 em 78ff83d); CEO/operador rodar o mesmo comando no PC com openbot-cli para readback ao vivo; aguardar respostas Fase 2B sem reenviar pings",
+    "RESPONSAVEL": "Orca/OpenCode executou correcao e testes (ORCA_LOCAL, approved_by_ceo=true); AG-17 revisa em turno proprio; CEO decide qualquer campo estruturado novo na spec-fonte e mudancas de configuracao",
+    "CRITERIO_DE_CONCLUSAO": "PASS do healthcheck continua exigindo CLI ao vivo com os 10 IDs, resposta propria verificada por agente, parecer AG-17 sobre a versao corrigida e fontes estruturadas quando aplicavel; ate la PARTIAL",
+    "DEPENDENCIAS": [
+      "openbot-cli no PC do CEO (readback de presenca/Local Scripts tecnico/configuracao)",
+      "respostas proprias dos 8 agentes ja pingados na Fase 2B, incorporadas apenas como evidencia versionada",
+      "turno proprio do AG-17 sobre 8558528 via nova spec de revisao do produtor",
+      "opcional: spec-fonte declarar local_scripts_ceo_confirmation estruturado para ceo_confirmation sair de NOT_VERIFIED sem inferencia"
+    ]
+  },
+  "artifacts": [
+    "results/corrigir-h1-h4-healthcheck-ag17-2026-12-16-de839024.md",
+    "scripts/openbot-healthcheck.mjs",
+    "test/openbot-healthcheck.test.mjs",
+    "docs/operations/openbot-healthcheck.md"
+  ],
+  "executor": "Orca/OpenCode (ORCA_LOCAL)",
+  "started_at": "2026-12-16T01:55:59Z",
+  "finished_at": "2026-12-16T02:03:09Z"
+}

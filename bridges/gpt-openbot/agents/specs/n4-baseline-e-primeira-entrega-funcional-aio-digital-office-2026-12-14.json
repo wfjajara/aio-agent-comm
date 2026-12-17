@@ -1,0 +1,122 @@
+{
+  "spec_id": "n4-baseline-e-primeira-entrega-funcional-aio-digital-office-2026-12-14",
+  "title": "Concluir baseline técnico N4 e iniciar primeira entrega funcional do AIO Digital Office",
+  "created_at": "2026-12-14",
+  "project": "AIO DIGITAL OFFICE",
+  "front": "M06 Segurança & Risk como guardrail transversal; execução abrange M01-M14 conforme arquitetura oficial",
+  "authority": "CEO",
+  "authorization": {
+    "status": "APPROVED",
+    "source": "Autorização explícita do CEO nesta conversa, complementada pela decisão executiva de transição para N4 de 2026-12-13.",
+    "scope": "Inspeção read-only; mapeamento técnico; implementação reversível de código/componentes em branches de trabalho ou ambientes não produtivos; testes locais/CI disponíveis; readback e documentação de evidências.",
+    "constraints": [
+      "Não fazer merge em main.",
+      "Não fazer deploy, publicar, lançar ou alterar produção/serviço público.",
+      "Não alterar permissões, grants, secrets, tokens, credenciais, integrações externas ou configurações de segurança reservadas.",
+      "Não realizar gastos, upgrades, trials pagos ou contratar serviços.",
+      "Não excluir, sobrescrever, mover, renomear ou reorganizar dados/arquivos existentes.",
+      "Não criar novos repositórios sem autorização específica.",
+      "Não alterar licenças, políticas institucionais ou aceitar riscos em nome do CEO.",
+      "Não reduzir, limitar, substituir ou alterar capacidade/permissão full dos agentes.",
+      "Não iniciar trabalho de criação/evolução de agentes; agentes são somente executores desta tarefa.",
+      "Não escrever ou modificar Notion nesta execução; entregar evidências para atualização documental posterior."
+    ]
+  },
+  "objectives": [
+    "Reconciliar a baseline técnica atual do AIO Digital Office, considerando repositórios, branches, aplicações, portal, componentes, dados, contratos, CI, testes e evidências.",
+    "Mapear M01-M14 aos repositórios e fontes executáveis canônicos; distinguir associação comprovada, provável e não verificada.",
+    "Reavaliar os gaps N4-BASE-01 a N4-BASE-07 e a lista de pendências do projeto, marcando resolvidos, abertos, bloqueados ou desatualizados com evidência e data.",
+    "Identificar a primeira entrega funcional N4 de menor risco e maior valor transversal, com fonte canônica comprovada, requisito rastreável, dependências e critério de aceite.",
+    "Quando houver fonte canônica, ambiente não produtivo e caminho seguro, implementar a primeira entrega funcional isolada em branch de trabalho, sem merge; executar testes adequados e produzir readback.",
+    "Se a fonte canônica, requisito, ambiente ou autorização técnica específica não puder ser comprovada, não improvisar nem alterar repositório arbitrário: entregar diagnóstico, opções concretas e bloqueio objetivo."
+  ],
+  "execution_plan": [
+    {
+      "step": 1,
+      "name": "Baseline read-only",
+      "actions": [
+        "Consultar o estado atual do repositório wfjajara/aio-digital-office, branches, PRs, workflows, checks, diretórios e commits.",
+        "Pesquisar repositórios existentes do proprietário que possam ser fontes canônicas de M01-M14 e do portal; não criar repositórios.",
+        "Reconciliar o protótipo Base44 e a possibilidade de exportação/acesso gratuito, sem upgrade, compra ou publicação.",
+        "Examinar documentação institucional, catálogo de módulos, contratos, inventário e evidências técnicas disponíveis.",
+        "Identificar o estado atual dos bloqueios de segurança/Dependabot sem acessar ou revelar segredos."
+      ]
+    },
+    {
+      "step": 2,
+      "name": "Mapa de implementação e gaps",
+      "actions": [
+        "Produzir matriz M01-M14 com: módulo, fonte/repositório, caminho/componente, estado (documentado/protótipo/implementado/testado/verificado), evidência, lacuna, dependência e confiança.",
+        "Atualizar a avaliação dos sete gaps N4-BASE-01..07 e de outros bloqueios que impactem diretamente a primeira entrega.",
+        "Não transformar ausência de evidência em prova de inexistência nem NOT VERIFIED em zero."
+      ]
+    },
+    {
+      "step": 3,
+      "name": "Escolha da primeira entrega",
+      "actions": [
+        "Selecionar uma entrega vertical pequena, reversível, de baixo risco, verificável e com requisito/fonte canônica comprovados.",
+        "Justificar a escolha frente a pelo menos duas alternativas, considerando dependências, valor transversal, esforço qualitativo e risco.",
+        "Definir arquivos previstos, testes, critério de aceite e rollback antes da alteração."
+      ]
+    },
+    {
+      "step": 4,
+      "name": "Implementação isolada e validação",
+      "actions": [
+        "Criar ou usar branch de trabalho não protegida apropriada no repositório canônico já existente.",
+        "Implementar somente o escopo aprovado nesta spec; preservar histórico e produzir diff.",
+        "Executar testes locais, estáticos, unitários, integração ou smoke conforme aplicável.",
+        "Fazer readback independente de branch, commit, arquivos alterados, diff e resultados dos testes.",
+        "Se algum passo exigir ação reservada, interromper esse passo e registrar o bloqueio sem tentar contorná-lo."
+      ]
+    },
+    {
+      "step": 5,
+      "name": "Relatório e retorno",
+      "actions": [
+        "Gravar relatório Markdown e JSON em results/ e adicionar entrada append-only em results/STATUS.md conforme docs/operations/return-contract.md.",
+        "Reportar o que foi apenas inspecionado, o que foi implementado, o que foi testado e o que foi verificado, separadamente.",
+        "Apresentar evidências reproduzíveis, links, SHAs, comandos/testes, resultados, limitações e próxima ação."
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    "Baseline reconciliada com data de corte, HEADs/SHAs e fontes consultadas.",
+    "Mapa M01-M14 com estado de confiança e evidência por associação.",
+    "Cada gap N4-BASE-01..07 reavaliado com status e prova.",
+    "Primeira entrega funcional implementada em branch não principal, OU bloqueio técnico demonstrado com opções objetivas.",
+    "Diff e commit identificáveis se houver implementação.",
+    "Testes executados e resultados reproduzíveis; falhas relatadas sem mascarar.",
+    "Readback confirma artefatos e status; nenhum merge, deploy, produção, gasto, alteração de credencial/permissão ou mudança reservada ocorreu.",
+    "Relatório Markdown + JSON e entrada append-only em STATUS.md."
+  ],
+  "reporting": {
+    "status_values": [
+      "done",
+      "failed",
+      "rejected_needs_approval"
+    ],
+    "required_sections": [
+      "Resumo executivo",
+      "Baseline atual",
+      "Mapa M01-M14",
+      "Reavaliação N4-BASE-01..07",
+      "Alternativas de primeira entrega",
+      "Entrega escolhida e justificativa",
+      "Alterações realizadas e diff",
+      "Branch e commit",
+      "Testes e resultados",
+      "Readback/verificação",
+      "Bloqueios e decisões reservadas",
+      "Próxima ação"
+    ]
+  },
+  "priority": "URGENTE",
+  "execution_mode": "Use agentes e ferramentas existentes como executores técnicos; não misturar com o projeto/pasta de criação e evolução de agentes.",
+  "status": "approved",
+  "id": "n4-baseline-e-primeira-entrega-funcional-aio-digital-office-2026-12-14",
+  "version": "1.0",
+  "purpose": "Concluir a baseline técnica N4 do AIO Digital Office M01-M14 e executar, quando tecnicamente seguro, a primeira entrega funcional isolada com testes e readback.",
+  "approved_by_ceo": true
+}

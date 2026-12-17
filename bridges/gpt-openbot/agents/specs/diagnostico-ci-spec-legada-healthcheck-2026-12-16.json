@@ -1,0 +1,55 @@
+{
+  "id": "diagnostico-ci-spec-legada-healthcheck-2026-12-16",
+  "title": "Diagnóstico read-only da falha CI por metadados ausentes em spec legada",
+  "created_at": "2026-12-16",
+  "version": 1,
+  "status": "requested",
+  "purpose": "Diagnosticar a falha estrutural recorrente do workflow Test OpenBot bridge causada por campos status/version/purpose ausentes na spec legada do runtime readback, sem modificar arquivos.",
+  "project": "AIO Digital Office",
+  "front": "Agent Ecosystem & Multiplatform Operations",
+  "priority": "IMPORTANTE",
+  "execution_target": "ORCA_LOCAL",
+  "executor": "Orca / OpenCode",
+  "approved_by_ceo": true,
+  "approval_scope": "Diagnóstico técnico somente-leitura e recomendação de correção mínima. Não autoriza editar, sobrescrever, renomear ou remover a spec legada, nem alterar workflows/configurações.",
+  "source_evidence": {
+    "legacy_spec": "agents/specs/aio-openbot-healthcheck-runtime-readback-2026-12-16.json",
+    "failing_workflow": "https://github.com/wfjajara/gpt-openbot-bridge/actions/runs/49707438473",
+    "latest_failure": "Os três guards reportaram status/version/purpose ausentes na spec legada; 55/55 testes unitários passaram.",
+    "related_new_spec": "agents/specs/revisao-independente-ag17-healthcheck-corrigido-2026-12-16.json",
+    "related_claim": "results/claims/revisao-independente-ag17-healthcheck-corrigido-2026-12-16-fa80156c.json"
+  },
+  "task": "Inspecione o workflow de validação, os guards de estrutura e a spec legada indicada. Determine por que os guards validam novamente a spec legada a cada novo commit e quais são as opções tecnicamente seguras para restabelecer CI verde sem apagar histórico nem alterar silenciosamente a intenção original. Avalie se adicionar apenas metadados obrigatórios à spec é semanticamente seguro, se a spec deve ser tratada como arquivo histórico congelado e se há alternativa de guard/fixture que evite validar specs legadas incompletas. Não faça nenhuma alteração. Entregue diagnóstico, opções ordenadas por risco, recomendação, arquivos/linhas afetados, testes necessários e comando de validação.",
+  "constraints": [
+    "Somente leitura; não editar nenhum arquivo.",
+    "Não modificar a spec legada, workflows, guards, testes, claims, resultados ou configuração.",
+    "Não criar outro ping nem mensagem a agentes OpenBot.",
+    "Não interferir na revisão AG-17 já reivindicada.",
+    "Não alterar agentes, perfis, credenciais, secrets, webhooks, watchers, rotinas ou permissões.",
+    "Não fazer commit de correção."
+  ],
+  "deliverables": [
+    "Relatório JSON e Markdown com diagnóstico e evidências.",
+    "Causa raiz confirmada ou explicitamente não confirmada.",
+    "Opções de correção com riscos e recomendação.",
+    "Critérios de teste e verificação."
+  ],
+  "acceptance_criteria": [
+    "A causa da falha estrutural está demonstrada com referências a arquivos e linhas.",
+    "Nenhum arquivo/configuração foi modificado.",
+    "A recomendação preserva histórico e exige aprovação separada antes de qualquer correção.",
+    "Relatório é versionado e registrado append-only em results/STATUS.md."
+  ],
+  "reporting": {
+    "statuses": [
+      "done",
+      "failed",
+      "blocked"
+    ],
+    "files": [
+      "results/diagnostico-ci-spec-legada-healthcheck-2026-12-16-<sha8>.json",
+      "results/diagnostico-ci-spec-legada-healthcheck-2026-12-16-<sha8>.md"
+    ]
+  },
+  "final_instruction": "Executar diagnóstico read-only no checkout local e publicar somente o relatório. Não aplicar correção nem inferir autorização para editar a spec legada."
+}

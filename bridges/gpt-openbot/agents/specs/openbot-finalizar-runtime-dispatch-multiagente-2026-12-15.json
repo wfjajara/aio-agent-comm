@@ -1,0 +1,52 @@
+{
+  "id": "openbot-finalizar-runtime-dispatch-multiagente-2026-12-15",
+  "version": 1,
+  "created_at": "2026-12-15T20:00:00-04:00",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "approval_source": "Aprovação explícita do CEO nesta conversa: “Autorizado, aprovado. Aplicar agora, ação imediata.” Escopo: concluir a configuração funcional do OpenBot para despacho direto a agentes especialistas.",
+  "execution_target": "ORCA_LOCAL",
+  "purpose": "Usar Orca/OpenCode exclusivamente como operador de bootstrap para concluir a configuração do runtime/control plane OpenBot; depois comprovar que as tarefas são despachadas e executadas diretamente pelos agentes especialistas do OpenBot, sem o Orca atuar como executor das tarefas de domínio.",
+  "references": {
+    "agent_operating_guide": "https://app.notion.com/p/410fd84ad7778106974bcde88ff124f5",
+    "integration_recovery_skill": "https://app.notion.com/p/429fd84ad7778125a421e00aa89823f3",
+    "canonical_openbot_bridge_page": "https://app.notion.com/p/434fd84ad77781b48684c91b1ff49c9d",
+    "bridge_status": "results/STATUS.md",
+    "previous_direct_execution_failure": "results/execucao-direta-openbot-auditoria-funcional-dez-agentes-2026-12-15-b7cd06a7.md",
+    "previous_phase2b_failure": "results/fase2b-corrigir-ag21-skills-rotinas-testes-openbot-2026-12-15-163e7ee0.md",
+    "previous_webhook_homologation": "results/homologacao-webhook-2026-12-13-f908480c.md",
+    "previous_secret_sync_confirmation": "results/corrigir-secret-webhook-openbot-2026-12-13-2dc9cf44.md"
+  },
+  "request": {
+    "title": "Finalizar runtime OpenBot e habilitar despacho direto multiagente",
+    "bootstrap_role": "Orca/OpenCode é autorizado somente como operador de configuração, diagnóstico e recuperação do runtime OpenBot. Orca NÃO deve executar tarefas de domínio que pertençam aos agentes especialistas. A validação final deve ocorrer pelo runtime/control plane OpenBot e pelos próprios agentes.",
+    "task": "Antes de qualquer alteração, leia results/STATUS.md e os resultados referenciados; não repita auditorias já concluídas. Faça inventário read-only do ambiente local OpenBot: produto/distribuição e versão, serviço/runtime/control plane, endpoint/receptor existente, dispatcher/orchestrator, agentes, rotinas, skills, ferramentas, permissões, logs, estado e caminho de retorno. Reconcile o roster atual de dez agentes e seus IDs: AG-01 agent-0512d340; AG-02 agent-9391058a; AG-04 agent-e6fbad16; AG-05 agent-73949c74-6b9c-4ff1-9ffb-573d6fe0b800; AG-06 agent-397103c7-9a6e-480e-aaeb-a6b9a3dffb5f; AG-08 agent-ddc7b0dc; AG-09 agent-7ed10491; AG-17 agent-ebe72e02; AG-21 agent-86cc7020; AG-ORCH agent-421b6021. Preserve IDs, perfis, mandatos, modelos, provedores, Skills/MCPs, ferramentas, credenciais, configurações e access=full; não reduzir nem restringir a capacidade full. Identifique a causa técnica exata pela qual specs OPENBOT_DIRECT não são executadas pelo runtime/control plane e por que tarefas anteriores de Fase 2/2B terminaram failed/bloqueadas. Distinguir a entrega webhook já aceita (HTTP 200/202 e receipt confirmado em 2026-12-13) do processamento efetivo: não tratar ACK como execução. O resultado anterior informa que o secret já foi sincronizado e comprovado; NÃO ler, imprimir, copiar, rotacionar ou alterar secrets/tokens. Corrija, com mudanças mínimas e reversíveis, somente a configuração nativa já existente do OpenBot necessária para: (1) receber a tarefa pelo caminho direto; (2) selecionar/rotear pelo mandato e especialidade do agente correto; (3) permitir coordenação pelo AG-ORCH somente se já suportada; (4) manter estado/correlação request ID/delivery ID; (5) executar pelo próprio agente OpenBot; (6) devolver resultado estruturado e evidência ao caminho GitHub results/STATUS.md sem loop recursivo. Preserve gpt-spec-watch (3 min) e gpt-spec-hook existentes como fallback/ACK, sem duplicar nem reconfigurar suas rotinas. Não criar rotinas diárias nesta tarefa. Não criar, excluir, duplicar, renomear ou substituir agentes. Não alterar permissões, grants, access=full, Computer Use, modelos, provedores, Skills/MCPs ou ferramentas. Após o bootstrap, submeta um teste sintético único e não destrutivo que seja processado pelo OpenBot diretamente: deve provar recebimento, despacho a um agente especializado, execução em turno próprio desse agente, gravação/retorno e readback. O Orca não pode fabricar ou simular a resposta do agente. Se não houver mecanismo nativo para executar um turno próprio, pare e reporte o bloqueio exato e o requisito técnico faltante; não redirecione a execução de domínio ao Orca. Antes/depois, faça readback das configurações afetadas e documente diff, backup/rollback e evidências. Se a correção exigir novo endpoint público, firewall/rede, nova integração externa, credencial/secret, alteração de permissões, gasto, serviço pago ou ação irreversível, pare antes dessa etapa e reporte a decisão específica necessária. Preserve originais e histórico.",
+    "allowed_mutations": [
+      "Diagnóstico e recuperação local do runtime/control plane OpenBot existente.",
+      "Correção mínima e reversível de configuração nativa de dispatcher/roteamento já existente, se necessária para habilitar o caminho direto multiagente.",
+      "Criação de backup local/versionado da configuração antes da alteração, sem incluir secrets.",
+      "Teste sintético não destrutivo executado diretamente pelo runtime OpenBot e por um agente próprio.",
+      "Gravação de relatório/evidências no contrato existente results/ e atualização append-only de results/STATUS.md."
+    ],
+    "prohibited": [
+      "Usar Orca/OpenCode/AG-21 como executor de tarefas de domínio ou simular turnos/respostas de agentes OpenBot.",
+      "Ler, exibir, copiar, registrar, gerar, rotacionar ou alterar secrets, tokens, chaves ou credenciais.",
+      "Alterar access=full, permissões, grants, Computer Use, modelos, provedores, Skills, MCPs ou ferramentas.",
+      "Criar, excluir, duplicar, renomear ou substituir agentes.",
+      "Alterar gpt-spec-watch, gpt-spec-hook, seus intervalos ou rotinas existentes.",
+      "Criar rotinas diárias ou automações agendadas.",
+      "Criar endpoint público, alterar firewall/rede, adicionar integração externa, serviço pago, trial ou gasto.",
+      "Fazer merge em main, deploy/produção, publicação, exclusão, force-push ou reescrita de histórico."
+    ],
+    "acceptance_criteria": [
+      "Causa raiz do bloqueio OPENBOT_DIRECT documentada com evidência observada, não hipótese.",
+      "Configuração nativa mínima corrigida e lida de volta, ou bloqueio específico demonstrado.",
+      "Teste sintético recebido e despachado pelo runtime/control plane OpenBot diretamente.",
+      "Um agente especialista executa seu próprio turno; evidência contém agent ID, run/turn ID e timestamp.",
+      "Resultado retorna ao GitHub em results/ e STATUS.md append-only, com readback correlacionado ao request/delivery ID.",
+      "Nenhuma execução de domínio foi feita pelo Orca; nenhum secret/permissão/capacidade full foi alterado.",
+      "Relatório final separa CONFIGURADO, TESTADO, VERIFICADO e BLOQUEADO, com diff e rollback."
+    ]
+  },
+  "restriction": "Orca é bootstrap operator temporário, não o executor multiagente final. O objetivo é tornar OpenBot diretamente funcional e provar despacho real. Interromper diante de requisito proibido ou ambíguo; não declarar operacional sem teste próprio e readback."
+}

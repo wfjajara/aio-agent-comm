@@ -1,0 +1,10 @@
+{
+  "schema": "gpt-openbot-bridge/claim@1",
+  "spec_path": "agents/specs/ping-local-dispatcher-s1-2026-12-15.json",
+  "spec_sha": "eae1381da9d3dbbae99dea1a6957ad98f0ffb0ee",
+  "spec_sha8": "eae1381d",
+  "producer": "local-dispatcher",
+  "status": "done",
+  "claimed_at": "2026-12-15T09:39:42.715Z",
+  "updated_at": "2026-12-15T11:15:31.142Z"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "openbot-identificar-mecanismo-nativo-turno-agente-e-validar-dispatch-2026-12-15",
+  "version": 1,
+  "created_at": "2026-12-15T10:02:00-04:00",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "approval_source": "Autorização explícita do CEO para aplicar imediatamente e continuar a finalização funcional do OpenBot.",
+  "execution_target": "ORCA_LOCAL",
+  "purpose": "Dar continuidade ao bootstrap sem repetir a tarefa anterior: identificar com evidência o mecanismo nativo para iniciar turno próprio de agente OpenBot, documentar exatamente o ajuste de dispatcher já aplicado e preparar um teste direto seguro.",
+  "references": {
+    "previous_spec": "agents/specs/openbot-finalizar-runtime-dispatch-multiagente-2026-12-15.json",
+    "previous_result_json": "results/openbot-finalizar-runtime-dispatch-multiagente-2026-12-15-c2d58f17.json",
+    "previous_result_md": "results/openbot-finalizar-runtime-dispatch-multiagente-2026-12-15-c2d58f17.md",
+    "status": "results/STATUS.md"
+  },
+  "request": {
+    "title": "Diagnóstico conclusivo do mecanismo de turno próprio de agente OpenBot",
+    "task": "Leia primeiro results/STATUS.md e os dois resultados da spec anterior. Não repita o bootstrap nem faça alterações adicionais no dispatcher antes de documentar precisamente o diff já aplicado. No clone local existente C:\\Users\\WFJA\\OpenBot\\Agents\\agent-86cc7020-dba8-4ef1-9dbc-63a094555756, faça inventário read-only do runtime/control plane e procure, em documentação instalada, código, CLI, API local, SDK ou configuração nativa, o mecanismo oficialmente suportado para iniciar um turno próprio de um agente pelo seu ID. Não invente endpoints ou comandos. Determine se o produto/runtime instalado oferece API/CLI/SDK de execução, se está habilitado localmente e qual requisito exato falta. Distinga agente cadastrado de agente executável e webhook recebido de turno executado. Registre nomes e versões dos componentes, caminho de execução documentado, agente alvo de teste e evidência de suporte. Faça readback da configuração de dispatcher antes/depois e apresente diff exato, backup e rollback do ajuste já aplicado. Se o mecanismo nativo for encontrado e já estiver disponível sem novas credenciais, permissões, serviços, rede pública ou custo, execute um único teste sintético não destrutivo por esse mecanismo, no próprio agente OpenBot, e capture agent ID, run/turn ID, timestamp, request/delivery ID e resultado. Não use Orca/AG-21 para simular ou executar o turno. Se o mecanismo não existir ou depender de requisito proibido, não altere mais nada: informe o componente/API/CLI faltante e a menor decisão técnica necessária. Não leia, imprima, copie ou altere secrets/tokens; não altere permissões, access=full, modelos, provedores, Skills/MCPs, ferramentas, agentes, gpt-spec-watch ou gpt-spec-hook. Sem novas rotinas diárias, endpoint público, firewall, integração externa, serviço pago, gastos, merge, deploy ou produção.",
+    "allowed_mutations": [
+      "Somente inventário e diagnóstico read-only.",
+      "Readback e documentação do diff, backup e rollback do ajuste já aplicado na tarefa anterior.",
+      "Um único teste sintético não destrutivo, somente se o mecanismo nativo já existente for identificado e estiver disponível sem novas permissões, credenciais, custos ou integrações.",
+      "Relatório e evidências no contrato existente results/ e atualização append-only de results/STATUS.md."
+    ],
+    "prohibited": [
+      "Não repetir ou ampliar alterações de dispatcher antes de documentar o diff atual.",
+      "Não usar Orca/OpenCode/AG-21 para executar ou simular o turno de agente especialista.",
+      "Não ler ou alterar secrets, tokens, credenciais, permissões, grants ou access=full.",
+      "Não criar, excluir, duplicar, renomear ou substituir agentes.",
+      "Não alterar gpt-spec-watch, gpt-spec-hook, modelos, provedores, Skills, MCPs ou ferramentas.",
+      "Não criar endpoint público, alterar firewall/rede, criar integração externa, serviço pago, gasto, rotina agendada, merge, deploy ou produção."
+    ],
+    "acceptance_criteria": [
+      "Mecanismo nativo de turno próprio identificado com fonte local verificável, ou ausência demonstrada por inventário delimitado.",
+      "Requisito técnico faltante descrito precisamente, sem hipótese apresentada como fato.",
+      "Diff exato e readback da configuração de dispatcher aplicada anteriormente, com backup e rollback.",
+      "Se tecnicamente disponível e permitido, um teste sintético real executado pelo runtime OpenBot e pelo próprio agente, com IDs e timestamps correlacionados.",
+      "Se teste não for possível, relatório identifica o bloqueio e a menor decisão/ação técnica necessária.",
+      "Nenhuma execução de domínio pelo Orca, nenhuma mudança proibida e nenhuma declaração de operacionalidade sem evidência."
+    ]
+  },
+  "restriction": "Esta é uma tarefa de diagnóstico conclusivo, não uma autorização para redesenhar ou substituir o OpenBot. Orca é somente operador técnico temporário. Preservar a estrutura multiagente existente."
+}

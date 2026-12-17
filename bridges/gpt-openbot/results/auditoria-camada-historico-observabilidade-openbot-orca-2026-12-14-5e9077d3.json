@@ -1,0 +1,42 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "auditoria-camada-historico-observabilidade-openbot-orca-2026-12-14",
+  "spec_path": "agents/specs/auditoria-camada-historico-observabilidade-openbot-orca-2026-12-14.json",
+  "spec_sha": "5e9077d39cf31076494ebd88d25461bb0a791171",
+  "delivery_id": "polling-gpt-spec-watch-2026-12-15T01:46:00Z",
+  "status": "rejected_needs_approval",
+  "summary": "NAO executada por AG-21/gpt-spec-watch: a spec destina-se exclusivamente ao Orca local (Bridge executor) e diz 'Nao encaminhar para OpenBot/AG-21'. Sem approved_by_ceo e sem reescopo autorizado, registrado rejected_needs_approval apenas como produtor de polling. CEO decide: executar no Orca ou reescopar expressamente para gpt-spec-watch.",
+  "evidence": {
+    "motivo_da_nao_execucao": "executor_target declara 'Orca local - Bridge executor (gpt-openbot-bridge). Nao encaminhar para OpenBot/AG-21; a inspecao de runtime OpenBot deve ser feita pelo executor local somente se ja houver acesso local autorizado e disponivel.' Campo approved_by_ceo ausente na spec. A restricao read-only foi respeitada; nenhuma inspecao de runtime OpenBot/Orca alem do clone Git foi executada por AG-21.",
+    "produtor_polling": {
+      "rotina": "gpt-spec-watch",
+      "scheduled_for": "2026-12-15T01:46:00Z",
+      "clone_local": "cwd do agente AG-21 (repo wfjajara/gpt-openbot-bridge, branch main)",
+      "fetch": "git fetch origin + merge --ff-only 69f206a..5e9077d nesta execucao",
+      "spec_commit": "2026-12-14T21:46:09-04:00 (5e9077d)"
+    },
+    "executor_orca_readonly_git": {
+      "clone_local": "C:/Users/WFJA/orca/projects/gpt-openbot-bridge",
+      "branch": "main",
+      "head": "163e7ee0b7ea04b3ae377d20bc68ec4793985076",
+      "head_subject": "feat(spec): phase 2b activate OpenBot agent operations",
+      "arvore": "limpa (git status --porcelain vazio, somente leitura)",
+      "fetch_head_mtime_local": "2026-12-14 21:47 (-04:00)",
+      "leitura": "Clone Orca com fetch recente mas HEAD anterior ao commit da spec (5e9077d); nenhum pull foi feito por AG-21."
+    },
+    "evidencia_processamento": {
+      "commits_de_result_recentes": "autores aio.io/AG-21 (produtor OpenBot), ex. 69f206a, 4c40a02; nenhum commit de result atribuido ao executor Orca no historico de results/ examinado",
+      "conclusao": "Nao ha evidencia de que o executor Orca tenha gravado results; a auditoria completa (itens 1-8) permanece NAO EXECUTADA/NÃO VERIFICADA por vedacao de executor."
+    },
+    "fora_do_escopo_desta_execucao": [
+      "Inventario de bancos/arquivos/logs OpenBot e Orca, matriz por fonte, correlacao ponta a ponta, avaliacao de retencao e arquitetura complementar: nao executados, pois a spec veda encaminhamento/execucao via OpenBot/AG-21 e nao ha approved_by_ceo para reescopo."
+    ],
+    "decisao_necessaria": "CEO humano: (a) executar a spec no Orca local conforme executor_target, ou (b) reescopar formalmente a spec para gpt-spec-watch/AG-21 (com approved_by_ceo=true se envolver qualquer parte mutante). Ate essa decisao, nenhum agente/rotina/configuracao/arquivo fora de results/ foi alterado."
+  },
+  "artifacts": [
+    "results/auditoria-camada-historico-observabilidade-openbot-orca-2026-12-14-5e9077d3.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-15T01:46:00Z",
+  "finished_at": "2026-12-15T01:48:34Z"
+}

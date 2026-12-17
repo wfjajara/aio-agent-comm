@@ -1,0 +1,101 @@
+{
+  "id": "corrigir-h1-h4-healthcheck-ag17-2026-12-16",
+  "title": "Corrigir achados H1-H4 do AIO OpenBot Healthcheck",
+  "created_at": "2026-12-16",
+  "version": 1,
+  "status": "requested",
+  "purpose": "Corrigir os achados do parecer AG-17 no protótipo AIO OpenBot Healthcheck e preparar nova revisão independente, preservando execução somente leitura.",
+  "approved_by_ceo": true,
+  "approval_scope": "Continuidade da correção técnica do protótipo Healthcheck já aprovado; execução local por Orca/OpenCode, testes e documentação versionada no repositório, sem alteração do runtime OpenBot.",
+  "execution_target": "ORCA_LOCAL",
+  "executor": "Orca / OpenCode",
+  "project": "AIO Digital Office",
+  "front": "Agent Ecosystem & Multiplatform Operations",
+  "priority": "URGENTE",
+  "context": {
+    "source_prototype_commit": "6423ee024d9caa5868d3297b9b3740ef13385c4a",
+    "source_review": "results/parecer-ag17-healthcheck-2026-12-16.md",
+    "review_sha256": "48eb5cf8dedbfec7ef8ba841baca43e47aa6b2f57f34f168d8b474c62ed3029e",
+    "findings": [
+      "H1 MEDIO: historic_http202_evidenced usa regex /HTTP 202/ em texto livre e marca evidência positiva mesmo quando o diagnóstico diz webhook recebido=not_evidenced.",
+      "H2 MEDIO: local_scripts.ceo_confirmation=true está hardcoded; precisa ser derivado de fonte estruturada/validada, default NOT_VERIFIED.",
+      "H3 BAIXO: relatório pode ficar defasado em relação a replies posteriores; avaliar atualização por readback sem rede nem mensagens.",
+      "H4 BAIXO: contagem de ticks skipped usa regexes sobre texto livre e pode contar de forma frágil; avaliar parser estruturado."
+    ],
+    "non_repeat_policy": "Não reenviar pings. Não chamar openbot.send_message. Incorporar respostas existentes apenas por readback de arquivos/results e IDs já conhecidos."
+  },
+  "objective": "Corrigir H1 e H2, avaliar e corrigir H3 e H4 quando houver solução segura e baseada em evidência estruturada, testar e obter novo parecer de AG-17.",
+  "requirements": [
+    "Inspecionar o estado atual da branch main e dos arquivos antes de alterar; não sobrescrever alterações concorrentes.",
+    "H1: substituir detecção por regex de menção por evidência estruturada e rastreável do resultado do webhook; se não houver campo explícito com status e fonte, retornar null/NOT_VERIFIED, nunca true por simples menção textual.",
+    "H2: remover booleano fixo; derivar CEO confirmation apenas de campo estruturado versionado e validado na spec/fonte de aprovação. Se a fonte estiver ausente, inválida ou não verificável, retornar NOT_VERIFIED/false conforme contrato documentado, sem inferir.",
+    "H3: verificar se os resultados podem ser atualizados por readback dos arquivos já existentes sem chamadas de rede, novos pings ou alteração do contrato; se não, documentar claramente a limitação e manter PARTIAL.",
+    "H4: preferir parsing de JSON estruturado para ticks skipped; se fonte for somente texto, reportar NOT_VERIFIED em vez de contar heurísticas ambíguas.",
+    "Adicionar testes unitários que reproduzam cada achado e comprovem comportamento conservador para ausência, contradição e dados inválidos.",
+    "Atualizar documentação do Healthcheck e relatório de correção com antes/depois, arquivos, testes, commit SHA e limitações.",
+    "Executar node scripts/verify.mjs e testes específicos; reportar resultados reais, sem declarar sucesso se algum comando falhar.",
+    "Solicitar revisão posterior do AG-17 em turno próprio, sem autoavaliação do AG-21; registrar novo parecer e readback.",
+    "Manter status global PARTIAL enquanto faltarem readback da CLI no PC do CEO e respostas próprias dos oito agentes já pingados."
+  ],
+  "safety": {
+    "read_only_runtime": true,
+    "allowed_side_effects": [
+      "Alterar código, testes e documentação do protótipo no repositório gpt-openbot-bridge.",
+      "Criar novos relatórios/specs versionados de correção e revisão.",
+      "Executar testes locais e verificações não destrutivas."
+    ],
+    "prohibited": [
+      "Não enviar pings nem repetir mensagens a agentes.",
+      "Não alterar agentes, perfis, modelos, permissões, access=full, Computer Use, MCPs, credenciais, secrets, Local Scripts, hooks, watchers, rotinas ou configurações do runtime.",
+      "Não instalar serviços, criar tarefas agendadas, automações em background ou integrações externas.",
+      "Não fazer deploy, merge, push para runtime local ou publicação de produção.",
+      "Não apagar, mover ou renomear arquivos e não sobrescrever relatórios anteriores.",
+      "Não expor tokens, secrets, cookies ou dados sensíveis."
+    ],
+    "preserve_existing_state": true
+  },
+  "deliverables": [
+    "Correções implementadas e versionadas no repositório.",
+    "Testes de regressão H1-H4.",
+    "Relatório Markdown e JSON com evidências e commit SHA.",
+    "Readback dos arquivos e dos resultados de teste.",
+    "Parecer próprio do AG-17 sobre a versão corrigida, ou bloqueio documentado se não for possível.",
+    "Comando e instrução para readback ao vivo no PC do CEO, sem executar nesse ambiente remoto."
+  ],
+  "acceptance_criteria": [
+    "H1 não pode ser true por ocorrência textual de 'HTTP 202'; precisa de registro estruturado explícito, ou fica NOT_VERIFIED.",
+    "H2 não pode assumir true por constante; ausência de fonte válida produz NOT_VERIFIED.",
+    "H3/H4 corrigidos com parser estruturado ou mantidos explicitamente como limitação justificada.",
+    "Testes de regressão cobrem evidência ausente, contraditória, válida e inválida.",
+    "node scripts/verify.mjs termina com sucesso e o número de testes é registrado.",
+    "AG-17 revisa em turno próprio; o resultado é separado de implementação/testes.",
+    "Nenhum ping repetido nem alteração de configuração/runtime.",
+    "Healthcheck não é promovido a PASS enquanto as dependências externas ainda estiverem pendentes."
+  ],
+  "reporting": {
+    "statuses": [
+      "PASS",
+      "FAIL",
+      "PARTIAL",
+      "NOT_VERIFIED",
+      "BLOCKED"
+    ],
+    "files": [
+      "results/corrigir-h1-h4-healthcheck-ag17-2026-12-16-<sha8>.json",
+      "results/corrigir-h1-h4-healthcheck-ag17-2026-12-16-<sha8>.md"
+    ],
+    "final_summary_fields": [
+      "STATUS",
+      "ACHADOS",
+      "ALTERAÇÕES",
+      "TESTES",
+      "EVIDÊNCIAS",
+      "PARECER AG-17",
+      "AÇÃO IMEDIATA",
+      "RESPONSÁVEL",
+      "CRITÉRIO DE CONCLUSÃO",
+      "DEPENDÊNCIAS"
+    ]
+  },
+  "final_instruction": "Executar imediatamente dentro do escopo autorizado. Se o dispatcher ORCA_LOCAL não processar a spec, registrar o bloqueio com evidência; não afirmar que a tarefa foi enviada ou executada apenas porque o arquivo foi criado."
+}

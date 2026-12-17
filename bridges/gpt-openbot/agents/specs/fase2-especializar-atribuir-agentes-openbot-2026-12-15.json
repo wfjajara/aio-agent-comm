@@ -1,0 +1,46 @@
+{
+  "id": "fase2-especializar-atribuir-agentes-openbot-2026-12-15",
+  "version": 1,
+  "created_at": "2026-12-15T20:00:00-04:00",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "approval_source": "Solicitação explícita do CEO nesta conversa para documentar e encaminhar as atribuições, responsabilidades, limites, competências e rotinas diárias dos dez agentes já criados, preparando-os para operação.",
+  "purpose": "Especializar em lote os dez agentes AIO existentes no OpenBot, aplicando mandatos e rotinas diárias compatíveis com os perfis canônicos, sem duplicações ou expansão de permissões.",
+  "executor_target": "OpenBot / gpt-spec-watch / AG-21, com possibilidade de execução pelo Bridge executor Orca conforme contrato vigente; um único pacote consolidado.",
+  "references": {
+    "operating_blueprint": "docs/architecture/openbot-agent-operating-blueprints-phase2-2026-12-15.md",
+    "phase1_result": "results/fechar-fase1-roster-agentes-openbot-2026-12-14-1de8a281.json",
+    "canonical_notion_page": "https://app.notion.com/p/434fd84ad77781b48684c91b1ff49c9d",
+    "operating_guide": "https://app.notion.com/p/410fd84ad7778106974bcde88ff124f5",
+    "skills_inventory": "https://app.notion.com/p/425fd84ad777811e92c5d0ff919a17ae",
+    "openbot_matrix": "https://app.notion.com/p/425fd84ad77781c0843ecf9b26144bbc"
+  },
+  "request": {
+    "title": "Fase 2 — aplicar mandatos, competências e rotinas aos dez agentes AIO",
+    "task": "Leia integralmente o blueprint docs/architecture/openbot-agent-operating-blueprints-phase2-2026-12-15.md e as fontes canônicas indicadas. Antes de qualquer mutação, faça readback do roster atual do OpenBot e confirme os dez códigos e IDs. Preserve todos os IDs e agentes existentes; não crie duplicatas. Atualize em lote as instruções/descrições dos dez agentes para incorporar somente o mandato, responsabilidades, entregáveis, limites, rotina diária e protocolo de handoff definidos no blueprint e nos perfis canônicos individuais. Preserve hierarquia e anti-jobs existentes; não promova perfil DRAFT a política aprovada; não invente autoridade de AG-05/AG-06, cuja hierarquia formal permanece A DEFINIR. Defina para cada agente uma rotina diária de trabalho conforme a seção individual do blueprint, usando somente mecanismo nativo já disponível no OpenBot, sem serviço externo. Antes de ativar qualquer agenda, leia o schema/campos e faça readback da configuração; se o horário/fuso for obrigatório e não houver configuração padrão documentada, não invente: registre o campo pendente e deixe a rotina como definição não agendada. Se o scheduler não permitir rotina diária nativa, não simule; documente o bloqueio. Rotinas devem trabalhar apenas sobre alterações/tarefas do escopo do agente, evitar varreduras integrais e relatórios repetidos, e permanecer silenciosas quando não houver mudança. Não alterar gpt-spec-watch, gpt-spec-hook, Bridge executor ou outros mecanismos da ponte. Para Skills: faça inventário read-only das Skills realmente disponíveis/carregáveis no OpenBot, leia versões e dependências, compare com a matriz candidata do blueprint e ENT-03; não instalar nem atribuir Skills nesta execução, pois o mapa consolidado precisa de aprovação específica do CEO após confirmação de compatibilidade. Não criar Skills, MCPs, integrações, credenciais, secrets, grants ou permissões; não alterar modelo/provedor nem gerar custo; manter openrouter/free onde já configurado. Não alterar outros repositórios ou fontes canônicas. Após atualizar as instruções, faça readback de cada agente, execute um teste positivo e negativo sintético por agente e um teste de rotina em modo controlado sem efeitos externos. Teste de handoff/ACK somente se o recurso nativo estiver disponível; caso contrário, marque NÃO TESTADO. AG-17 não pode auditar a própria execução; declare revisão interna se não houver reviewer distinto. Grave relatório JSON e Markdown conforme return-contract.md, atualize results/STATUS.md append-only e faça commit apenas de results/. Retorne matriz por agente: ID, instruções aplicadas, rotina definida/agendada, Skills disponíveis/candidatas (sem atribuição), teste positivo, teste negativo, handoff, readback, falhas e bloqueios. Não declarar OPERACIONAL se faltar configuração, rotina acionável, execução própria, teste e verificação.",
+    "allowed_mutations": [
+      "Atualizar instruções/descrições dos dez agentes AIO listados no blueprint, preservando IDs e mandatos canônicos.",
+      "Definir rotina diária individual e agendá-la somente se o scheduler nativo já suportar e todos os campos obrigatórios estiverem determinados sem inferência.",
+      "Executar testes sintéticos positivos, negativos e de rotina sem efeitos externos.",
+      "Ler e reportar inventário de Skills disponíveis no OpenBot."
+    ],
+    "explicitly_not_authorized": [
+      "Instalar ou atribuir Skills; aguardar aprovação consolidada específica após inventário de compatibilidade.",
+      "Criar Skills, MCPs, integrações, conectores, credenciais, secrets ou automações externas.",
+      "Ampliar grants, permissões, acesso, ferramentas ou Computer Use.",
+      "Alterar provedor/modelo, adquirir plano, iniciar trial, gerar custo ou usar serviços pagos.",
+      "Alterar rotinas da ponte, repositórios externos, documentos canônicos ou dados de produção.",
+      "Criar, excluir, duplicar, mover, renomear ou substituir agentes."
+    ],
+    "acceptance_criteria": [
+      "Readback inicial confirma os dez IDs únicos.",
+      "Mandato, responsabilidades, limites e entregáveis aplicados e lidos de volta para cada agente.",
+      "Rotina diária definida por agente; agendamento somente quando nativamente suportado e sem campos inferidos.",
+      "Inventário de Skills reais do OpenBot documentado; nenhuma Skill instalada/atribuída nesta execução.",
+      "Teste positivo e negativo sintético executado pelo próprio agente, com resultado e evidência.",
+      "Handoff/ACK testado apenas se suportado; limitações declaradas.",
+      "Relatório consolidado correlacionado no STATUS e readback dos arquivos de resultado."
+    ]
+  },
+  "restriction": "Executar apenas as mutações expressamente autorizadas acima no roster OpenBot AIO de dez agentes. Preservar IDs, perfis canônicos, anti-jobs, modelo gratuito e configurações de acesso existentes. Não ampliar permissões nem instalar Skills nesta execução. Parar e registrar bloqueio diante de ambiguidade, incompatibilidade, custo, acesso privilegiado, campo de agenda ausente ou risco. Nunca gravar segredos."
+}

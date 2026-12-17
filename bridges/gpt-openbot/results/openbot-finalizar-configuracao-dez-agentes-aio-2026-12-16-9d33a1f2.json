@@ -1,0 +1,224 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "openbot-finalizar-configuracao-dez-agentes-aio-2026-12-16",
+  "spec_path": "agents/specs/openbot-finalizar-configuracao-dez-agentes-aio-2026-12-16.json",
+  "spec_sha": "9d33a1f273d43678ee53177addf83c5585931db6",
+  "delivery_id": "polling-orca-executor-2026-12-16T2043Z",
+  "status": "failed",
+  "summary": "Execucao parcial/bloqueada: consolidacao read-only realizada (STATUS + resultados anteriores Fase2B/roster/healthcheck lidos; PONGs pendentes consolidados sem reenvio). Mutacoes OpenBot (atualizar perfis, atribuir skills, criar/ativar rotinas, testes por agente) NAO executadas: sessao Orca executor sem superficie nativa OpenBot (sem MCP/CLI/API/GUI exposta; openbot-cli ausente conforme acc0be73); editar DB local e adivinhar sao proibidos. Nenhuma alteracao aplicada.",
+  "evidence": {
+    "anti_race": "git fetch+pull --ff-only origin main executados antes da escrita; par (spec_path,spec_sha8) ausente no STATUS de origin/main no momento da verificacao (FOUND=False).",
+    "arvore_pre_execucao": "limpa (git status --short vazio).",
+    "spec_lida": {
+      "spec_id": "openbot-finalizar-configuracao-dez-agentes-aio-2026-12-16",
+      "spec_sha": "9d33a1f273d43678ee53177addf83c5585931db6",
+      "approved_by_ceo": true,
+      "execution_target": "ORCA_LOCAL",
+      "created_at": "2026-12-16T15:00:00-04:00",
+      "idade_no_momento": ">15 min (mutante aprovada; elegivel para executor Orca)"
+    },
+    "resultados_anteriores_lidos": [
+      "results/roster-openbot-inventory-2026-12-13-92f6b3c9.{json,md} (done)",
+      "results/fase2b-corrigir-ag21-skills-rotinas-testes-openbot-2026-12-15-163e7ee0.{json,md} (failed)",
+      "results/openbot-finalizar-runtime-dispatch-multiagente-2026-12-15-c2d58f17.{json,md} (completed/legado)",
+      "results/openbot-identificar-mecanismo-nativo-turno-agente-e-validar-dispatch-2026-12-15-d7220461.{json,md} (done)",
+      "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.{json,md} (done/partial)",
+      "results/diagnostico-execucao-gpt-spec-watch-e-fase2b-2026-12-16-89450956.{json,md} (done)",
+      "results/aio-openbot-healthcheck-runtime-readback-2026-12-16-acc0be73.{json,md} (done/partial)"
+    ],
+    "consolidacao_pongs_fase2b": {
+      "fonte": "acc0be73 + 80e0616f",
+      "ag04_preservado_sem_reenvio": {
+        "agent_id": "agent-e6fbad16-922b-4efa-b4be-99aae729da6a",
+        "message_id": "f7e35810-002c-4da5-9baa-19bd1c8212ab",
+        "reply_id": "808b82f3-b606-4ca5-90ab-f3ad42086e0a",
+        "data": "2026-12-15"
+      },
+      "pongs_localizados_no_historico_ag21": {
+        "AG-01": {
+          "agent_id": "agent-0512d340-7f34-41af-9b5b-eaad34e7a7f8",
+          "message_id": "d02b39c0-a686-4e42-8a7f-452a5391797a",
+          "pong_utc": "2026-12-16T00:18:16Z",
+          "status": "PONG localizado"
+        },
+        "AG-02": {
+          "agent_id": "agent-9391058a-1def-4677-b21d-4120cc3d40cb",
+          "message_id": "0cba340b-047b-45e9-8e66-2eda9cf792c1",
+          "pong_utc": "2026-12-16T00:18:28Z",
+          "status": "PONG localizado"
+        },
+        "AG-05": {
+          "agent_id": "agent-73949c74-6b9c-4ff1-9ffb-573d6fe0b800",
+          "message_id": "949cefce-0d25-4c50-b82e-8e470cd0ce8f",
+          "pong_utc": "2026-12-16T00:18:25Z",
+          "status": "PONG localizado"
+        },
+        "AG-06": {
+          "agent_id": "agent-397103c7-9a6e-480e-aaeb-a6b9a3dffb5f",
+          "message_id": "9ee107a7-dbea-452e-9db4-51f693e884d2",
+          "pong_utc": "2026-12-16T00:18:32Z",
+          "status": "PONG localizado"
+        },
+        "AG-08": {
+          "agent_id": "agent-ddc7b0dc-404d-4dcb-8047-acf713bc4197",
+          "message_id": "29cdfd86-10dd-4268-9305-62c736989800",
+          "pong_utc": "2026-12-16T00:18:44Z",
+          "status": "PONG localizado"
+        },
+        "AG-09": {
+          "agent_id": "agent-7ed10491-1c88-4c9b-a6a4-16656e52ff80",
+          "message_id": "b39bfc31-5861-4598-a362-16fd0d4b612a",
+          "pong_utc": "2026-12-16T00:18:52Z",
+          "status": "PONG localizado"
+        },
+        "AG-17": {
+          "agent_id": "agent-ebe72e02-d02a-42ac-b3c9-96407ab58726",
+          "message_id": "056be107-1484-4a3f-9c20-80a18ec47b42",
+          "pong_utc": "2026-12-16T00:18:56Z",
+          "status": "PONG localizado"
+        },
+        "AG-ORCH": {
+          "agent_id": "agent-421b6021-27cc-4b3d-a239-90a6e24c182a",
+          "message_id": "c7d59ebe-4702-4af2-ab9e-c4115961c5ee",
+          "pong_utc": null,
+          "status": "PONG NAO LOCALIZADO no snapshot acc0be73 (nao reenviado)"
+        }
+      },
+      "reenvio_realizado": false
+    },
+    "readback_ultimo_conhecido": {
+      "fonte": "acc0be73 (2026-12-16T02:05:24Z)",
+      "agentes_presentes_10_10": true,
+      "estados": {
+        "AG-01": "ready",
+        "AG-02": "ready",
+        "AG-04": "ready",
+        "AG-05": "ready",
+        "AG-06": "ready",
+        "AG-08": "ready",
+        "AG-09": "ready",
+        "AG-17": "ready",
+        "AG-21": "working(self)",
+        "AG-ORCH": "ready"
+      },
+      "queued_total": 0,
+      "campos_not_verified": [
+        "Local Scripts",
+        "provider/modelo efetivo",
+        "permissoes",
+        "MCPs",
+        "skills atribuidas",
+        "rotinas",
+        "backups",
+        "agentType/policy/profile via API"
+      ]
+    },
+    "matriz_por_agente_resumo": {
+      "AG-01": {
+        "id": "agent-0512d340-7f34-41af-9b5b-eaad34e7a7f8",
+        "documentado": "PARCIAL (fontes canonicas nao acessiveis neste workspace)",
+        "configurado": "NOT_VERIFIED",
+        "testado": "PARCIAL (PONG Fase2B localizado)",
+        "verificado": "PARCIAL (presenca/ready no acc0be73)",
+        "bloqueado": "mutacao OpenBot sem superficie nativa nesta sessao"
+      },
+      "AG-02": {
+        "id": "agent-9391058a-1def-4677-b21d-4120cc3d40cb",
+        "documentado": "PARCIAL",
+        "configurado": "NOT_VERIFIED",
+        "testado": "PARCIAL (PONG Fase2B localizado)",
+        "verificado": "PARCIAL",
+        "bloqueado": "mutacao OpenBot sem superficie nativa nesta sessao"
+      },
+      "AG-04": {
+        "id": "agent-e6fbad16-922b-4efa-b4be-99aae729da6a",
+        "documentado": "PARCIAL",
+        "configurado": "NOT_VERIFIED",
+        "testado": "PARCIAL (PONG 2026-12-15 preservado)",
+        "verificado": "PARCIAL",
+        "bloqueado": "mutacao OpenBot sem superficie nativa nesta sessao"
+      },
+      "AG-05": {
+        "id": "agent-73949c74-6b9c-4ff1-9ffb-573d6fe0b800",
+        "documentado": "PARCIAL",
+        "configurado": "NOT_VERIFIED",
+        "testado": "PARCIAL (PONG Fase2B localizado)",
+        "verificado": "PARCIAL",
+        "bloqueado": "mutacao OpenBot sem superficie nativa nesta sessao"
+      },
+      "AG-06": {
+        "id": "agent-397103c7-9a6e-480e-aaeb-a6b9a3dffb5f",
+        "documentado": "PARCIAL",
+        "configurado": "NOT_VERIFIED",
+        "testado": "PARCIAL (PONG Fase2B localizado)",
+        "verificado": "PARCIAL",
+        "bloqueado": "mutacao OpenBot sem superficie nativa nesta sessao"
+      },
+      "AG-08": {
+        "id": "agent-ddc7b0dc-404d-4dcb-8047-acf713bc4197",
+        "documentado": "PARCIAL",
+        "configurado": "NOT_VERIFIED",
+        "testado": "PARCIAL (PONG Fase2B localizado)",
+        "verificado": "PARCIAL",
+        "bloqueado": "mutacao OpenBot sem superficie nativa nesta sessao"
+      },
+      "AG-09": {
+        "id": "agent-7ed10491-1c88-4c9b-a6a4-16656e52ff80",
+        "documentado": "PARCIAL",
+        "configurado": "NOT_VERIFIED",
+        "testado": "PARCIAL (PONG Fase2B localizado)",
+        "verificado": "PARCIAL",
+        "bloqueado": "mutacao OpenBot sem superficie nativa nesta sessao"
+      },
+      "AG-17": {
+        "id": "agent-ebe72e02-d02a-42ac-b3c9-96407ab58726",
+        "documentado": "PARCIAL",
+        "configurado": "NOT_VERIFIED",
+        "testado": "PARCIAL (PONG Fase2B localizado)",
+        "verificado": "PARCIAL",
+        "bloqueado": "mutacao OpenBot sem superficie nativa nesta sessao"
+      },
+      "AG-21": {
+        "id": "agent-86cc7020-dba8-4ef1-9dbc-63a094555756",
+        "documentado": "PARCIAL",
+        "configurado": "NOT_VERIFIED",
+        "testado": "PARCIAL (self/executor; sem PONG Fase2B por papel)",
+        "verificado": "PARCIAL (working=self no acc0be73)",
+        "bloqueado": "mutacao OpenBot sem superficie nativa nesta sessao"
+      },
+      "AG-ORCH": {
+        "id": "agent-421b6021-27cc-4b3d-a239-90a6e24c182a",
+        "documentado": "PARCIAL",
+        "configurado": "NOT_VERIFIED",
+        "testado": "BLOQUEADO/PENDENTE (PONG Fase2B nao localizado no snapshot)",
+        "verificado": "PARCIAL (ready no acc0be73)",
+        "bloqueado": "mutacao OpenBot sem superficie nativa nesta sessao; PONG ausente"
+      }
+    },
+    "mutacoes_executadas": [],
+    "mutacoes_nao_executadas_motivo": "Spec mutante aprovada pelo CEO com alvos nomeados, porem a execucao requer mecanismo nativo OpenBot (readback detalhado de perfis/instrucoes/skills/rotinas/ferramentas/permissoes, edicao de perfis, atribuicao de skills, criacao/ativacao de rotinas, disparo de testes por turno de agente). Esta sessao executor (Orca/OpenCode) nao expoe MCP/CLI/API/GUI do OpenBot; openbot-cli ausente no runtime (evidencia acc0be73). GUI/UI alvo incerto/indisponivel e edicao de DB local proibida por guardrail. Nenhuma acao mutante foi tentada para evitar adivinhacao.",
+    "fontes_canonicas_acessibilidade": {
+      "agent_operating_guide": "NAO LOCALIZADA no workspace do bridge; sem conector Notion/doc nesta sessao",
+      "organizacao_v3_0": "NAO LOCALIZADA no workspace do bridge",
+      "registry": "NAO LOCALIZADA no workspace do bridge",
+      "perfis_individuais": "NAO LOCALIZADOS no workspace do bridge",
+      "acao": "lacuna registrada; GPT deve fornecer material especifico ou executar via canal com acesso OpenBot/UI"
+    },
+    "guardrails_respeitados": [
+      "Nenhum segredo/token/.env gravado",
+      "Nenhum DB local editado",
+      "Nenhum agent/profile/skill/rotina/config alterado",
+      "Nenhum ping reenviado",
+      "Nenhuma resposta simulada",
+      "Nenhuma spec editada/apagada",
+      "Nenhum force-push/branch"
+    ]
+  },
+  "artifacts": [
+    "results/openbot-finalizar-configuracao-dez-agentes-aio-2026-12-16-9d33a1f2.json",
+    "results/openbot-finalizar-configuracao-dez-agentes-aio-2026-12-16-9d33a1f2.md"
+  ],
+  "executor": "Orca (OpenCode) executor — polling",
+  "started_at": "2026-12-16T20:43:18Z",
+  "finished_at": "2026-12-16T20:50:00Z"
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "corrigir-allowlist-spec-legada-runtime-readback-2026-12-16",
+  "spec_path": "agents/specs/corrigir-allowlist-spec-legada-runtime-readback-2026-12-16.json",
+  "spec_sha": "67c4c737b4ba8117171d470e983dddfc779502e7",
+  "delivery_id": "orca-opencode-2026-12-16-67c4c737",
+  "status": "done",
+  "summary": "Allowlist exigida ja aplicada no commit a46bc91 (spec anterior f84186d6): scripts/spec-guard.mjs (legacySpecGaps, consumido por verify.mjs) contem exatamente [status, version, purpose] para aio-openbot-healthcheck-runtime-readback-2026-12-16.json, spec legada preservada (sha256 1ab6cd0e inalterado). Sem nova mudanca de guard neste run: npm test 59/59, verify ALL OK e CI success no commit de correcao.",
+  "evidence": {
+    "already_applied_by": "commit a46bc9157f13f102db29a0291c1cc03cb9a85b19 (fix(bridge): allowlist legacy runtime-readback spec gaps in guard), executado pela spec corrigir-ci-spec-legada-healthcheck-2026-12-16@f84186d6, cujo result registra esta spec 67c4c737 como pendente de adjudicacao no run seguinte, sem nova alteracao de guard",
+    "current_location_of_allowlist": "scripts/spec-guard.mjs linha 34: \"aio-openbot-healthcheck-runtime-readback-2026-12-16.json\": [\"status\", \"version\", \"purpose\"]; o objeto legacySpecGaps foi movido de scripts/verify.mjs para esse modulo na correcao a46bc91 e e consumido pelo verify via hasLegacyGap (scripts/verify.mjs importa specFieldOk/hasLegacyGap de ./spec-guard.mjs). Nenhuma alteracao de codigo foi necessaria ou feita neste run.",
+    "legacy_spec_preserved": {
+      "path": "agents/specs/aio-openbot-healthcheck-runtime-readback-2026-12-16.json",
+      "spec_sha": "acc0be735c8d7b094a0d2616b28d6ac150b4b08a",
+      "sha256": "1ab6cd0ee814a109da4dd506d9d9c23868284e1b555c5c4741224bd2cbfbba2d",
+      "unchanged": true,
+      "note": "sha256 identico ao registrado no diagnostico e no result f84186d6; a spec legada nao foi editada"
+    },
+    "new_specs_not_relaxed": "test/spec-guard.test.mjs comprova: spec ativa invalida sem status/version/purpose/created_at continua falhando em todos os campos omitidos; outro filename com os mesmos gaps nao herda o allowlist; a entrada da legada e exatamente [purpose, status, version] (deepEqual), sem execution_target, id ou created_at",
+    "tests": {
+      "npm_test": "59 pass / 0 fail (inclui os 4 testes de test/spec-guard.test.mjs: ativa valida, ativa invalida, legada exatamente nos 3 gaps, nao-heranca por outro filename)",
+      "verify": "node scripts/verify.mjs -> ALL OK; legada runtime-readback registrada como WARN allowlisted em status/version/purpose, nenhum FAIL"
+    },
+    "github_actions": {
+      "workflow": "Test OpenBot bridge",
+      "run_id": 49714026460,
+      "head_sha": "a46bc9157f13f102db29a0291c1cc03cb9a85b19",
+      "conclusion": "success",
+      "url": "https://github.com/wfjajara/gpt-openbot-bridge/actions/runs/49714026460",
+      "note": "CI do commit de correcao que aplica esta allowlist; este run nao introduziu commit de codigo"
+    },
+    "claim": {
+      "producer": "orca-opencode",
+      "file": "results/claims/corrigir-allowlist-spec-legada-runtime-readback-2026-12-16-67c4c737.json",
+      "claimed_at": "2026-12-16T04:03:14.840Z",
+      "claim_commit": "76b04b6"
+    },
+    "notion": "nenhuma pagina do Notion nomeada na spec; nada anexado"
+  },
+  "artifacts": [
+    "results/corrigir-allowlist-spec-legada-runtime-readback-2026-12-16-67c4c737.json",
+    "results/corrigir-allowlist-spec-legada-runtime-readback-2026-12-16-67c4c737.md"
+  ],
+  "executor": "Orca / OpenCode bridge executor (producer orca-opencode)",
+  "started_at": "2026-12-16T04:03:14Z",
+  "finished_at": "2026-12-16T04:04:10Z"
+}

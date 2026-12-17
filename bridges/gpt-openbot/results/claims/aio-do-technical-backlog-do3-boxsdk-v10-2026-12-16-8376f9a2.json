@@ -1,0 +1,10 @@
+{
+  "schema": "gpt-openbot-bridge/claim@1",
+  "spec_path": "agents/specs/aio-do-technical-backlog-do3-boxsdk-v10-2026-12-16.json",
+  "spec_sha": "8376f9a2c82527d71a305c17e1170039f7d6253e",
+  "spec_sha8": "8376f9a2",
+  "producer": "local-dispatcher",
+  "status": "claimed",
+  "claimed_at": "2026-12-16T18:11:34.205Z",
+  "updated_at": "2026-12-16T18:11:34.205Z"
+}

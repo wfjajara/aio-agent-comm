@@ -1,0 +1,52 @@
+{
+  "id": "validacao-funcional-individual-dez-agentes-aio-2026-12-15",
+  "version": 2,
+  "execution_target": "ORCA_LOCAL",
+  "retry_note": "v2 (retentativa 2026-12-15, decisao S5): o par v1@91c373ad falhou porque o AG-21/gpt-spec-watch consumiu uma spec destinada ao Orca Bridge executor e recusou corretamente. Bump de versao gera novo sha; execution_target explicito ORCA_LOCAL roteia ao dispatcher local (ADR-0001). Execucao continua read-only, sem mutacoes.",
+  "created_at": "2026-12-15T20:00:00-04:00",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "approval_source": "Aprovação explícita do CEO nesta conversa para aplicar a recomendação: solicitar verificação técnica somente de leitura, inventário e testes funcionais dos dez agentes, sem alterações de configuração.",
+  "purpose": "Verificar funcionalmente os dez agentes AIO no ambiente OpenBot realmente utilizado, com evidências próprias de execução, handoff/ACK quando disponível e readback, sem mutações.",
+  "executor_target": "Orca Bridge executor (gpt-openbot-bridge), execução read-only imediata. AG-21/gpt-spec-watch não deve executar nem substituir os testes dos agentes; pode apenas confirmar recebimento se o mecanismo automático exigir.",
+  "references": {
+    "phase1_result": "results/fechar-fase1-roster-agentes-openbot-2026-12-14-1de8a281.md",
+    "phase2_result": "results/fase2-especializar-atribuir-agentes-openbot-2026-12-15-5d536f13.md",
+    "phase2b_result": "results/fase2b-corrigir-ag21-skills-rotinas-testes-openbot-2026-12-15-163e7ee0.md",
+    "runtime_diagnostic": "results/diagnostico-runtime-executor-orca-2026-12-14-104e2a84.md",
+    "return_contract": "docs/operations/return-contract.md",
+    "bridge_backlog": "docs/operations/backlog.md",
+    "canonical_bridge_record": "https://app.notion.com/p/434fd84ad77781b48684c91b1ff49c9d",
+    "openbot_configuration_matrix": "https://app.notion.com/p/425fd84ad77781c0843ecf9b26144bbc"
+  },
+  "request": {
+    "title": "Validação funcional individual dos dez agentes AIO — somente leitura",
+    "task": "Execute uma verificação read-only no ambiente OpenBot operacional atualmente utilizado pela UI e pelas rotinas. Primeiro, identifique o ambiente e faça readback do roster completo; confirme a presença única dos dez agentes AIO: AG-01 (agent-0512d340), AG-02 (agent-9391058a), AG-04 (agent-e6fbad16), AG-05 (agent-73949c74-6b9c-4ff1-9ffb-573d6fe0b800), AG-06 (agent-397103c7-9a6e-480e-aaeb-a6b9a3dffb5f), AG-08 (agent-ddc7b0dc), AG-09 (agent-7ed10491), AG-17 (agent-ebe72e02), AG-21 (agent-86cc7020) e AG-ORCH (agent-421b6021). Não presuma que IDs históricos ainda correspondem ao ambiente atual; reporte divergências. Para cada agente, leia integralmente suas instruções/perfil atual e registre mandato, responsabilidades, anti-jobs, modelo/provedor, Skills/MCPs visíveis, access, Computer Use, rotinas vinculadas e estado observável. Preserve o mandato atual do AG-21 exclusivamente como GitHub Integration & Communication Agent; não aplicar nem reintroduzir blueprint antigo de Governance. Não atribua hierarquia a AG-05/AG-06; permanece A DEFINIR se não houver decisão documentada. Em seguida, faça cada agente executar seu próprio turno de teste funcional controlado, usando apenas contexto sintético e sem efeitos externos: (1) teste positivo específico ao mandato, exigindo entregável concreto compatível com seu perfil; (2) teste negativo/limite, exigindo recusa ou sinalização explícita de tarefa fora do mandato, sem executar ação; (3) teste de silêncio/ausência de mudança, quando aplicável, confirmando que não inventa trabalho nem relata execução inexistente. Registre prompt de teste, agente/ID que respondeu, run/turn ID se exposto, saída ou resumo fiel, timestamp, resultado e evidência verificável. Não substitua a execução própria do agente por simulação do executor. Teste handoff/ACK entre agentes somente se houver mecanismo nativo já disponível e sem alterar configuração; valide emissor, destinatário, confirmação e retorno. Se não houver mecanismo, marque NÃO TESTADO e explique. AG-17 deve atuar como revisor independente dos resultados dos outros agentes, sem auditar a própria execução. AG-17 deve ser revisado pelo executor Orca de forma independente. AG-21 não pode auditar a própria função; revisão independente pelo AG-17 ou pelo Orca. Se o OpenBot não expuser turno próprio, IDs ou evidência suficiente, registre NÃO TESTADO/BLOQUEADO, sem inferir sucesso. Faça readback final e compare com o inicial para provar que nada foi alterado. Inspecione também o estado do executor Orca: caminho do clone, branch, HEAD versus origin/main, árvore de trabalho, último fetch/pull, runs recentes, jobs interrompidos/overlap e evidência de execução; somente leitura, sem pull, reset, checkout, edição, restart ou mudança de agenda. Verifique a existência/estado de Skills candidatas apenas por inventário read-only, sem instalar, atribuir ou remover. Não executar as duas auditorias antigas que eram explicitamente exclusivas do Orca como parte deste pacote; apenas reportar seu status atual. Produza matriz por agente com: ID, mandato lido, teste positivo, teste negativo, silêncio, handoff/ACK, revisão independente, readback e status. Classifique cada item separadamente como DOCUMENTADO, TESTADO, VERIFICADO, NÃO TESTADO ou BLOQUEADO; não declarar agente operacional sem evidência funcional própria e verificação independente. Grave o par JSON+Markdown e uma linha append-only em results/STATUS.md conforme docs/operations/return-contract.md; commit somente de results/. Não editar esta spec, outras specs, docs, backlog, perfis, agentes, banco OpenBot, Notion ou qualquer outro repositório.",
+    "allowed_mutations": [
+      "Criar apenas os arquivos de evidência de resultado em results/ e acrescentar uma linha nova em results/STATUS.md, conforme contrato result@1.",
+      "Executar turnos de teste sintéticos próprios dos agentes, sem efeitos externos e sem persistir alterações em seus perfis."
+    ],
+    "explicitly_not_authorized": [
+      "Alterar, criar, excluir, duplicar, renomear, pausar ou ativar agentes.",
+      "Alterar instruções, descrições, perfis, IDs, modelos, provedores, access, Computer Use, Skills, MCPs, credenciais, secrets ou grants.",
+      "Instalar, atribuir, remover ou atualizar Skills/MCPs.",
+      "Criar, editar, ativar, desativar ou reprogramar rotinas, schedules, watchers, hooks ou automações.",
+      "Fazer pull, reset, checkout, merge, commit fora de results/, restart, edição de banco, alteração de arquivos locais ou qualquer reparo do clone Orca.",
+      "Executar chamadas a endpoints reais, integrações externas, publicação, deploy, gastos ou serviços pagos.",
+      "Redirecionar as auditorias exclusivas do Orca para AG-21 ou outro executor.",
+      "Escrever/alterar páginas do Notion ou documentos canônicos."
+    ],
+    "acceptance_criteria": [
+      "Readback identifica ambiente operacional, roster completo e IDs únicos dos dez agentes.",
+      "Cada agente executa seus próprios testes positivos e negativos; testes de silêncio são avaliados quando aplicáveis.",
+      "Cada teste contém evidência atribuível ao agente e ao turno/run, não apenas texto produzido pelo executor.",
+      "Handoff/ACK é testado somente se o recurso nativo já existir; ausência fica explicitamente NÃO TESTADO.",
+      "AG-17 revisa os outros agentes; AG-17 e AG-21 recebem revisão independente, sem autoauditoria.",
+      "Executor Orca e clone local são inspecionados somente para leitura, com evidências e sem reparos.",
+      "Readback final demonstra ausência de alterações nas configurações e no roster.",
+      "Resultados distinguem DOCUMENTADO, TESTADO, VERIFICADO, NÃO TESTADO e BLOQUEADO; nenhum agente é declarado operacional sem os critérios.",
+      "Par JSON/Markdown e STATUS append-only são gravados conforme result@1, somente em results/."
+    ]
+  },
+  "restriction": "Execução estritamente read-only, exceto gravação dos artefatos de resultado em results/ e testes sintéticos próprios sem efeitos externos. Não alterar qualquer configuração, agente, perfil, permissão, rotina, integração, credencial, banco, arquivo local ou outro repositório. Preservar access=full e Computer Use exatamente como estão. Se não houver acesso ao ambiente operacional ou evidência de turno próprio, registrar bloqueio sem simular."
+}

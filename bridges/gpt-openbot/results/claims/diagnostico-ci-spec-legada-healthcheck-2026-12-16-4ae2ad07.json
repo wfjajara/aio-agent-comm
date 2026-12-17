@@ -1,0 +1,10 @@
+{
+  "schema": "gpt-openbot-bridge/claim@1",
+  "spec_path": "agents/specs/diagnostico-ci-spec-legada-healthcheck-2026-12-16.json",
+  "spec_sha": "4ae2ad0750a3bbc323a139f4d2fd6dcd2d359547",
+  "spec_sha8": "4ae2ad07",
+  "producer": "orca-opencode",
+  "status": "done",
+  "claimed_at": "2026-12-16T03:43:36.490Z",
+  "updated_at": "2026-12-16T03:45:27.406Z"
+}
