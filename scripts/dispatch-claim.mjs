@@ -31,7 +31,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseDoneKeys, parseSpecCommitLog } from "./status-lib.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -80,8 +80,8 @@ function originStatusText() {
   return git(["show", "origin/main:results/STATUS.md"]);
 }
 
-export function collectPending() {
-  if (!dryRun) git(["fetch", "--quiet", "origin", "main"]);
+export function collectPending({ fetch = !dryRun } = {}) {
+  if (fetch) git(["fetch", "--quiet", "origin", "main"]);
   // Dry-run on a never-fetched clone has no origin/main ref: fall back to
   // HEAD (same fix as watch-bridge.mjs; round-2 review).
   let REF = "origin/main";
@@ -100,7 +100,9 @@ export function collectPending() {
   // log instead of two spawns per spec. Log is newest-first; the first
   // occurrence of a path wins.
   const specCommit = parseSpecCommitLog(git(["log", "--pretty=format:%H|%ct", "--name-only", REF, "--", "agents/specs"]));
-  const orca = [];
+  // Note: this local fallback queue is NOT canal 2 (ORCA_LOCAL / AIO Agent
+  // Bridge). Explicit ORCA_LOCAL and unidentified specs are blocked below.
+  const localOrcaDispatch = [];
   const openbotDirect = [];
   const blocked = [];
   for (const specPath of specPaths) {
@@ -145,10 +147,10 @@ export function collectPending() {
       blocked.push({ ...item, reason: "no-explicit-destination-route-to-canal-2" });
     }
   }
-  orca.sort((a, b) => a.commitTimeMs - b.commitTimeMs || a.specPath.localeCompare(b.specPath));
+  localOrcaDispatch.sort((a, b) => a.commitTimeMs - b.commitTimeMs || a.specPath.localeCompare(b.specPath));
   openbotDirect.sort((a, b) => a.commitTimeMs - b.commitTimeMs);
   blocked.sort((a, b) => a.commitTimeMs - b.commitTimeMs);
-  return { orca, openbotDirect, blocked };
+  return { localOrcaDispatch, openbotDirect, blocked };
 }
 
 // Dedicated executor clone: created from origin on first use, fast-forwarded
@@ -282,11 +284,14 @@ function classify(output) {
   return { kind: "generic", retryMs: 30 * 60 * 1000 };
 }
 
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+
+if (isMain) {
 const now = new Date();
-const { orca, openbotDirect, blocked } = collectPending();
-const oldestOrcaAgeMin = orca.length ? orca[0].ageMin : null;
+const { localOrcaDispatch, openbotDirect, blocked } = collectPending();
+const oldestLocalOrcaDispatchAgeMin = localOrcaDispatch.length ? localOrcaDispatch[0].ageMin : null;
 const summary = () =>
-  `BRIDGE_DISPATCH ${dryRun ? "DRY-RUN " : ""}ok queue_orca=${orca.length} queue_openbot_direct=${openbotDirect.length} queue_blocked=${blocked.length} oldest_orca_age_min=${oldestOrcaAgeMin ?? "-"} model=${MODEL}`;
+  `BRIDGE_DISPATCH ${dryRun ? "DRY-RUN " : ""}ok queue_local_orca_dispatch=${localOrcaDispatch.length} queue_openbot_direct=${openbotDirect.length} queue_blocked=${blocked.length} oldest_local_orca_dispatch_age_min=${oldestLocalOrcaDispatchAgeMin ?? "-"} model=${MODEL}`;
 
 for (const item of openbotDirect) console.log(`  queue_openbot_direct: ${item.specPath}@${item.sha8} age_min=${item.ageMin} (nunca local)`);
 for (const item of blocked) console.log(`  queue_blocked: ${item.specPath}@${item.sha8} age_min=${item.ageMin} reason=${item.reason} (nunca local sem roteamento explicito)`);
@@ -304,10 +309,10 @@ if (runningFresh && !dryRun) {
   process.exit(0);
 }
 
-// Pick the oldest eligible orca_local pending spec.
+// Pick the oldest eligible local-orca-dispatch pending spec.
 let pick = null;
 let blockedCount = 0; // pick-loop counter (distinct from queue_blocked list)
-for (const item of orca) {
+for (const item of localOrcaDispatch) {
   const key = `${item.specPath}@${item.sha8}`;
   const claim = state.claims[key];
   if (claim && claim.status === "done") continue;
@@ -319,7 +324,7 @@ for (const item of orca) {
 }
 
 if (!pick) {
-  const outcome = orca.length === 0 ? "idle-no-pending" : blockedCount > 0 ? "idle-waiting" : "idle";
+  const outcome = localOrcaDispatch.length === 0 ? "idle-no-pending" : blockedCount > 0 ? "idle-waiting" : "idle";
   console.log(`${summary()} outcome=${outcome}`);
   if (!dryRun) saveState(state);
   process.exit(0);
@@ -423,3 +428,4 @@ try {
 saveState(state);
 console.log(`${summary()} outcome=${outcome} claim=${pick.key} exit=${exitCode}`);
 process.exit(outcome.startsWith("failed") ? 1 : 0);
+}
