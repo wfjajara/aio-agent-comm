@@ -80,7 +80,7 @@ function originStatusText() {
   return git(["show", "origin/main:results/STATUS.md"]);
 }
 
-function collectPending() {
+export function collectPending() {
   if (!dryRun) git(["fetch", "--quiet", "origin", "main"]);
   // Dry-run on a never-fetched clone has no origin/main ref: fall back to
   // HEAD (same fix as watch-bridge.mjs; round-2 review).
@@ -138,7 +138,11 @@ function collectPending() {
       // explicit execution_target: needs explicit routing, not a guess.
       blocked.push({ ...item, reason: "legacy-executor_target-openbot-side" });
     } else {
-      orca.push(item);
+      // G5: specs sem execution_target/destination explícito não devem ser
+      // executadas implicitamente pelo canal 1. O bucket "orca" do canal 1
+      // é um executor local de canal 1, não o canal 2 (AIO Agent Bridge / ORCA_LOCAL).
+      // Roteamento só ocorre com destino explícito; caso contrário, bloqueia.
+      blocked.push({ ...item, reason: "no-explicit-destination-route-to-canal-2" });
     }
   }
   orca.sort((a, b) => a.commitTimeMs - b.commitTimeMs || a.specPath.localeCompare(b.specPath));
