@@ -14,8 +14,17 @@ Execução: `git subtree` preservou o histórico dos 3 repos de origem.
   `gpt-openbot-bridge-executor`, `orca/projects/ai-agent-bridge`.
 - ✅ Prova real: spec `gpt-openbot-ping-monorepo-cutover-2026-12-17-01` → webhook
   HTTP 202 → receipt `started` (run `01a75184`) → aguardando result do AG-21.
-- ⏳ Pendente CEO: instruções dos GPTs de spec → repo novo; arquivar repos antigos
-  após confirmar o result; `TELEGRAM_*`/`BRIDGE_NOTIFY_WEBHOOK_URL` opcionais.
+- ✅ Clone REAL do AG-21 repontado: `OpenBot/Agents/agent-86cc7020-...`
+  (workspacePath do agente — descoberto via `openbot.db`; os clones
+  `OpenBot/gpt-openbot-bridge` etc. também foram repontados).
+- ⏳ BLOQUEIO CEO (conta OpenBot): todos os modelos do AG-21 falham —
+  opencode free (quota diária esgotada), openrouter ("saved API key refused"),
+  antigravity/gemini ("internal service failure"). Ação: OpenBot → Settings →
+  colar chave OpenCode Go OU corrigir chave OpenRouter. A spec-ping fica
+  pendente e executa sozinha quando um modelo voltar.
+- ⏳ Pendente CEO: instruções dos GPTs de spec → repo novo (guia pronto em
+  `comms-hub/onboarding/gpt-spec-authoring.md`); arquivar repos antigos após
+  confirmar o result; `TELEGRAM_*`/`BRIDGE_NOTIFY_WEBHOOK_URL` opcionais.
 
 ## Layout
 
