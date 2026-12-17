@@ -3,6 +3,20 @@
 Decisão do CEO: um único repositório para toda a comunicação entre ferramentas AIO.
 Execução: `git subtree` preservou o histórico dos 3 repos de origem.
 
+## STATUS: CUTOVER EXECUTADO (2026-12-17 ~19:42Z)
+
+- ✅ Secrets `OPENBOT_WEBHOOK_URL`/`OPENBOT_WEBHOOK_SECRET` gravados no repo novo
+  (valores recuperados do Vault local do OpenBot + `openbot.db`, sem exibição).
+- ✅ Filtro do hook `gpt-spec-hook` atualizado para `wfjajara/aio-agent-comm`
+  (`projection_routine_webhooks.filters_json` em `openbot.db`).
+- ✅ Rotina `gpt-spec-watch` (AG-21) atualizada via `openbot-cli`.
+- ✅ Clones locais repontados: `OpenBot/gpt-openbot-bridge`, `OpenBot/bridge-repo`,
+  `gpt-openbot-bridge-executor`, `orca/projects/ai-agent-bridge`.
+- ✅ Prova real: spec `gpt-openbot-ping-monorepo-cutover-2026-12-17-01` → webhook
+  HTTP 202 → receipt `started` (run `01a75184`) → aguardando result do AG-21.
+- ⏳ Pendente CEO: instruções dos GPTs de spec → repo novo; arquivar repos antigos
+  após confirmar o result; `TELEGRAM_*`/`BRIDGE_NOTIFY_WEBHOOK_URL` opcionais.
+
 ## Layout
 
 ```
