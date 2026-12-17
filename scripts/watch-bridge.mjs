@@ -106,10 +106,23 @@ const specPaths = git(["ls-tree", "-r", "--name-only", REF, "agents/specs"])
 // (agent.spec.updated) remains the ack-primary channel; this polling is
 // reconciliation/notification only (ADR-0006).
 const specCommit = parseSpecCommitLog(git(["log", "--pretty=format:%H", "--name-only", REF, "--", "agents/specs"]));
+function specOrcaLocal(specPath) {
+  // G5: ORCA_LOCAL specs belong to canal 2 (ai-agent-bridge) and must not be
+  // reported as pending on canal 1 (they are never sent to OpenBot).
+  try {
+    const spec = JSON.parse(git(["show", `${REF}:${specPath}`]));
+    return spec?.execution_target === "ORCA_LOCAL" || spec?.destination === "ORCA_LOCAL";
+  } catch {
+    return false;
+  }
+}
+
 const pending = [];
 for (const specPath of specPaths) {
   const sha8 = (specCommit.get(specPath)?.shaFull || "").slice(0, 8);
-  if (sha8 && !doneKeys.has(`${specPath}@${sha8}`)) pending.push({ specPath, sha8 });
+  if (sha8 && !doneKeys.has(`${specPath}@${sha8}`) && !specOrcaLocal(specPath)) {
+    pending.push({ specPath, sha8 });
+  }
 }
 
 const state = loadState();
