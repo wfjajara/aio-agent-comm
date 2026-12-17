@@ -59,6 +59,15 @@ if (!/^[\w.\- ]{1,64}$/.test(producer)) {
   fail(2, "--producer must match /^[\\w.\\- ]{1,64}$/ (recorded publicly in the claim file)");
 }
 
+function readSpecForRouting() {
+  // Prefer origin/main: the claim is for the committed spec sha, so routing
+  // must be decided from the same authoritative content (never a dirty copy).
+  const txt = gitOk(["show", `origin/main:${specPath}`]);
+  try { if (txt) return JSON.parse(txt); } catch {}
+  const local = path.join(root, specPath);
+  try { return JSON.parse(fs.readFileSync(local, "utf8")); } catch { return null; }
+}
+
 if (!dryRun) git(["fetch", "--quiet", "origin", "main"]);
 // --spec-sha is a test override (producers omit it; sha then comes from git).
 let shaFull = argVal("--spec-sha") || "";
@@ -92,6 +101,20 @@ function readOriginClaim() {
   }
 }
 const originClaim = readOriginClaim();
+
+// G5 defense-in-depth: ORCA_LOCAL specs belong to canal 2 (AIO Agent Bridge /
+// authorized local Orca executor). The canal-1 OpenBot producer must not
+// claim/execute them. Controlled canal-2 operators must pass
+// --allow-orca-local explicitly; default is fail-closed refusal.
+const specForRouting = readSpecForRouting();
+const isOrcaLocal = !!(specForRouting && (specForRouting.execution_target === "ORCA_LOCAL" || specForRouting.destination === "ORCA_LOCAL"));
+const allowOrcaLocal = args.includes("--allow-orca-local");
+if (!updateStatus && !specForRouting) {
+  fail(4, `blocked-unknown-routing ${key} spec could not be read for routing check; refusing claim (fail-closed)`);
+}
+if (!updateStatus && isOrcaLocal && !allowOrcaLocal) {
+  fail(4, `blocked-orca-local ${key} execution_target=ORCA_LOCAL belongs to canal 2 (AIO Agent Bridge); do not claim in gpt-openbot-bridge`);
+}
 
 if (!updateStatus) {
   if (alreadyDone) fail(3, `already-done ${key} (STATUS pair present); nothing claimed`);

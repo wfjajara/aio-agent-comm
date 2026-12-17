@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
 import { isOrcaLocalSpec, notifyChangedSpecs } from "../scripts/notify-openbot.mjs";
+
+const repoRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 test("isOrcaLocalSpec detects ORCA_LOCAL specs", () => {
   assert.equal(isOrcaLocalSpec({ execution_target: "ORCA_LOCAL" }), true);
@@ -33,4 +38,29 @@ test("notifyChangedSpecs never posts ORCA_LOCAL specs to OpenBot", async () => {
   assert.equal(result.failures.length, 0);
   assert.equal(posted.length, 1);
   assert.ok(logged.some((l) => l.includes("Skipping agents/specs/orca.json")));
+});
+
+test("claim-spec refuses ORCA_LOCAL spec (G5 fail-closed)", () => {
+  const specPath = "agents/specs/openbot-finalizar-configuracao-dez-agentes-aio-2026-12-16.json";
+  const run = spawnSync(
+    process.execPath,
+    ["scripts/claim-spec.mjs", "--spec-path", specPath, "--producer", "gpt-spec-watch", "--dry-run"],
+    { cwd: repoRoot, encoding: "utf8" },
+  );
+  assert.equal(run.status, 4, `stderr=${run.stderr}`);
+  assert.match(run.stderr, /blocked-orca-local/);
+  assert.match(run.stderr, /canal 2/);
+});
+
+test("claim-spec allows OPENBOT_DIRECT spec dry-run classification", () => {
+  const specPath = "agents/specs/aio-openbot-healthcheck-runtime-readback-2026-12-16.json";
+  const run = spawnSync(
+    process.execPath,
+    ["scripts/claim-spec.mjs", "--spec-path", specPath, "--producer", "gpt-spec-watch", "--dry-run"],
+    { cwd: repoRoot, encoding: "utf8" },
+  );
+  // dry-run ok (0) or already claimed/done (3/4) are all routing-valid;
+  // the only forbidden outcome is blocked-orca-local.
+  assert.doesNotMatch(run.stderr, /blocked-orca-local/);
+  assert.ok([0, 3, 4].includes(run.status), `exit=${run.status} stderr=${run.stderr}`);
 });
