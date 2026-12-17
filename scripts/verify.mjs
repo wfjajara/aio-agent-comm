@@ -5,6 +5,7 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { specFieldOk, hasLegacyGap } from "./spec-guard.mjs";
+import { findChannelMixing } from "./channel-guard.mjs";
 
 const root = process.cwd();
 let failed = 0;
@@ -112,6 +113,7 @@ const specsDir = path.join(root, "agents", "specs");
 const specs = fs.existsSync(specsDir)
   ? fs.readdirSync(specsDir).filter((f) => f.endsWith(".json"))
   : [];
+const specsByPath = new Map();
 ok(`agent specs present (${specs.length})`, specs.length > 0);
 // legacySpecGaps + specFieldOk live in scripts/spec-guard.mjs (shared
 // with test/spec-guard.test.mjs) so the allowlist rule tested there is
@@ -129,6 +131,7 @@ for (const f of specs) {
   const isObject = data !== null && typeof data === "object" && !Array.isArray(data);
   ok(`spec is a JSON object: agents/specs/${f}`, isObject);
   if (!isObject) continue;
+  specsByPath.set(`agents/specs/${f}`, data);
   if (specFieldOk(data, "status")) {
     ok(`spec status required: agents/specs/${f}`, true);
   } else if (hasLegacyGap(f, "status")) {
@@ -210,6 +213,46 @@ for (const f of resultFiles) {
     const statusOk = ["done", "failed", "rejected_needs_approval"].includes(data.status);
     ok(`result@1 fields+status: results/${f}`, fieldsOk && statusOk);
   }
+}
+
+// 5a) channel separation hard gate: no NEW canal-1 (gpt-spec-watch)
+//     claim/result for an ORCA_LOCAL spec (canal 2 / AIO Agent Bridge).
+//     Pre-split history is allowlisted explicitly by filename in
+//     scripts/channel-guard.mjs.
+const claimsDir = path.join(resultsDir, "claims");
+const claimFiles = fs.existsSync(claimsDir)
+  ? fs.readdirSync(claimsDir).filter((f) => f.endsWith(".json")).sort()
+  : [];
+const claimRecords = [];
+for (const f of claimFiles) {
+  try {
+    claimRecords.push({ file: `results/claims/${f}`, data: JSON.parse(fs.readFileSync(path.join(claimsDir, f), "utf8")) });
+  } catch {
+    // unparsable claim is ignored here; claim files are evidence, not gates
+  }
+}
+const resultRecords = [];
+for (const f of resultFiles) {
+  try {
+    resultRecords.push({ file: `results/${f}`, data: JSON.parse(fs.readFileSync(path.join(resultsDir, f), "utf8")) });
+  } catch {
+    // result parse failure already reported above
+  }
+}
+const mixing = findChannelMixing({ specs: specsByPath, claims: claimRecords, results: resultRecords });
+const newMixing = mixing.filter((v) => !v.allowlisted);
+const historicalMixing = mixing.filter((v) => v.allowlisted);
+ok(
+  "channel separation: no new canal-1 ORCA_LOCAL claim/result",
+  newMixing.length === 0,
+  `${historicalMixing.length} historical allowlisted, ${newMixing.length} new`,
+);
+for (const v of newMixing) {
+  ok(
+    `channel separation ${v.kind} ${v.file}`,
+    false,
+    `canal 1 (${v.actor}) touched ORCA_LOCAL spec ${v.spec_path}; add to channel-guard allowlist only for pre-split history`,
+  );
 }
 
 // 5b) docs index integrity (estate P2): docs/README.md must link the living
