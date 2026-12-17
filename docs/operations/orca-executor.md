@@ -9,14 +9,21 @@ abaixo e grava o retorno `result@1` no contrato do produtor OpenBot
 (`docs/operations/return-contract.md`). Antes, esse papel era do vigia horario
 read-only (7434cffc), substituido por este executor.
 
+O retorno do canal 2 NAO e escrito a mao pelo executor: a task roda via
+`ai-agent-bridge` (destino `ORCA_LOCAL`, com `source_spec`) e o adaptador
+`ai-agent-bridge/scripts/export-gpt-result.mjs --bridge-repo <este-repo>`
+gera o par `.json`/`.md` e a linha do STATUS pelo helper
+`scripts/append-status.mjs` (idempotente, redigido). O executor apenas faz o
+commit/push do que o adaptador gerou.
+
 ## Separacao de canais (regra primeiro)
 
 - **Canal 2 (ORCA_LOCAL / OrcaDev / AIO Agent Bridge):** este executor Orca.
   Processa somente specs com `execution_target` (ou `destination`) = `ORCA_LOCAL`.
   O contrato/receiver/retorno direto do canal 2 vive em
   `C:\Users\WFJA\orca\projects\ai-agent-bridge` (`docs/operations/return-contract.md`).
-  O retorno voltado ao GPT ainda usa `results/` deste repo ate o retorno direto
-  ser ligado.
+  O retorno voltado ao GPT usa `results/` deste repo, mas SEMPRE via adaptador
+  `export-gpt-result.mjs` (envelope de retorno -> `result@1` + `.md` + STATUS).
 - **Canal 1 (OpenBot):** `gpt-spec-watch` processa apenas as demais specs
   (ex.: `OPENBOT_DIRECT`). Specs ORCA_LOCAL pertencem ao canal 2: o
   `gpt-spec-watch` deve pular sem claim/execucao/result, e `scripts/claim-spec.mjs`
@@ -59,12 +66,17 @@ vez de parar - qualquer outra sujeira continua sendo parada total.
    do OpenBot, páginas do Notion) só com `approved_by_ceo: true` **e** alvo
    explicitamente nomeado na spec. GUI/UI travada por timeout ou alvo incerto →
    result `failed` com evidência; nunca editar banco local na base da suposição.
-4. Result = par `.json`/`.md` + **uma** linha nova no STATUS (append-only),
-   schema `gpt-openbot-bridge/result@1`, commit **somente** de `results/`:
-   `feat(results): <spec_id> <spec_sha8>`, push em `main`.
+4. Result = task executada no `ai-agent-bridge` (destino `ORCA_LOCAL`,
+   `source_spec.spec_path/spec_sha/spec_id`) e exportada pelo adaptador:
+   `node scripts/export-gpt-result.mjs <taskId> --bridge-repo C:\Users\WFJA\orca\projects\gpt-openbot-bridge`.
+   O adaptador grava o par `.json`/`.md` (schema `gpt-openbot-bridge/result@1`)
+   e a linha única no STATUS via `scripts/append-status.mjs`. Commit **somente**
+   de `results/`: `feat(results): <spec_id> <spec_sha8>`, push em `main`.
+   Nunca escrever/appendar o par ou o STATUS à mão no executor Orca.
 5. **Encoding do STATUS é UTF-8 sem BOM.** Nunca PowerShell `Out-File` padrão
    (UTF-16LE) — foi esse bug do produtor anterior que colou `\0` entre caracteres
-   e linhas em 2026-12-14 (normalizado no mesmo dia). Append sempre via python/node.
+   e linhas em 2026-12-14 (normalizado no mesmo dia). A escrita fica com o
+   helper `scripts/append-status.mjs` chamado pelo adaptador.
 6. Se a spec indicar explicitamente uma página do Notion, o executor anexa uma
    seção curta de execução nela quando a ferramenta estiver disponível; falha do
    Notion nunca bloqueia o result — fica registrada na evidência.
