@@ -32,6 +32,7 @@ Detalhe das trancas anti-mistura: `bridges/gpt-openbot/docs/operations/orca-exec
 ```
 CHANNELS.md            ← matriz detalhada (transporte, exit codes, dono, last reviewed)
 channels/              ← 1 pasta por canal: narrativa, diagramas, latência, limitações
+onboarding/            ← guias para configurar ferramentas (ex.: gpt-spec-authoring.md)
 AGENTS.md              ← regras para agentes que escrevem aqui
 CONTRIBUTING.md        ← o que entra / o que NUNCA entra
 CHANGELOG.md           ← histórico
