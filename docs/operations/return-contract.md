@@ -73,7 +73,9 @@ rotinas dos Stewards executavam com maioria de sucesso.
 - `ORCA_LOCAL` = canal 2 (AIO Agent Bridge / OrcaDev). **Nunca** e
   executado/reivindicado pelo `gpt-spec-watch` (canal 1 OpenBot). O
   `gpt-spec-watch` deve pular essas specs sem claim, sem execucao e sem
-  gravar result.
+  gravar result. O helper `scripts/claim-spec.mjs` recusa claim ORCA_LOCAL
+  por padrao (exit 4); override controlado exige `--allow-orca-local` **e**
+  `CLAIM_ALLOW_ORCA_LOCAL=1` no ambiente.
 - Spec mutante sempre declara `approved_by_ceo: true`; sem a aprovacao
   o produtor grava `rejected_needs_approval` e nao executa a parte
   mutante (nunca executa por fallback).

@@ -108,7 +108,10 @@ const originClaim = readOriginClaim();
 // --allow-orca-local explicitly; default is fail-closed refusal.
 const specForRouting = readSpecForRouting();
 const isOrcaLocal = !!(specForRouting && (specForRouting.execution_target === "ORCA_LOCAL" || specForRouting.destination === "ORCA_LOCAL"));
-const allowOrcaLocal = args.includes("--allow-orca-local");
+// Override is double-gated: explicit CLI flag AND environment variable from
+// the controlled operator shell. A plain flag in a producer prompt is not
+// enough, so canal-1 agents cannot accidentally opt into ORCA_LOCAL claims.
+const allowOrcaLocal = args.includes("--allow-orca-local") && process.env.CLAIM_ALLOW_ORCA_LOCAL === "1";
 if (!updateStatus && !specForRouting) {
   fail(4, `blocked-unknown-routing ${key} spec could not be read for routing check; refusing claim (fail-closed)`);
 }

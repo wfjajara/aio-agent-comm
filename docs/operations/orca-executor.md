@@ -21,7 +21,8 @@ read-only (7434cffc), substituido por este executor.
   (ex.: `OPENBOT_DIRECT`). Specs ORCA_LOCAL pertencem ao canal 2: o
   `gpt-spec-watch` deve pular sem claim/execucao/result, e `scripts/claim-spec.mjs`
   recusa claim ORCA_LOCAL por padrao (fail-closed, exit 4). Operador controlado
-  do canal 2 que precisar usar o ledger deve passar `--allow-orca-local`.
+  do canal 2 que precisar usar o ledger precisa de dupla trava:
+  `--allow-orca-local` + `CLAIM_ALLOW_ORCA_LOCAL=1` no ambiente.
 
 ## Quem executa o que (sem corrida)
 

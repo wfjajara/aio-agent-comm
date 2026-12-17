@@ -45,11 +45,22 @@ test("claim-spec refuses ORCA_LOCAL spec (G5 fail-closed)", () => {
   const run = spawnSync(
     process.execPath,
     ["scripts/claim-spec.mjs", "--spec-path", specPath, "--producer", "gpt-spec-watch", "--dry-run"],
-    { cwd: repoRoot, encoding: "utf8" },
+    { cwd: repoRoot, encoding: "utf8", env: { ...process.env, CLAIM_ALLOW_ORCA_LOCAL: "" } },
   );
   assert.equal(run.status, 4, `stderr=${run.stderr}`);
   assert.match(run.stderr, /blocked-orca-local/);
   assert.match(run.stderr, /canal 2/);
+});
+
+test("claim-spec --allow-orca-local alone is not enough (requires env gate)", () => {
+  const specPath = "agents/specs/openbot-finalizar-configuracao-dez-agentes-aio-2026-12-16.json";
+  const run = spawnSync(
+    process.execPath,
+    ["scripts/claim-spec.mjs", "--spec-path", specPath, "--producer", "gpt-spec-watch", "--allow-orca-local", "--dry-run"],
+    { cwd: repoRoot, encoding: "utf8", env: { ...process.env, CLAIM_ALLOW_ORCA_LOCAL: "" } },
+  );
+  assert.equal(run.status, 4, `stderr=${run.stderr}`);
+  assert.match(run.stderr, /blocked-orca-local/);
 });
 
 test("claim-spec allows OPENBOT_DIRECT spec dry-run classification", () => {
