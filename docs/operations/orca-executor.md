@@ -1,33 +1,50 @@
 # Executor aguardando no Orca — specs executadas sem o CEO encaminhar link
 
 Desde 2026-12-14 o loop deixou de depender do CEO colar o link da spec no chat:
-uma automação do Orca (**Bridge executor (gpt-openbot-bridge)**, a cada 10 min)
-fica aguardando novas specs em `agents/specs/`, executa dentro dos guardrails
-abaixo e grava o retorno `result@1` — o mesmo contrato do produtor OpenBot
-(`docs/operations/return-contract.md`). Antes, esse papel era do vigia horário
-read-only (7434cffc), substituído por este executor.
+uma automacao do Orca (**Bridge executor (gpt-openbot-bridge)**, a cada 10 min)
+atua como **executor local do canal 2 (ORCA_LOCAL)** no repo
+`gpt-openbot-bridge` ate o retorno direto do AIO Agent Bridge estar ligado ao GPT.
+Ele le `agents/specs/`, executa somente specs ORCA_LOCAL dentro dos guardrails
+abaixo e grava o retorno `result@1` no contrato do produtor OpenBot
+(`docs/operations/return-contract.md`). Antes, esse papel era do vigia horario
+read-only (7434cffc), substituido por este executor.
 
-## Quem executa o quê (sem corrida)
+## Separacao de canais (regra primeiro)
 
-| Situação | Quem executa |
+- **Canal 2 (ORCA_LOCAL / OrcaDev / AIO Agent Bridge):** este executor Orca.
+  Processa somente specs com `execution_target` (ou `destination`) = `ORCA_LOCAL`.
+  O contrato/receiver/retorno direto do canal 2 vive em
+  `C:\Users\WFJA\orca\projects\ai-agent-bridge` (`docs/operations/return-contract.md`).
+  O retorno voltado ao GPT ainda usa `results/` deste repo ate o retorno direto
+  ser ligado.
+- **Canal 1 (OpenBot):** `gpt-spec-watch` processa apenas as demais specs
+  (ex.: `OPENBOT_DIRECT`). Specs ORCA_LOCAL pertencem ao canal 2: o
+  `gpt-spec-watch` deve pular sem claim/execucao/result, e `scripts/claim-spec.mjs`
+  recusa claim ORCA_LOCAL por padrao (fail-closed, exit 4). Operador controlado
+  do canal 2 que precisar usar o ledger deve passar `--allow-orca-local`.
+
+## Quem executa o que (sem corrida)
+
+| Situacao | Quem executa |
 |---|---|
-| Spec **read-only** (auditoria, inspeção, testes sintéticos/documentais) | Orca executa **na hora** em que detecta |
-| Spec **mutante aprovada** (`approved_by_ceo: true`) | Orca aguarda **15 min** (chance do OpenBot `gpt-spec-watch`); se ninguém executou, Orca executa dentro da restrição |
-| Spec **mutante sem aprovação** | Orca aguarda 15 min e então grava `rejected_needs_approval` (não executa a mutação) — o GPT vê o porquê no STATUS |
-| Ack imediato de recebimento | Webhook `gpt-spec-hook` (validação apenas; nunca escreve repo) |
+| Spec ORCA_LOCAL **read-only** (auditoria, inspecao, testes sinteticos/documentais) | Orca (canal 2) executa **na hora** em que detecta |
+| Spec ORCA_LOCAL **mutante aprovada** (`approved_by_ceo: true`) | Orca (canal 2) executa dentro da restricao; canal 1 nao disputa |
+| Spec ORCA_LOCAL **mutante sem aprovacao** | Orca grava `rejected_needs_approval` (nao executa a mutacao); o GPT ve o porque no STATUS |
+| Spec `OPENBOT_DIRECT` ou roteamento legado OpenBot | Canal 1 (`gpt-spec-watch`); este executor Orca pula silenciosamente |
+| Ack imediato de recebimento | Webhook `gpt-spec-hook` (validacao apenas; nunca escreve repo) |
 
-Anti-corrida: antes de escrever um result, o executor relê o `STATUS.md` de
-`origin/main` após novo fetch; se a spec já deixou de ser pendente (OpenBot
-executou), ele pula. Push rejeitado → fetch + ff-only + recheck + 1 retry.
+Anti-corrida: antes de escrever um result, o executor rele o `STATUS.md` de
+`origin/main` apos novo fetch; se a spec ja deixou de ser pendente, ele pula.
+Push rejeitado -> fetch + ff-only + recheck + 1 retry.
 
-Cadência e overlap (lição de 2026-12-14): a 5 min, dispatches sobrepostos
+Cadencia e overlap (licao de 2026-12-14): a 5 min, dispatches sobrepostos
 mataram turnos do executor antes do commit (`dispatch_failed`). Por isso a
-cadência atual é **10 min**, **1 spec por run** (a mais antiga) e commit
-imediato após gravar o result. Se um turno mesmo assim for interrompido, o
-próximo run encontra a árvore suja **somente** em `results/` (par + linha no
-STATUS de uma execução interrompida): nesse caso ele valida o par (JSON
+cadencia atual e **10 min**, **1 spec ORCA_LOCAL por run** (a mais antiga) e
+commit imediato apos gravar o result. Se um turno mesmo assim for interrompido,
+o proximo run encontra a arvore suja **somente** em `results/` (par + linha no
+STATUS de uma execucao interrompida): nesse caso ele valida o par (JSON
 parseia, sem segredos, linha do STATUS confere) e completa o commit/push em
-vez de parar — qualquer outra sujeira continua sendo parada total.
+vez de parar - qualquer outra sujeira continua sendo parada total.
 
 ## Guardrails do executor (resumo operacional)
 
@@ -35,7 +52,8 @@ vez de parar — qualquer outra sujeira continua sendo parada total.
    `git pull --ff-only origin main`. Árvore suja com mudança alheia → parar e
    reportar, sem tocar em nada. Nunca force-push, nunca branch de trabalho.
 2. Pendente = par (`spec_path`, `spec_sha8`) ausente no `results/STATUS.md`
-   (`exemplo.json` é fixture e nunca conta). Máx. 3 specs por run, mais antiga primeiro.
+   com `execution_target`/`destination` = `ORCA_LOCAL` (`exemplo.json` e fixture
+   e nunca conta). Max. 1 spec ORCA_LOCAL por run, a mais antiga primeiro.
 3. Mutação **fora deste repo** (outros repos, settings do GitHub, configuração/GUI
    do OpenBot, páginas do Notion) só com `approved_by_ceo: true` **e** alvo
    explicitamente nomeado na spec. GUI/UI travada por timeout ou alvo incerto →
