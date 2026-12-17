@@ -21,5 +21,7 @@ Repo novo, sem tags/releases ainda.
 - Proposta do Canal 3 (Claude → Orca/OpenBot): `channels/claude-code-local/`
   documenta que Claude Code local pode reusar o transporte do Canal 0
   (`openbot-cli`) sem código novo; opções A/B/C e decisões pendentes do CEO.
-  Matriz `CHANNELS.md` atualizada (canal 3 = proposto). Nenhum canal foi
-  implementado por esta mudança.
+- **Canal 3 aprovado (Opção A) em 2026-12-17:** reuso do Canal 0 como canal
+  local genérico. `CHANNELS.md`/`README.md` atualizados — Canal 0 renomeado
+  para "CLI local genérico" e Canal 3 marcado funcional via reuso. Runbook
+  adicionado ao `CLAUDE.md` global do CEO (fora deste repo).

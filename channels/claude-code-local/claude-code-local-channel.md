@@ -1,6 +1,8 @@
-# Canal 3 (proposto) — Claude Code local → OpenBot
+# Canal 3 — Claude Code local → OpenBot
 
-**Status: PROPOSTO — aguardando decisão do CEO.** Nada aqui está implementado.
+**Status: APROVADO — Opção A (reuso do Canal 0). Funcional desde 2026-12-17.**
+O runbook do transporte está na seção "OpenBot Local Channel" do `CLAUDE.md`
+global do CEO; a matriz `CHANNELS.md` registra o Canal 3 como funcional.
 **Data:** 2026-12-17 · **Autor:** sessão Devin/Orca (aiox-master).
 
 ## Contexto
@@ -58,11 +60,12 @@ Portanto o Canal 3 se divide em duas perguntas distintas:
 auditoria das execuções originadas no Claude Code. Opção C fica para o
 cenário "Claude web", que é outro produto.
 
-## Decisões pendentes do CEO
+## Decisões do CEO (2026-12-17)
 
-1. Claude Code local é o alvo do Canal 3, ou também Claude.ai web?
-2. Execuções Claude→OpenBot precisam de registro auditável (força Opção B)?
-3. Se Opção A: aprovar renomear o Canal 0 para "CLI local genérico" na matriz?
+1. ✅ Alvo = Claude Code local (não Claude.ai web).
+2. ✅ Sem exigência de auditoria formal — Opção A aceita; se execuções
+   Claude→OpenBot virarem rotina auditável, reabrir a Opção B.
+3. ✅ Canal 0 renomeado para "CLI local genérico" na matriz.
 
 ## Não-escopo
 

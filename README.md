@@ -10,9 +10,10 @@
 
 | # | Canal | Origem → Destino | Repo dono | Auditoria | Status | Última revisão |
 |---|---|---|---|---|---|---|
-| 0 | [Canal local CLI](channels/orca-openbot-local/orca-cli-local-channel.md) | Orca/OpenCode → OpenBot (neste PC) | [gpt-openbot-bridge](https://github.com/wfjajara/gpt-openbot-bridge) (docs) | sem registro em `results/` | ✅ funcional | 2026-12-16 |
+| 0 | [Canal local CLI](channels/orca-openbot-local/orca-cli-local-channel.md) | Qualquer agente local → OpenBot (neste PC) | [gpt-openbot-bridge](https://github.com/wfjajara/gpt-openbot-bridge) (docs) | sem registro em `results/` | ✅ funcional | 2026-12-17 |
 | 1 | Canal 1 | GPT web → OpenBot (via GitHub + AG-21) | [gpt-openbot-bridge](https://github.com/wfjajara/gpt-openbot-bridge) | `results/STATUS.md` | ✅ funcional | 2026-12-16 |
 | 2 | Canal 2 | GPT web → Orca (`ORCA_LOCAL`) | [ai-agent-bridge](https://github.com/wfjajara/ai-agent-bridge) | `results/STATUS.md` via adaptador | ✅ funcional | 2026-12-16 |
+| 3 | [Canal 3](channels/claude-code-local/claude-code-local-channel.md) | Claude Code local → OpenBot (reuso do Canal 0) | este repo (docs); transporte = Canal 0 | sem registro em `results/` | ✅ funcional via reuso | 2026-12-17 |
 
 **Mapa mental e fluxogramas do canal local:** [channels/orca-openbot-local/orca-cli-local-diagrams.md](channels/orca-openbot-local/orca-cli-local-diagrams.md).
 
