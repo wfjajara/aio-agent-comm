@@ -1,0 +1,19 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "validar-fallback-llm-openbot-ag21-2026-12-18",
+  "spec_path": "agents/specs/validar-fallback-llm-openbot-ag21-2026-12-18.json",
+  "spec_sha": "a73554332e43d381ece86c7d956c6d3a8a16ca0d",
+  "delivery_id": "polling-2026-12-18T19:22:00Z",
+  "status": "failed",
+  "summary": "Não foi possível acessar a configuração global de LLM do OpenBot (credenciais/API não disponíveis neste contexto). A auditoria read-only requer consulta ao control plane do OpenBot; sem acesso, não se pode verificar a cadeia de fallback, order de modelos, failover ou proteção de consumo pago.",
+  "evidence": {
+    "tentativa": "Polling gpt-spec-watch executado; claim criado localmente (commit 1fcae77); sem token de acesso OpenBot nem endpoint de configuração global disponível para leitura.",
+    "restricao": "READ-ONLY conforme spec; sem credenciais para OpenBot Settings API."
+  },
+  "artifacts": [
+    "results/validar-fallback-llm-openbot-ag21-2026-12-18-a7355433.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-18T19:22:00Z",
+  "finished_at": "2026-12-18T19:25:00Z"
+}
