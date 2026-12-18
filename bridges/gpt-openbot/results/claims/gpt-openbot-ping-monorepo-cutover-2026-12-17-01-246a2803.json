@@ -1,0 +1,10 @@
+{
+  "schema": "gpt-openbot-bridge/claim@1",
+  "spec_path": "agents/specs/gpt-openbot-ping-monorepo-cutover-2026-12-17-01.json",
+  "spec_sha": "246a280352d6d8450ec7ac2975ee5631e55772b6",
+  "spec_sha8": "246a2803",
+  "producer": "gpt-spec-watch",
+  "status": "claimed",
+  "claimed_at": "2026-12-18T14:50:03.496Z",
+  "updated_at": "2026-12-18T14:50:03.496Z"
+}
