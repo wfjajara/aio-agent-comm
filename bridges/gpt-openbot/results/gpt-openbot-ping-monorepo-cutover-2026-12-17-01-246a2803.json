@@ -1,0 +1,37 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "gpt-openbot-ping-monorepo-cutover-2026-12-17-01",
+  "spec_path": "agents/specs/gpt-openbot-ping-monorepo-cutover-2026-12-17-01.json",
+  "spec_sha": "246a280352d6d8450ec7ac2975ee5631e55772b6",
+  "delivery_id": "polling-2026-12-18T14:37:00Z",
+  "status": "done",
+  "summary": "GPT -> OpenBot recebido e processado. A rotina gpt-spec-watch (AG-21) encontrou a spec no clone local do monorepo aio-agent-comm em bridges/gpt-openbot, registrou claim e executou o teste read-only do cutover, gravando o retorno no contrato v1.",
+  "evidence": {
+    "confirmation": "GPT -> OpenBot recebido e processado",
+    "routine_received_event": "gpt-spec-watch (run agendada para 2026-12-18T14:37:00Z; recebimento por polling do repo wfjajara/aio-agent-comm, bridge em bridges/gpt-openbot/)",
+    "routine_processed_spec": "gpt-spec-watch",
+    "executor_agent": "AG-21 (agent-86cc7020-dba8-4ef1-9dbc-63a094555756)",
+    "native_run_identifier": "nao exposto pelo runtime desta sessao; OPENCODE_SESSION_ID=ses_d7662dc7dffegPBkHNxVlCh2xj",
+    "spec_path": "agents/specs/gpt-openbot-ping-monorepo-cutover-2026-12-17-01.json",
+    "spec_sha": "246a280352d6d8450ec7ac2975ee5631e55772b6",
+    "spec_sha8": "246a2803",
+    "delivery_id": "polling-2026-12-18T14:37:00Z",
+    "message_id": "nao disponivel nesta execucao por polling (sem webhook deliveryId)",
+    "claim_file": "results/claims/gpt-openbot-ping-monorepo-cutover-2026-12-17-01-246a2803.json",
+    "claim_producer": "gpt-spec-watch",
+    "claimed_at": "2026-12-18T14:50:03.496Z",
+    "claim_commit": "9ac96db47450ce36720fdfe84d04bf5ce0c67a4d",
+    "migration_note": "MIGRATION.md registra que esta spec passou pelo webhook com HTTP 202 e receipt started (run 01a75184); esse receipt nao foi reverificado nesta sessao, que a processou por polling.",
+    "started_at": "2026-12-18T14:50:03Z",
+    "finished_at": "2026-12-18T14:50:40Z",
+    "quota_limitations": "Nenhum erro de quota nesta execucao.",
+    "restriction_compliance": "Execucao READ-ONLY: apenas o retorno no contrato v1 (result json/md, linha append-only em results/STATUS.md) e o claim. Nenhum agente, rotina, skill, permissao, workflow ou secret foi alterado.",
+    "pending_detection_note": "Apos a migracao monorepo (subtree), git log -1 sem --follow devolve o commit de importacao a44b7614 para todas as specs antigas; a correlacao com STATUS usou a historia preservada (git log --follow). Assim, nenhuma spec antiga ja registrada foi reexecutada. A unica outra spec com sha novo, openbot-finalizar-configuracao-dez-agentes-aio-2026-12-16 (bb72820e), tem execution_target ORCA_LOCAL e foi pulada sem claim, execucao ou result."
+  },
+  "artifacts": [
+    "results/gpt-openbot-ping-monorepo-cutover-2026-12-17-01-246a2803.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-18T14:50:03Z",
+  "finished_at": "2026-12-18T14:50:40Z"
+}
