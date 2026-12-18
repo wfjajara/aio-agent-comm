@@ -1,0 +1,36 @@
+{
+  "id": "auditoria-estabilizacao-aio-agent-comm-orca-2026-12-18",
+  "version": 1,
+  "created_at": "2026-12-18",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "execution_target": "ORCA_LOCAL",
+  "purpose": "Auditar e estabilizar a integração Orca/OpenCode e a migração do AIO Agent Communication Hub para o monorepo, corrigindo em branch isolada somente problemas confirmados e documentando os limites de validação.",
+  "request": {
+    "title": "AIO Agent Communication — auditoria técnica e estabilização pós-monorepo",
+    "context": "Projeto: AIO Digital Office. Frente: Agent Ecosystem & Multiplatform Operations. Escopo restrito à arquitetura de comunicação GPT ↔ Orca, GPT ↔ OpenBot e Orca ↔ OpenBot no repositório wfjajara/aio-agent-comm. A revisão remota read-only já identificou: (1) OrcaRunner existe e está registrado na CLI, mas ADR-0002/backlog/IMPLEMENTATION-STATUS ainda dizem que não há implementação; (2) o caminho de cancelamento em OrcaRunner chama worker-stop com o mesmo AbortSignal já abortado; (3) o código não demonstra a validação canônica do worktree/path descrita na ADR nem passa --worktree; (4) testes G1–G6 e e2e-canal2 usam MockRunner/fake spawner, não execução real do Orca CLI; (5) CHANNELS.md e return-contract divergem sobre o destino do retorno do Canal 2; (6) MIGRATION.md mistura cutover executado com etapas antigas ainda listadas como pendentes. O monorepo já recebeu prova de retorno GPT→OpenBot/AG-21 por polling (spec gpt-openbot-ping-monorepo-cutover-2026-12-17-01, status done).",
+    "scope": [
+      "Confirmar clone Orca usado para o monorepo: caminho, remote, branch, HEAD, working tree e existência de clones antigos; somente leitura, sem reset, checkout, pull ou alteração de remote.",
+      "Inventariar referências em prompts/workspaces/configurações do Orca que ainda apontem para gpt-openbot-bridge, ai-agent-bridge ou aio-comms-hub; apenas relatar, sem editar configurações locais do usuário.",
+      "Revisar bridges/ai-agent/src/runners/orcaRunner.js, registro na CLI, receiver, retorno, export-gpt-result e contratos associados.",
+      "Validar a falha potencial de cancelamento: worker-stop recebe ctx.signal já abortado. Criar teste unitário determinístico com spawner fake e corrigir em branch isolada, se confirmado.",
+      "Validar o vínculo task.workspace_dir ↔ worktree Orca. Implementar verificação fail-closed e seleção explícita de worktree apenas se a interface atual do CLI permitir comprovação sem iniciar worker; caso contrário, documentar bloqueio e não inventar enforcement.",
+      "Reconciliar ADR-0002, backlog, IMPLEMENTATION-STATUS, README, verification, return-contract, comms-hub/CHANNELS.md e MIGRATION.md com o código e evidências atuais; corrigir documentação contraditória em branch isolada.",
+      "Verificar os três canais: Canal 0 CLI local Orca→OpenBot; Canal 1 GPT→OpenBot; Canal 2 GPT→Orca. Separar teste unitário, CI, teste de transporte, execução real e retorno verificado.",
+      "Executar npm run check, npm test e node scripts/verify.mjs em bridges/ai-agent; verificar os workflows CI relevantes e registrar commits/SHAs e resultados."
+    ],
+    "execution_rules": {
+      "allowed": "Read-only inspection; local zero-cost CLI help/version queries; tests unitários, mocks e verificações locais sem chamada a provider; correções reversíveis em branch isolada; commits e push somente na branch de trabalho; readback do diff e dos resultados.",
+      "prohibited": "Não alterar main, não fazer merge, não criar PR para merge automático, não force-push, não arquivar repositórios antigos, não apagar/renomear/mover clones ou arquivos, não alterar secrets, tokens, webhooks, rotinas OpenBot, permissões, configurações globais, prompts/workspaces locais do usuário ou credenciais; não executar worker real que possa consumir tokens/créditos ou saldo pago; não acionar Auto Router pago; não instalar dependências pagas; não modificar outros projetos ou frentes.",
+      "no_live_provider": "Nenhum teste pode iniciar worker que chame modelo/provider. Se um teste real do Orca exigir execução de modelo, parar antes do start e registrar como NÃO TESTADO por risco de consumo de cota/saldo."
+    },
+    "deliverables": [
+      "Relatório de auditoria com achados classificados, caminho/arquivo, evidência e severidade.",
+      "Matriz dos três canais separando IMPLEMENTADO, TESTADO, VERIFICADO e SYNCED.",
+      "Correções de código/documentação somente em branch isolada, com testes reproduzindo cada correção; sem merge.",
+      "Readback do clone Orca e inventário das referências antigas sem expor segredos.",
+      "Retorno JSON+Markdown pelo contrato existente e atualização append-only do results/STATUS.md no local canônico definido pelo contrato."
+    ],
+    "completion_criteria": "Cada achado deve estar corrigido e testado com evidência, ou permanecer explicitamente aberto/bloqueado com motivo e próxima ação. Nenhum teste de provider, gasto, alteração de configuração externa, merge ou arquivamento. O relatório deve esclarecer o que foi realmente validado e o que depende de execução local ou decisão do CEO."
+  }
+}
