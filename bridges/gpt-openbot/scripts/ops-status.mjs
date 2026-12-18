@@ -34,7 +34,8 @@ function gitOk(args2) {
 }
 
 if (!offline) gitOk(["fetch", "--quiet", "origin", "main"]);
-const statusText = gitOk(["show", "origin/main:results/STATUS.md"]) || "";
+const repoPrefix = (gitOk(["rev-parse", "--show-prefix"]) || "").trim();
+const statusText = gitOk(["show", `origin/main:${repoPrefix}results/STATUS.md`]) || "";
 const clean = statusText.replace(/\0/g, "");
 
 // Tolerant pair extraction via shared parser (status-lib.mjs, S2):
@@ -55,7 +56,10 @@ const queues = { canal1_openbot_direct: [], canal2_orca_local: [], legacy_no_tar
 // (log is newest-first, so the first occurrence of a path wins) + git grep
 // for explicit routing. Per-spec git spawns (~3/spec) made this panel take
 // >90s on this host.
-const specCommit = parseSpecCommitLog(gitOk(["log", "--pretty=format:%H|%ct", "--name-only", "origin/main", "--", "agents/specs"]) || "");
+const specCommit = parseSpecCommitLog(
+  gitOk(["log", "--pretty=format:%H|%ct", "--name-only", "origin/main", "--", "agents/specs", ...(repoPrefix ? [":/agents/specs"] : [])]) || "",
+  repoPrefix,
+);
 function grepSpecRouting(value) {
   const set = new Set();
   const pattern = `"execution_target"[[:space:]]*:[[:space:]]*"${value}"|"destination"[[:space:]]*:[[:space:]]*"${value}"`;
@@ -101,7 +105,7 @@ const mixing = [];
   for (const rel of tree) {
     const m = rel.match(candidateRe);
     if (!m || !orcaBasenames.has(m[2])) continue;
-    const raw = gitOk(["show", `origin/main:${rel}`]);
+    const raw = gitOk(["show", `origin/main:${repoPrefix}${rel}`]);
     if (!raw) continue;
     let data;
     try { data = JSON.parse(raw); } catch { continue; }

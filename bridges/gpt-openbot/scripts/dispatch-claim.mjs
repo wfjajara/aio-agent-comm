@@ -85,8 +85,13 @@ function saveState(state) {
 
 // parseDoneKeys: shared parser in scripts/status-lib.mjs (S2 refactor).
 
+let repoPrefix = "";
+try {
+  repoPrefix = git(["rev-parse", "--show-prefix"]).trim();
+} catch {}
+
 function originStatusText() {
-  return git(["show", "origin/main:results/STATUS.md"]);
+  return git(["show", `origin/main:${repoPrefix}results/STATUS.md`]);
 }
 
 export function collectPending({ fetch = !dryRun } = {}) {
@@ -99,7 +104,7 @@ export function collectPending({ fetch = !dryRun } = {}) {
   } catch {
     REF = "HEAD";
   }
-  const doneKeys = parseDoneKeys(git(["show", `${REF}:results/STATUS.md`]));
+  const doneKeys = parseDoneKeys(git(["show", `${REF}:${repoPrefix}results/STATUS.md`]));
   const specPaths = git(["ls-tree", "-r", "--name-only", REF, "agents/specs"])
     .split(/\r?\n/)
     .filter((p) => p.endsWith(".json") && path.basename(p) !== "exemplo.json")
@@ -108,7 +113,10 @@ export function collectPending({ fetch = !dryRun } = {}) {
   // Batched newest-commit lookup (ADR-0004 + S2 shared parser): ONE git
   // log instead of two spawns per spec. Log is newest-first; the first
   // occurrence of a path wins.
-  const specCommit = parseSpecCommitLog(git(["log", "--pretty=format:%H|%ct", "--name-only", REF, "--", "agents/specs"]));
+  const specCommit = parseSpecCommitLog(
+    git(["log", "--pretty=format:%H|%ct", "--name-only", REF, "--", "agents/specs", ...(repoPrefix ? [":/agents/specs"] : [])]),
+    repoPrefix,
+  );
   // Note: this local fallback queue is NOT canal 2 (ORCA_LOCAL / AIO Agent
   // Bridge). Explicit ORCA_LOCAL and unidentified specs are blocked below.
   const localOrcaDispatch = [];
@@ -124,7 +132,7 @@ export function collectPending({ fetch = !dryRun } = {}) {
     const commitTimeMs = entry.commitSec ? entry.commitSec * 1000 : now;
     let spec = null;
     try {
-      spec = JSON.parse(git(["show", `${REF}:${specPath}`]));
+      spec = JSON.parse(git(["show", `${REF}:${repoPrefix}${specPath}`]));
     } catch {}
     const item = {
       specPath,
@@ -217,7 +225,7 @@ function executorPrompt(item) {
     `Passos obrigatorios:`,
     `1. git fetch origin e avance main com git pull --ff-only (nunca force-push, nunca crie branch). Se divergir, pare e responda blocked-alvo divergente, sem gravar nada.`,
     `2. Leia results/STATUS.md e docs/operations/return-contract.md inteiros. Recalcule a pendencia: se ja existir linha no STATUS com (${item.specPath}, ${item.sha8}), pare sem gravar nada (anti-duplicidade).`,
-    `3. Leia a spec canonica com git show origin/main:${item.specPath}. Obedeça integralmente execution_authority/constraints/restricoes da spec. Se a spec pedir acao mutante e approved_by_ceo nao for true, grave rejected_needs_approval conforme o contrato e nao execute a parte mutante.`,
+    `3. Leia a spec canonica com git show origin/main:${repoPrefix}${item.specPath}. Obedeça integralmente execution_authority/constraints/restricoes da spec. Se a spec pedir acao mutante e approved_by_ceo nao for true, grave rejected_needs_approval conforme o contrato e nao execute a parte mutante.`,
     `4. Execute a spec no escopo dela (read-only quando a spec assim exigir). Fonte inacessivel = registrar NAO VERIFICADO com endpoint/status/limitacao. Nunca emita segredos, tokens ou .env. Revalide contagens historicas antes de afirmar qualquer estado atual.`,
     `5. Grave o retorno do contrato v1: results/<basename>-<spec_sha8>.json (schema gpt-openbot-bridge/result@1, status done|failed|rejected_needs_approval, evidence sem segredos) e .md (Resultado/Resumo/Evidencias/Pendencias). Adicione a linha ao results/STATUS.md SOMENTE via helper: node scripts/append-status.mjs --spec-path ${item.specPath} --status <done|failed|rejected_needs_approval> --files results/<basename>-<spec_sha8>.json,results/<basename>-<spec_sha8>.md . Nunca faca append manual no STATUS (exit 3 do helper = par duplicado: pare sem commitar). O arquivo de claim em results/claims/ ja foi commitado e pushed pelo dispatcher antes desta sessao: nao o altere.`,
     `6. Commit SOMENTE do par de results desta spec + linha do STATUS: feat(results): ${item.specId} ${item.sha8}. Push em origin main; se falhar, fetch e tente mais uma vez; persistindo, pare e reporte.`,

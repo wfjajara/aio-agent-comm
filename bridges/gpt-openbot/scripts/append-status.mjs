@@ -57,16 +57,21 @@ function git(args2) {
   return execFileSync("git", args2, { cwd: root, encoding: "utf8", timeout: 60000, stdio: ["ignore", "pipe", "pipe"] });
 }
 
+let repoPrefix = "";
+try {
+  repoPrefix = git(["rev-parse", "--show-prefix"]).trim();
+} catch {}
+
 let specSha = argVal("--spec-sha") || "";
 if (!specSha) {
   try {
     git(["fetch", "--quiet", "origin", "main"]);
-    specSha = git(["log", "-1", "--format=%H", "origin/main", "--", specPath]).trim();
+    specSha = git(["log", "-1", "--follow", "--format=%H", "origin/main", "--", specPath]).trim();
   } catch {}
 }
 if (!specSha) {
   try {
-    specSha = git(["log", "-1", "--format=%H", "HEAD", "--", specPath]).trim();
+    specSha = git(["log", "-1", "--follow", "--format=%H", "HEAD", "--", specPath]).trim();
   } catch {}
 }
 if (!/^[0-9a-f]{8,40}$/.test(specSha)) fail(2, "could not determine spec sha (git log failed)");
@@ -105,7 +110,7 @@ if (!dryRun) {
   } catch {}
 }
 try {
-  const originClean = git(["show", "origin/main:results/STATUS.md"]).replace(/\0/g, "");
+  const originClean = git(["show", `origin/main:${repoPrefix}results/STATUS.md`]).replace(/\0/g, "");
   if (pairRe.test(originClean)) {
     fail(3, `duplicate pair already in origin/main STATUS: ${specPath}@${sha8}`);
   }

@@ -92,3 +92,19 @@ test("parseSpecCommitLog: empty input and paths before any header are ignored", 
   assert.equal(parseSpecCommitLog(null).size, 0);
   assert.equal(parseSpecCommitLog("agents/specs/orphan.json\n4444444444444444444444444444444444444444\nagents/specs/y.json").has("agents/specs/orphan.json"), false);
 });
+
+test("parseSpecCommitLog: strips monorepo prefix and preserves pre-migration paths", () => {
+  const log = [
+    "5555555555555555555555555555555555555555|1797536512",
+    "bridges/gpt-openbot/agents/specs/new.json",
+    "bridges/gpt-openbot/agents/specs/edited.json",
+    "",
+    "6666666666666666666666666666666666666666|1797475324",
+    "agents/specs/edited.json",
+    "agents/specs/legacy.json",
+  ].join("\n");
+  const map = parseSpecCommitLog(log, "bridges/gpt-openbot/");
+  assert.equal(map.get("agents/specs/new.json")?.shaFull, "5555555555555555555555555555555555555555");
+  assert.equal(map.get("agents/specs/edited.json")?.shaFull, "5555555555555555555555555555555555555555");
+  assert.equal(map.get("agents/specs/legacy.json")?.shaFull, "6666666666666666666666666666666666666666");
+});

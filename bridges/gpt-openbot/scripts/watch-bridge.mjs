@@ -75,7 +75,12 @@ const REF = (() => {
   }
 })();
 
-const statusText = git(["show", `${REF}:results/STATUS.md`]);
+let repoPrefix = "";
+try {
+  repoPrefix = git(["rev-parse", "--show-prefix"]).trim();
+} catch {}
+
+const statusText = git(["show", `${REF}:${repoPrefix}results/STATUS.md`]);
 const rows = [];
 for (const line of statusText.split(/\r?\n/)) {
   const m = line.match(/^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/);
@@ -105,12 +110,15 @@ const specPaths = git(["ls-tree", "-r", "--name-only", REF, "agents/specs"])
 // on this host and pile up behind the scheduler (ADR-0004). The webhook
 // (agent.spec.updated) remains the ack-primary channel; this polling is
 // reconciliation/notification only (ADR-0006).
-const specCommit = parseSpecCommitLog(git(["log", "--pretty=format:%H", "--name-only", REF, "--", "agents/specs"]));
+const specCommit = parseSpecCommitLog(
+  git(["log", "--pretty=format:%H", "--name-only", REF, "--", "agents/specs", ...(repoPrefix ? [":/agents/specs"] : [])]),
+  repoPrefix,
+);
 function specOrcaLocal(specPath) {
   // G5: ORCA_LOCAL specs belong to canal 2 (ai-agent-bridge) and must not be
   // reported as pending on canal 1 (they are never sent to OpenBot).
   try {
-    const spec = JSON.parse(git(["show", `${REF}:${specPath}`]));
+    const spec = JSON.parse(git(["show", `${REF}:${repoPrefix}${specPath}`]));
     return spec?.execution_target === "ORCA_LOCAL" || spec?.destination === "ORCA_LOCAL";
   } catch {
     return false;

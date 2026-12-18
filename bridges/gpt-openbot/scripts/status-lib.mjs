@@ -54,7 +54,7 @@ export function failedPairAlertKey(pairKey) {
 // Parses ONE batched `git log --pretty=format:%H[|%ct] --name-only`
 // output (newest-first) into path -> { shaFull, commitSec|null }.
 // The first occurrence of a path wins (it is the newest commit).
-export function parseSpecCommitLog(logText) {
+export function parseSpecCommitLog(logText, prefix = "") {
   const specCommit = new Map();
   let cur = null;
   for (const line of String(logText || "").split(/\r?\n/)) {
@@ -63,7 +63,8 @@ export function parseSpecCommitLog(logText) {
       cur = { shaFull: h[1], commitSec: h[2] ? Number(h[2]) : null };
       continue;
     }
-    const p = line.trim();
+    const raw = line.trim();
+    const p = prefix && raw.startsWith(prefix) ? raw.slice(prefix.length) : raw;
     if (p && cur && !specCommit.has(p)) specCommit.set(p, cur);
   }
   return specCommit;

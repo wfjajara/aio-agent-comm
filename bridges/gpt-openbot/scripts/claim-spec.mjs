@@ -59,10 +59,12 @@ if (!/^[\w.\- ]{1,64}$/.test(producer)) {
   fail(2, "--producer must match /^[\\w.\\- ]{1,64}$/ (recorded publicly in the claim file)");
 }
 
+const repoPrefix = (gitOk(["rev-parse", "--show-prefix"]) || "").trim();
+
 function readSpecForRouting() {
   // Prefer origin/main: the claim is for the committed spec sha, so routing
   // must be decided from the same authoritative content (never a dirty copy).
-  const txt = gitOk(["show", `origin/main:${specPath}`]);
+  const txt = gitOk(["show", `origin/main:${repoPrefix}${specPath}`]);
   try { if (txt) return JSON.parse(txt); } catch {}
   const local = path.join(root, specPath);
   try { return JSON.parse(fs.readFileSync(local, "utf8")); } catch { return null; }
@@ -72,9 +74,9 @@ if (!dryRun) git(["fetch", "--quiet", "origin", "main"]);
 // --spec-sha is a test override (producers omit it; sha then comes from git).
 let shaFull = argVal("--spec-sha") || "";
 if (!/^[0-9a-f]{40}$/.test(shaFull)) {
-  shaFull = gitOk(["log", "-1", "--format=%H", "origin/main", "--", specPath])?.trim() || "";
+  shaFull = gitOk(["log", "-1", "--follow", "--format=%H", "origin/main", "--", specPath])?.trim() || "";
 }
-if (!shaFull) shaFull = gitOk(["log", "-1", "--format=%H", "HEAD", "--", specPath])?.trim() || "";
+if (!shaFull) shaFull = gitOk(["log", "-1", "--follow", "--format=%H", "HEAD", "--", specPath])?.trim() || "";
 if (!/^[0-9a-f]{40}$/.test(shaFull)) fail(2, `could not determine spec sha for ${specPath}`);
 const sha8 = shaFull.slice(0, 8);
 const basename = path.basename(specPath, ".json");
@@ -85,14 +87,14 @@ const key = `${specPath}@${sha8}`;
 // Already done? (STATUS pair present => result already recorded.)
 let statusText = "";
 try {
-  statusText = git(["show", "origin/main:results/STATUS.md"]);
+  statusText = git(["show", `origin/main:${repoPrefix}results/STATUS.md`]);
 } catch {}
 const cleanStatus = statusText.replace(/\0/g, "");
 const pairRe = new RegExp(`${specPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*[,|]\\s*${sha8}(?![0-9a-f])`);
 const alreadyDone = pairRe.test(cleanStatus);
 
 function readOriginClaim() {
-  const txt = gitOk(["show", `origin/main:${claimRel}`]);
+  const txt = gitOk(["show", `origin/main:${repoPrefix}${claimRel}`]);
   if (!txt) return null;
   try {
     return JSON.parse(txt);

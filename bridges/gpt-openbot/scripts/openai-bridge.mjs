@@ -151,7 +151,11 @@ export async function summarizeWithApi({ config, input, instructions, maxOutputT
 }
 
 function gitShow(root, refPath) {
-  return execFileSync("git", ["show", `origin/main:${refPath}`], { cwd: root, encoding: "utf8", timeout: 30000 });
+  let prefix = "";
+  try {
+    prefix = execFileSync("git", ["rev-parse", "--show-prefix"], { cwd: root, encoding: "utf8", timeout: 30000 }).trim();
+  } catch {}
+  return execFileSync("git", ["show", `origin/main:${prefix}${refPath}`], { cwd: root, encoding: "utf8", timeout: 30000 });
 }
 
 export async function summarizeResult({ root, row, config, fetchImpl }) {
