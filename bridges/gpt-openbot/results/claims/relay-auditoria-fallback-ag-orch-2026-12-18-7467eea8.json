@@ -1,0 +1,10 @@
+{
+  "schema": "gpt-openbot-bridge/claim@1",
+  "spec_path": "agents/specs/relay-auditoria-fallback-ag-orch-2026-12-18.json",
+  "spec_sha": "7467eea8982dd27c51434949bfa65709dba6c168",
+  "spec_sha8": "7467eea8",
+  "producer": "gpt-spec-watch",
+  "status": "claimed",
+  "claimed_at": "2026-12-19T02:43:30.714Z",
+  "updated_at": "2026-12-19T02:43:30.714Z"
+}
