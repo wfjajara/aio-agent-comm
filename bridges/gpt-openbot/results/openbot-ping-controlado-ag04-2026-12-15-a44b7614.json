@@ -1,0 +1,28 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "openbot-ping-controlado-ag04-2026-12-15",
+  "spec_path": "agents/specs/openbot-ping-controlado-ag04-2026-12-15.json",
+  "spec_sha": "a44b761429f13934b56f26b51bd5addd26abb6a5",
+  "delivery_id": "canal2-canal2-openbot-ping-controlado-ag04-2026-12-15a44b7614",
+  "status": "failed",
+  "summary": "timed out after 120000ms",
+  "evidence": {
+    "channel": "orca_local",
+    "task_id": "ba02cf6b-85cf-451e-9819-ed26fd15cd35",
+    "correlation_id": "openbot-ping-controlado-ag04-2026-12-15a44b7614",
+    "return_status": "UNKNOWN",
+    "idempotency_key": "canal2-openbot-ping-controlado-ag04-2026-12-15a44b7614",
+    "executor": "opencode",
+    "result_status": "timeout",
+    "exit_code": null,
+    "session_id": "ses_d74a87e72ffecMbNsZD5SjMGLZ",
+    "error": "timed out after 120000ms",
+    "output_excerpt": "{\"type\":\"step_start\",\"timestamp\":1797634110158,\"sessionID\":\"ses_d74a87e72ffecMbNsZD5SjMGLZ\",\"part\":{\"id\":\"prt_28b57b2ce001giEao04vgGbVYm\",\"sessionID\":\"ses_d74a87e72ffecMbNsZD5SjMGLZ\",\"messageID\":\"msg_28b579d4e001etbTGIGQEAQm2K\",\"type\":\"step-start\",\"snapshot\":\"2e2ff60e80544fdd073b21d346ca8ddf784c0082\"}}\r\n{\"type\":\"tool_use\",\"timestamp\":1797634110752,\"sessionID\":\"ses_d74a87e72ffecMbNsZD5SjMGLZ\",\"part\":{\"partID\":\"prt_28b57b2f7001KJ3jmVdEcAcrCD\",\"sessionID\":\"ses_d74a87e72ffecMbNsZD5SjMGLZ\",\"messageID\":\"msg_28b579d4e001etbTGIGQEAQm2K\",\"type\":\"tool\",\"id\":\"call-ce03c8a4-b38c-4daa-8df1-7e1cb2d48995\",\"tool\":\"glob\",\"state\":{\"status\":\"completed\",\"input\":{\"pattern\":\"**/openbot-ping-controlado-ag04-2026-12-15.json\"},\"output\":\"C:\\\\Users\\\\WFJA\\\\orca\\\\projects\\\\gpt-openbot-bridge\\\\bridges\\\\gpt-openbot\\\\agents\\\\specs\\\\openbot-ping-controlado-ag04-2026-12-15.json\",\"title\":\"glob\",\"metadata\":{\"metadata\":{\"count\":1,\"truncated\":false},\"content\":[{\"type\":\"text\",\"text\":\"C:\\\\Users\\\\WFJA\\\\orca\\\\projects\\\\gpt-openbot-bridge\\\\bridges\\\\gpt-openbot\\\\agents\\\\specs\\\\openbot-ping-controlado-ag04-2026-12-15.json\"}],\"providerCall\":{\"executed\":false},\"providerResult\":{\"executed\":false},\"rawInput\":\"{\\\"pattern\\\": \\\"**/openbot-ping-controlado-ag04-2026-12-15.json\\\"}\"},\"time\":{\"start\":1797634110199,\"end\":1797634110752}}}}\r\n{\"type\":\"step_finish\",\"timestamp\":1797634111513,\"sessionID\":\"ses_d74a87e72ffecMbNsZD5SjMGLZ\",\"part\":{\"id\":\"prt_28b57b8190018MMTalBPncB37K\",\"sessionID\":\"ses_d74a87e72ffecMbNsZD5SjMGLZ\",\"messageID\":\"msg_28b579d4e001etbTGIGQEAQm2K\",\"type\":\"step-finish\",\"reason\":\"tool-calls\",\"snapshot\":\"2e2ff60e80544fdd073b21d346ca8ddf784c0082\",\"cost\":0,\"tokens\":{\"input\":3481,\"output\":47,\"reasoning\":83,\"cache\":{\"read\":0,\"write\":0}}}}\r\n{\"type\":\"step_start\",\"timestamp\":1797634112292,\"sessionID\":\"ses_d74a87e72ffecMbNsZD5SjMGLZ\",\"part\":{\"id\":\"prt_28b57bb24001omf3upFirKiwrI\",\"sessionID\":\"ses_d74a87e72ffecMbNsZD5SjMGLZ\",\"messageID\":\"msg_28b57b8650018wjYnqZw6pCAP3\",\"type\":\"step-start\",\"snapshot\":\"2e2ff60e80544fdd07..."
+  },
+  "artifacts": [
+    "results/openbot-ping-controlado-ag04-2026-12-15-a44b7614.md"
+  ],
+  "executor": "Orca/AIO Agent Bridge (ORCA_LOCAL, executor=opencode)",
+  "started_at": "2026-12-18T22:47:56Z",
+  "finished_at": "2026-12-18T22:51:31Z"
+}
