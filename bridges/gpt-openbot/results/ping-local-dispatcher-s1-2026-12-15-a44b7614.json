@@ -1,0 +1,28 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "ping-local-dispatcher-s1-2026-12-15",
+  "spec_path": "agents/specs/ping-local-dispatcher-s1-2026-12-15.json",
+  "spec_sha": "a44b761429f13934b56f26b51bd5addd26abb6a5",
+  "delivery_id": "canal2-canal2-ping-local-dispatcher-s1-2026-12-15-a44b7614",
+  "status": "failed",
+  "summary": "OpenCode permission configuration could not be verified; refusing to run: verification command did not complete cleanly",
+  "evidence": {
+    "channel": "orca_local",
+    "task_id": "36ae16ad-710a-444e-b521-df6ea12bca13",
+    "correlation_id": "ping-local-dispatcher-s1-2026-12-15-a44b7614",
+    "return_status": "FAILED",
+    "idempotency_key": "canal2-ping-local-dispatcher-s1-2026-12-15-a44b7614",
+    "executor": "opencode",
+    "result_status": "failed",
+    "exit_code": null,
+    "session_id": null,
+    "error": "OpenCode permission configuration could not be verified; refusing to run: verification command did not complete cleanly",
+    "output_excerpt": ""
+  },
+  "artifacts": [
+    "results/ping-local-dispatcher-s1-2026-12-15-a44b7614.md"
+  ],
+  "executor": "Orca/AIO Agent Bridge (ORCA_LOCAL, executor=opencode)",
+  "started_at": "2026-12-22T06:37:27Z",
+  "finished_at": "2026-12-22T06:48:02Z"
+}
