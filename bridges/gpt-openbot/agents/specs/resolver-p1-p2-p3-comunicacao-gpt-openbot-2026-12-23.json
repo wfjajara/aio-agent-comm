@@ -1,0 +1,23 @@
+{
+  "id": "resolver-p1-p2-p3-comunicacao-gpt-openbot-2026-12-23",
+  "version": 1,
+  "created_at": "2026-12-23T20:00:00-04:00",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "approval_source": "Autorizacao explicita do CEO nesta conversa em 2026-12-23 ('Autorizado') para resolver as pendencias P1, P2 e P3 da auditoria AUDITORIA-COMUNICACAO-GPT-OPENBOT-GITHUB-2026-12-23.md, dentro dos limites descritos nesta spec.",
+  "purpose": "Resolver e comprovar as pendencias urgentes P1-P3 da comunicacao GPT-OpenBot via GitHub, preservando credenciais, dados e configuracoes fora do escopo.",
+  "execution_target": "OPENBOT_DIRECT",
+  "mode": "diagnostic_and_scoped_repair",
+  "request": {
+    "title": "Resolver pendencias P1-P2-P3 da ponte GPT-OpenBot",
+    "task": "Atue como AG-21 via gpt-spec-watch. Leia a auditoria de 2026-12-23 e reconcilie-a com MIGRATION.md e o estado real atual. Execute em sequencia: (P1) verificar somente a presenca/ausencia dos nomes OPENBOT_WEBHOOK_URL e OPENBOT_WEBHOOK_SECRET nos GitHub Actions Secrets do repositorio wfjajara/aio-agent-comm, usando apenas metadados/listagem (ex.: gh secret list); nunca ler, imprimir, copiar, alterar, rotacionar ou registrar valores. Se ambos existirem, marcar P1 confirmado por metadado; se faltar algum, reportar que exige entrada manual pelo CEO e nao tentar criar segredo. (P2) ler o estado real do hook gpt-spec-hook no OpenBot, incluindo filtro de repositorio e se aceita wfjajara/aio-agent-comm. Se o filtro estiver ausente/incorreto, corrigir SOMENTE o filtro do repositorio para wfjajara/aio-agent-comm, preservando endpoint, segredo, algoritmo, demais filtros e demais hooks; fazer readback. Se a configuracao nao puder ser lida ou a correcao exigir substituir URL/secret, parar essa subetapa e reportar bloqueio. (P3) inspecionar estado do servico OpenBot, rotina gpt-spec-watch, agente executor, active/enabled, intervalo, ultima execucao, contagem e causa dos skipped. Corrigir apenas o que for estritamente necessario para restaurar a execucao da rotina: preservar texto da instrucao, agente, modelo, ferramentas e demais rotinas. Se o servico precisar de reinicio, primeiro confirmar que nao ha execucoes de agentes/tarefas em andamento; reiniciar somente se estiver seguro e registrar antes/depois. Se a causa for intervalo ou metadado da rotina, alterar somente o campo comprovadamente causador, usando o menor ajuste necessario e preservando todo o restante. Fazer readback completo. Ao final, provocar/confirmar o processamento desta propria spec e gravar resultado no contrato v1. Nao declarar resolvido se apenas a configuracao existir; exigir evidencia de execucao e resultado correlacionado.",
+    "restriction": "Escopo autorizado exclusivamente P1, P2 e P3 da auditoria de 2026-12-23. Proibido exibir ou alterar credenciais/secrets; proibido rotacionar URL/secret; proibido modificar workflows, permissões, outros hooks, outros agentes, texto de instrução, modelo, ferramentas, rotinas alheias, arquivos fora do bridge, ou realizar deploy, gastos, contratação ou alterações destrutivas. Preservar histórico. Se houver bloqueio, não improvisar nem ampliar escopo.",
+    "acceptance_criteria": [
+      "P1: presença dos dois nomes de secrets confirmada por metadados, sem leitura de valores; ou bloqueio manual claramente documentado.",
+      "P2: filtro do hook gpt-spec-hook confirmado como wfjajara/aio-agent-comm por readback; ou bloqueio documentado.",
+      "P3: causa dos skipped identificada, correção mínima aplicada se segura, e metadados da rotina/serviço lidos novamente.",
+      "Resultado da spec correlacionado por spec_path e spec_sha8 no STATUS.md, com evidência sem segredos.",
+      "Status individual de cada P1/P2/P3 distinguindo APROVADO, IMPLEMENTADO, TESTADO e VERIFICADO."
+    ]
+  }
+}
