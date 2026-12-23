@@ -1,0 +1,17 @@
+# Runtime state & temp artifacts
+.bridge-ops-state.json
+*.ps1
+*.py
+*.txt
+*~
+
+# Vendor frozen snapshots (out of scope)
+.aiox-core/
+.agents/
+
+# Temporary debug scripts (Dec 15)
+calc_shas.ps1
+check_pending.py
+find_pending.ps1
+add_pending_status.py
+response.txt

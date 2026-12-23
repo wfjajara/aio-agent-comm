@@ -1,0 +1,800 @@
+{
+  "schema": "aio-openbot-healthcheck/report@1",
+  "generated_at": "2026-12-22T20:13:50.824Z",
+  "spec": {
+    "id": "aio-openbot-healthcheck-2026-12-16",
+    "path": "agents/specs/aio-openbot-healthcheck-2026-12-16.json",
+    "sha": "a44b761429f13934b56f26b51bd5addd26abb6a5",
+    "sha8": "a44b7614",
+    "version": 2
+  },
+  "commit_sha": "2d5ecc79117daf73b3702d6c199b43d64ebe09ac",
+  "sending": "disabled_read_only_prototype",
+  "environment": {
+    "platform": "win32",
+    "node": "v26.15.1",
+    "live_runtime_access": "BLOCKED"
+  },
+  "cli": {
+    "available": false,
+    "command": null,
+    "version": null,
+    "version_exit": null,
+    "list_exit": null,
+    "listed_count": 0,
+    "canonical_live_match": null,
+    "env_presence_by_name_only": {
+      "OPENBOT_WEBHOOK_URL": false,
+      "OPENBOT_WEBHOOK_SECRET": false
+    },
+    "note": "openbot-cli nao encontrado neste ambiente (esperado fora do PC do CEO); executar o mesmo comando la para readback ao vivo"
+  },
+  "roster_size": 10,
+  "agents": [
+    {
+      "code": "AG-01",
+      "id": "agent-0512d340-7f34-41af-9b5b-eaad34e7a7f8",
+      "presence": {
+        "live_cli": "NOT_VERIFIED",
+        "note": "openbot-cli nao disponivel neste ambiente; presenca ao vivo nao verificada",
+        "historical": [
+          {
+            "status": "ready",
+            "queuedMessages": 0,
+            "timestamp": "2026-12-16T00:18:00Z",
+            "source": {
+              "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+              "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+            }
+          }
+        ]
+      },
+      "local_scripts": {
+        "ceo_confirmation": "NOT_VERIFIED",
+        "ceo_confirmation_basis": "campo estruturado local_scripts_ceo_confirmation ausente ou invalido; texto livre nao e inferido",
+        "ceo_confirmation_source": null,
+        "basis": "campo estruturado local_scripts_ceo_confirmation ausente ou invalido; texto livre nao e inferido",
+        "technical_readback": "NOT_VERIFIED"
+      },
+      "configuration": {
+        "status": "NOT_VERIFIED",
+        "detail": "provider/modelo, reasoning, access, permissions, MCPs, skills, rotinas e backups exigem readback ao vivo do runtime; nao presumidos a partir de evidencia historica"
+      },
+      "communication": {
+        "stages": {
+          "CREATED": true,
+          "SENT": true,
+          "RECEIVED": false,
+          "ACKED": true,
+          "QUEUED": true,
+          "PROCESSING": false,
+          "REPLIED": false,
+          "RESULT_WRITTEN": true,
+          "VERIFIED": false
+        },
+        "classification": "PARTIAL_SENT_QUEUED_REPLY_PENDING",
+        "sent": [
+          {
+            "message_id": "d02b39c0-a686-4e42-8a7f-452a5391797a",
+            "delivery_id": "33e7b4a2-2f90-4098-bd2d-b95e16708e98",
+            "status": "queued",
+            "response_status": "pending",
+            "validation_status": "PARTIAL",
+            "agent_id": "agent-0512d340-7f34-41af-9b5b-eaad34e7a7f8",
+            "timestamp": "2026-12-16T00:18:32Z",
+            "source": {
+              "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+              "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+            }
+          }
+        ],
+        "replies": []
+      },
+      "dedupe": {
+        "code": "AG-01",
+        "decision": "SKIP_ALREADY_SENT_REPLY_PENDING",
+        "action": "never-send",
+        "reason": "one ping already sent and queued (Fase 2B 2026-12-16); resending would duplicate the test",
+        "source": [
+          {
+            "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+            "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+          }
+        ]
+      },
+      "has_evidence": true
+    },
+    {
+      "code": "AG-02",
+      "id": "agent-9391058a-1def-4677-b21d-4120cc3d40cb",
+      "presence": {
+        "live_cli": "NOT_VERIFIED",
+        "note": "openbot-cli nao disponivel neste ambiente; presenca ao vivo nao verificada",
+        "historical": [
+          {
+            "status": "ready",
+            "queuedMessages": 0,
+            "timestamp": "2026-12-16T00:18:00Z",
+            "source": {
+              "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+              "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+            }
+          }
+        ]
+      },
+      "local_scripts": {
+        "ceo_confirmation": "NOT_VERIFIED",
+        "ceo_confirmation_basis": "campo estruturado local_scripts_ceo_confirmation ausente ou invalido; texto livre nao e inferido",
+        "ceo_confirmation_source": null,
+        "basis": "campo estruturado local_scripts_ceo_confirmation ausente ou invalido; texto livre nao e inferido",
+        "technical_readback": "NOT_VERIFIED"
+      },
+      "configuration": {
+        "status": "NOT_VERIFIED",
+        "detail": "provider/modelo, reasoning, access, permissions, MCPs, skills, rotinas e backups exigem readback ao vivo do runtime; nao presumidos a partir de evidencia historica"
+      },
+      "communication": {
+        "stages": {
+          "CREATED": true,
+          "SENT": true,
+          "RECEIVED": false,
+          "ACKED": true,
+          "QUEUED": true,
+          "PROCESSING": false,
+          "REPLIED": false,
+          "RESULT_WRITTEN": true,
+          "VERIFIED": false
+        },
+        "classification": "PARTIAL_SENT_QUEUED_REPLY_PENDING",
+        "sent": [
+          {
+            "message_id": "0cba340b-047b-45e9-8e66-2eda9cf792c1",
+            "delivery_id": "5f443866-8c73-4d27-822f-a5e61a00e6cc",
+            "status": "queued",
+            "response_status": "pending",
+            "validation_status": "PARTIAL",
+            "agent_id": "agent-9391058a-1def-4677-b21d-4120cc3d40cb",
+            "timestamp": "2026-12-16T00:18:32Z",
+            "source": {
+              "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+              "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+            }
+          }
+        ],
+        "replies": []
+      },
+      "dedupe": {
+        "code": "AG-02",
+        "decision": "SKIP_ALREADY_SENT_REPLY_PENDING",
+        "action": "never-send",
+        "reason": "one ping already sent and queued (Fase 2B 2026-12-16); resending would duplicate the test",
+        "source": [
+          {
+            "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+            "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+          }
+        ]
+      },
+      "has_evidence": true
+    },
+    {
+      "code": "AG-04",
+      "id": "agent-e6fbad16-922b-4efa-b4be-99aae729da6a",
+      "presence": {
+        "live_cli": "NOT_VERIFIED",
+        "note": "openbot-cli nao disponivel neste ambiente; presenca ao vivo nao verificada",
+        "historical": []
+      },
+      "local_scripts": {
+        "ceo_confirmation": "NOT_VERIFIED",
+        "ceo_confirmation_basis": "campo estruturado local_scripts_ceo_confirmation ausente ou invalido; texto livre nao e inferido",
+        "ceo_confirmation_source": null,
+        "basis": "campo estruturado local_scripts_ceo_confirmation ausente ou invalido; texto livre nao e inferido",
+        "technical_readback": "NOT_VERIFIED"
+      },
+      "configuration": {
+        "status": "NOT_VERIFIED",
+        "detail": "provider/modelo, reasoning, access, permissions, MCPs, skills, rotinas e backups exigem readback ao vivo do runtime; nao presumidos a partir de evidencia historica"
+      },
+      "communication": {
+        "stages": {
+          "CREATED": false,
+          "SENT": false,
+          "RECEIVED": true,
+          "ACKED": false,
+          "QUEUED": false,
+          "PROCESSING": false,
+          "REPLIED": true,
+          "RESULT_WRITTEN": false,
+          "VERIFIED": true
+        },
+        "classification": "VERIFIED",
+        "sent": [],
+        "replies": [
+          {
+            "raw": "PONG | AG-04 | agent-e6fbad16-922b-4efa-b4be-99aae729da6a | 2026-12-15T14:58:54Z",
+            "agentId": "agent-e6fbad16-922b-4efa-b4be-99aae729da6a",
+            "timestamp": "2026-12-15T14:58:54Z",
+            "reply_message_id": "808b82f3-b606-4ca5-90ab-f3ad42086e0a",
+            "send_message_id": "f7e35810-002c-4da5-9baa-19bd1c8212ab",
+            "verified": true,
+            "source": {
+              "spec_id": "openbot-ping-controlado-ag04-2026-12-15",
+              "file": "results/openbot-ping-controlado-ag04-2026-12-15-2cfd7138.json"
+            }
+          }
+        ]
+      },
+      "dedupe": {
+        "code": "AG-04",
+        "decision": "SKIP_NEVER_REPEAT",
+        "action": "never-send",
+        "reason": "AG-04 already replied to a controlled ping (2026-12-15); spec policy excludes it from new rounds",
+        "source": [
+          {
+            "spec_id": "openbot-ping-controlado-ag04-2026-12-15",
+            "file": "results/openbot-ping-controlado-ag04-2026-12-15-2cfd7138.json"
+          },
+          {
+            "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+            "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+          }
+        ]
+      },
+      "has_evidence": true
+    },
+    {
+      "code": "AG-05",
+      "id": "agent-73949c74-6b9c-4ff1-9ffb-573d6fe0b800",
+      "presence": {
+        "live_cli": "NOT_VERIFIED",
+        "note": "openbot-cli nao disponivel neste ambiente; presenca ao vivo nao verificada",
+        "historical": [
+          {
+            "status": "ready",
+            "queuedMessages": 0,
+            "timestamp": "2026-12-16T00:18:00Z",
+            "source": {
+              "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+              "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+            }
+          }
+        ]
+      },
+      "local_scripts": {
+        "ceo_confirmation": "NOT_VERIFIED",
+        "ceo_confirmation_basis": "campo estruturado local_scripts_ceo_confirmation ausente ou invalido; texto livre nao e inferido",
+        "ceo_confirmation_source": null,
+        "basis": "campo estruturado local_scripts_ceo_confirmation ausente ou invalido; texto livre nao e inferido",
+        "technical_readback": "NOT_VERIFIED"
+      },
+      "configuration": {
+        "status": "NOT_VERIFIED",
+        "detail": "provider/modelo, reasoning, access, permissions, MCPs, skills, rotinas e backups exigem readback ao vivo do runtime; nao presumidos a partir de evidencia historica"
+      },
+      "communication": {
+        "stages": {
+          "CREATED": true,
+          "SENT": true,
+          "RECEIVED": false,
+          "ACKED": true,
+          "QUEUED": true,
+          "PROCESSING": false,
+          "REPLIED": false,
+          "RESULT_WRITTEN": true,
+          "VERIFIED": false
+        },
+        "classification": "PARTIAL_SENT_QUEUED_REPLY_PENDING",
+        "sent": [
+          {
+            "message_id": "949cefce-0d25-4c50-b82e-8e470cd0ce8f",
+            "delivery_id": "2e05ebc2-ca01-44d1-9747-96c0b99fa824",
+            "status": "queued",
+            "response_status": "pending",
+            "validation_status": "PARTIAL",
+            "agent_id": "agent-73949c74-6b9c-4ff1-9ffb-573d6fe0b800",
+            "timestamp": "2026-12-16T00:18:32Z",
+            "source": {
+              "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+              "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+            }
+          }
+        ],
+        "replies": []
+      },
+      "dedupe": {
+        "code": "AG-05",
+        "decision": "SKIP_ALREADY_SENT_REPLY_PENDING",
+        "action": "never-send",
+        "reason": "one ping already sent and queued (Fase 2B 2026-12-16); resending would duplicate the test",
+        "source": [
+          {
+            "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+            "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+          }
+        ]
+      },
+      "has_evidence": true
+    },
+    {
+      "code": "AG-06",
+      "id": "agent-397103c7-9a6e-480e-aaeb-a6b9a3dffb5f",
+      "presence": {
+        "live_cli": "NOT_VERIFIED",
+        "note": "openbot-cli nao disponivel neste ambiente; presenca ao vivo nao verificada",
+        "historical": [
+          {
+            "status": "ready",
+            "queuedMessages": 0,
+            "timestamp": "2026-12-16T00:18:00Z",
+            "source": {
+              "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+              "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+            }
+          }
+        ]
+      },
+      "local_scripts": {
+        "ceo_confirmation": "NOT_VERIFIED",
+        "ceo_confirmation_basis": "campo estruturado local_scripts_ceo_confirmation ausente ou invalido; texto livre nao e inferido",
+        "ceo_confirmation_source": null,
+        "basis": "campo estruturado local_scripts_ceo_confirmation ausente ou invalido; texto livre nao e inferido",
+        "technical_readback": "NOT_VERIFIED"
+      },
+      "configuration": {
+        "status": "NOT_VERIFIED",
+        "detail": "provider/modelo, reasoning, access, permissions, MCPs, skills, rotinas e backups exigem readback ao vivo do runtime; nao presumidos a partir de evidencia historica"
+      },
+      "communication": {
+        "stages": {
+          "CREATED": true,
+          "SENT": true,
+          "RECEIVED": false,
+          "ACKED": true,
+          "QUEUED": true,
+          "PROCESSING": false,
+          "REPLIED": false,
+          "RESULT_WRITTEN": true,
+          "VERIFIED": false
+        },
+        "classification": "PARTIAL_SENT_QUEUED_REPLY_PENDING",
+        "sent": [
+          {
+            "message_id": "9ee107a7-dbea-452e-9db4-51f693e884d2",
+            "delivery_id": "7880cfa2-64fc-4eaa-a128-ecdd223a43db",
+            "status": "queued",
+            "response_status": "pending",
+            "validation_status": "PARTIAL",
+            "agent_id": "agent-397103c7-9a6e-480e-aaeb-a6b9a3dffb5f",
+            "timestamp": "2026-12-16T00:18:32Z",
+            "source": {
+              "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+              "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+            }
+          }
+        ],
+        "replies": []
+      },
+      "dedupe": {
+        "code": "AG-06",
+        "decision": "SKIP_ALREADY_SENT_REPLY_PENDING",
+        "action": "never-send",
+        "reason": "one ping already sent and queued (Fase 2B 2026-12-16); resending would duplicate the test",
+        "source": [
+          {
+            "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+            "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+          }
+        ]
+      },
+      "has_evidence": true
+    },
+    {
+      "code": "AG-08",
+      "id": "agent-ddc7b0dc-404d-4dcb-8047-acf713bc4197",
+      "presence": {
+        "live_cli": "NOT_VERIFIED",
+        "note": "openbot-cli nao disponivel neste ambiente; presenca ao vivo nao verificada",
+        "historical": [
+          {
+            "status": "ready",
+            "queuedMessages": 0,
+            "timestamp": "2026-12-16T00:18:00Z",
+            "source": {
+              "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+              "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+            }
+          }
+        ]
+      },
+      "local_scripts": {
+        "ceo_confirmation": "NOT_VERIFIED",
+        "ceo_confirmation_basis": "campo estruturado local_scripts_ceo_confirmation ausente ou invalido; texto livre nao e inferido",
+        "ceo_confirmation_source": null,
+        "basis": "campo estruturado local_scripts_ceo_confirmation ausente ou invalido; texto livre nao e inferido",
+        "technical_readback": "NOT_VERIFIED"
+      },
+      "configuration": {
+        "status": "NOT_VERIFIED",
+        "detail": "provider/modelo, reasoning, access, permissions, MCPs, skills, rotinas e backups exigem readback ao vivo do runtime; nao presumidos a partir de evidencia historica"
+      },
+      "communication": {
+        "stages": {
+          "CREATED": true,
+          "SENT": true,
+          "RECEIVED": false,
+          "ACKED": true,
+          "QUEUED": true,
+          "PROCESSING": false,
+          "REPLIED": false,
+          "RESULT_WRITTEN": true,
+          "VERIFIED": false
+        },
+        "classification": "PARTIAL_SENT_QUEUED_REPLY_PENDING",
+        "sent": [
+          {
+            "message_id": "29cdfd86-10dd-4268-9305-62c736989800",
+            "delivery_id": "fcd017c6-11a7-4ceb-932a-c9bfa2bfe31d",
+            "status": "queued",
+            "response_status": "pending",
+            "validation_status": "PARTIAL",
+            "agent_id": "agent-ddc7b0dc-404d-4dcb-8047-acf713bc4197",
+            "timestamp": "2026-12-16T00:18:32Z",
+            "source": {
+              "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+              "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+            }
+          }
+        ],
+        "replies": []
+      },
+      "dedupe": {
+        "code": "AG-08",
+        "decision": "SKIP_ALREADY_SENT_REPLY_PENDING",
+        "action": "never-send",
+        "reason": "one ping already sent and queued (Fase 2B 2026-12-16); resending would duplicate the test",
+        "source": [
+          {
+            "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+            "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+          }
+        ]
+      },
+      "has_evidence": true
+    },
+    {
+      "code": "AG-09",
+      "id": "agent-7ed10491-1c88-4c9b-a6a4-16656e52ff80",
+      "presence": {
+        "live_cli": "NOT_VERIFIED",
+        "note": "openbot-cli nao disponivel neste ambiente; presenca ao vivo nao verificada",
+        "historical": [
+          {
+            "status": "ready",
+            "queuedMessages": 0,
+            "timestamp": "2026-12-16T00:18:00Z",
+            "source": {
+              "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+              "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+            }
+          }
+        ]
+      },
+      "local_scripts": {
+        "ceo_confirmation": "NOT_VERIFIED",
+        "ceo_confirmation_basis": "campo estruturado local_scripts_ceo_confirmation ausente ou invalido; texto livre nao e inferido",
+        "ceo_confirmation_source": null,
+        "basis": "campo estruturado local_scripts_ceo_confirmation ausente ou invalido; texto livre nao e inferido",
+        "technical_readback": "NOT_VERIFIED"
+      },
+      "configuration": {
+        "status": "NOT_VERIFIED",
+        "detail": "provider/modelo, reasoning, access, permissions, MCPs, skills, rotinas e backups exigem readback ao vivo do runtime; nao presumidos a partir de evidencia historica"
+      },
+      "communication": {
+        "stages": {
+          "CREATED": true,
+          "SENT": true,
+          "RECEIVED": false,
+          "ACKED": true,
+          "QUEUED": true,
+          "PROCESSING": false,
+          "REPLIED": false,
+          "RESULT_WRITTEN": true,
+          "VERIFIED": false
+        },
+        "classification": "PARTIAL_SENT_QUEUED_REPLY_PENDING",
+        "sent": [
+          {
+            "message_id": "b39bfc31-5861-4598-a362-16fd0d4b612a",
+            "delivery_id": "bd2f1088-e093-44cc-8663-85602ccd52e4",
+            "status": "queued",
+            "response_status": "pending",
+            "validation_status": "PARTIAL",
+            "agent_id": "agent-7ed10491-1c88-4c9b-a6a4-16656e52ff80",
+            "timestamp": "2026-12-16T00:18:32Z",
+            "source": {
+              "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+              "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+            }
+          }
+        ],
+        "replies": []
+      },
+      "dedupe": {
+        "code": "AG-09",
+        "decision": "SKIP_ALREADY_SENT_REPLY_PENDING",
+        "action": "never-send",
+        "reason": "one ping already sent and queued (Fase 2B 2026-12-16); resending would duplicate the test",
+        "source": [
+          {
+            "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+            "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+          }
+        ]
+      },
+      "has_evidence": true
+    },
+    {
+      "code": "AG-17",
+      "id": "agent-ebe72e02-d02a-42ac-b3c9-96407ab58726",
+      "presence": {
+        "live_cli": "NOT_VERIFIED",
+        "note": "openbot-cli nao disponivel neste ambiente; presenca ao vivo nao verificada",
+        "historical": [
+          {
+            "status": "ready",
+            "queuedMessages": 0,
+            "timestamp": "2026-12-16T00:18:00Z",
+            "source": {
+              "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+              "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+            }
+          }
+        ]
+      },
+      "local_scripts": {
+        "ceo_confirmation": "NOT_VERIFIED",
+        "ceo_confirmation_basis": "campo estruturado local_scripts_ceo_confirmation ausente ou invalido; texto livre nao e inferido",
+        "ceo_confirmation_source": null,
+        "basis": "campo estruturado local_scripts_ceo_confirmation ausente ou invalido; texto livre nao e inferido",
+        "technical_readback": "NOT_VERIFIED"
+      },
+      "configuration": {
+        "status": "NOT_VERIFIED",
+        "detail": "provider/modelo, reasoning, access, permissions, MCPs, skills, rotinas e backups exigem readback ao vivo do runtime; nao presumidos a partir de evidencia historica"
+      },
+      "communication": {
+        "stages": {
+          "CREATED": true,
+          "SENT": true,
+          "RECEIVED": false,
+          "ACKED": true,
+          "QUEUED": true,
+          "PROCESSING": false,
+          "REPLIED": false,
+          "RESULT_WRITTEN": true,
+          "VERIFIED": false
+        },
+        "classification": "PARTIAL_SENT_QUEUED_REPLY_PENDING",
+        "sent": [
+          {
+            "message_id": "056be107-1484-4a3f-9c20-80a18ec47b42",
+            "delivery_id": "82894210-be22-44df-ac00-b0714e0e6bc8",
+            "status": "queued",
+            "response_status": "pending",
+            "validation_status": "PARTIAL",
+            "agent_id": "agent-ebe72e02-d02a-42ac-b3c9-96407ab58726",
+            "timestamp": "2026-12-16T00:18:32Z",
+            "source": {
+              "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+              "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+            }
+          }
+        ],
+        "replies": []
+      },
+      "dedupe": {
+        "code": "AG-17",
+        "decision": "SKIP_ALREADY_SENT_REPLY_PENDING",
+        "action": "never-send",
+        "reason": "one ping already sent and queued (Fase 2B 2026-12-16); resending would duplicate the test",
+        "source": [
+          {
+            "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+            "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+          }
+        ]
+      },
+      "has_evidence": true
+    },
+    {
+      "code": "AG-21",
+      "id": "agent-86cc7020-dba8-4ef1-9dbc-63a094555756",
+      "presence": {
+        "live_cli": "NOT_VERIFIED",
+        "note": "openbot-cli nao disponivel neste ambiente; presenca ao vivo nao verificada",
+        "historical": []
+      },
+      "local_scripts": {
+        "ceo_confirmation": "NOT_VERIFIED",
+        "ceo_confirmation_basis": "campo estruturado local_scripts_ceo_confirmation ausente ou invalido; texto livre nao e inferido",
+        "ceo_confirmation_source": null,
+        "basis": "campo estruturado local_scripts_ceo_confirmation ausente ou invalido; texto livre nao e inferido",
+        "technical_readback": "NOT_VERIFIED"
+      },
+      "configuration": {
+        "status": "NOT_VERIFIED",
+        "detail": "provider/modelo, reasoning, access, permissions, MCPs, skills, rotinas e backups exigem readback ao vivo do runtime; nao presumidos a partir de evidencia historica"
+      },
+      "communication": {
+        "stages": {
+          "CREATED": false,
+          "SENT": false,
+          "RECEIVED": false,
+          "ACKED": false,
+          "QUEUED": false,
+          "PROCESSING": false,
+          "REPLIED": false,
+          "RESULT_WRITTEN": true,
+          "VERIFIED": false
+        },
+        "classification": "COORDINATOR_EVIDENCED",
+        "sent": [],
+        "replies": []
+      },
+      "dedupe": {
+        "code": "AG-21",
+        "decision": "BLOCKED_NO_RUNTIME_ACCESS",
+        "action": "never-send",
+        "reason": "no local OpenBot CLI in this environment; run on the CEO PC where openbot-cli is installed and re-audit evidence first",
+        "source": []
+      },
+      "has_evidence": true
+    },
+    {
+      "code": "AG-ORCH",
+      "id": "agent-421b6021-27cc-4b3d-a239-90a6e24c182a",
+      "presence": {
+        "live_cli": "NOT_VERIFIED",
+        "note": "openbot-cli nao disponivel neste ambiente; presenca ao vivo nao verificada",
+        "historical": [
+          {
+            "status": "ready",
+            "queuedMessages": 0,
+            "timestamp": "2026-12-16T00:18:00Z",
+            "source": {
+              "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+              "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+            }
+          }
+        ]
+      },
+      "local_scripts": {
+        "ceo_confirmation": "NOT_VERIFIED",
+        "ceo_confirmation_basis": "campo estruturado local_scripts_ceo_confirmation ausente ou invalido; texto livre nao e inferido",
+        "ceo_confirmation_source": null,
+        "basis": "campo estruturado local_scripts_ceo_confirmation ausente ou invalido; texto livre nao e inferido",
+        "technical_readback": "NOT_VERIFIED"
+      },
+      "configuration": {
+        "status": "NOT_VERIFIED",
+        "detail": "provider/modelo, reasoning, access, permissions, MCPs, skills, rotinas e backups exigem readback ao vivo do runtime; nao presumidos a partir de evidencia historica"
+      },
+      "communication": {
+        "stages": {
+          "CREATED": true,
+          "SENT": true,
+          "RECEIVED": false,
+          "ACKED": true,
+          "QUEUED": true,
+          "PROCESSING": false,
+          "REPLIED": false,
+          "RESULT_WRITTEN": true,
+          "VERIFIED": false
+        },
+        "classification": "PARTIAL_SENT_QUEUED_REPLY_PENDING",
+        "sent": [
+          {
+            "message_id": "c7d59ebe-4702-4af2-ab9e-c4115961c5ee",
+            "delivery_id": "339a2a7a-b906-4cae-a688-e2ce0dfac025",
+            "status": "queued",
+            "response_status": "pending",
+            "validation_status": "PARTIAL",
+            "agent_id": "agent-421b6021-27cc-4b3d-a239-90a6e24c182a",
+            "timestamp": "2026-12-16T00:18:32Z",
+            "source": {
+              "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+              "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+            }
+          }
+        ],
+        "replies": []
+      },
+      "dedupe": {
+        "code": "AG-ORCH",
+        "decision": "SKIP_ALREADY_SENT_REPLY_PENDING",
+        "action": "never-send",
+        "reason": "one ping already sent and queued (Fase 2B 2026-12-16); resending would duplicate the test",
+        "source": [
+          {
+            "spec_id": "fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16",
+            "file": "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json"
+          }
+        ]
+      },
+      "has_evidence": true
+    }
+  ],
+  "flow": {
+    "webhook": {
+      "workflow_present": true,
+      "notify_script_present": true,
+      "historic_http202_evidenced": false,
+      "historic_http202_status": "NOT_VERIFIED",
+      "historic_http202_evidence": [],
+      "historic_http202_basis": "nenhum registro estruturado valido de HTTP 202; mencoes textuais e registros sem fonte/contraditorios nao contam",
+      "note": "202 comprova aceitacao pelo hook (ACK), nao processamento pelo agente"
+    },
+    "watcher": {
+      "active_evidenced": true,
+      "interval_3min_evidenced": true,
+      "skipped_ticks_observed": 6,
+      "skipped_ticks_status": "VERIFIED",
+      "skipped_ticks_evidence": [
+        {
+          "file": "results/diagnostico-execucao-gpt-spec-watch-e-fase2b-2026-12-16-89450956.json",
+          "spec_id": "diagnostico-execucao-gpt-spec-watch-e-fase2b-2026-12-16",
+          "path": "evidence.routine_readback.lastRun.skipped.count",
+          "value": 6
+        }
+      ],
+      "skipped_ticks_basis": "contagem lida de campo numerico estruturado (skipped.count ou equivalente)",
+      "routine_id": "1d54842a-6054-4596-b871-719a46eeab32",
+      "note": "missedPolicy=skip: ticks durante run longo sao pulados; gargalo e serializacao no chat do produtor"
+    },
+    "claims_and_status": {
+      "this_spec_claimed": false,
+      "this_spec_indexed": false,
+      "indexed_pairs": 70
+    },
+    "bottleneck": "webhook ACK != execucao: quem processa e o polling gpt-spec-watch (AG-21, 3 min); runs longos fazem ticks seguintes serem skipped (missedPolicy=skip) e o hook fica atras do turno em andamento. Correcao operacional futura (fora deste escopo read-only): turnos curtos no chat-produtor e/ou intervalo menor aprovado pelo CEO.",
+    "sources": [
+      "results/diagnostico-execucao-gpt-spec-watch-e-fase2b-2026-12-16-89450956.json",
+      "results/fase2b-validar-turnos-nativos-multiagente-roster-2026-12-16-80e0616f.json",
+      "results/aio-openbot-healthcheck-2026-12-16-53db11e3.json"
+    ]
+  },
+  "ag17_review": {
+    "status": "REQUESTED_VIA_SPEC",
+    "spec_path": "agents/specs/revisao-independente-ag17-healthcheck-2026-12-16.json",
+    "spec_sha": "a44b761429f13934b56f26b51bd5addd26abb6a5",
+    "note": "solicitacao versionada na bridge; parecer do AG-17 pendente de turno proprio (nao presumido)"
+  },
+  "summary_counts": {
+    "verified": 1,
+    "partial_pending_reply": 8,
+    "coordinator_evidenced": 1,
+    "not_verified_communication": 0,
+    "never_send_decisions": 10
+  },
+  "limitations": [
+    "Sem openbot-cli neste ambiente: presenca ao vivo, Local Scripts (readback tecnico), provider/modelo e demais configuracoes ficam NOT_VERIFIED; confirmacao do CEO so consta como true/false com fonte estruturada validada (local_scripts_ceo_confirmation) e, sem ela, fica NOT_VERIFIED",
+    "H3: este relatorio e um snapshot por readback dos results/*.json versionados no instante da geracao, sem rede nem novos pings; respostas nao versionadas nao aparecem e queued nao prova processamento, por isso o status segue PARTIAL ate respostas propria serem incorporadas como evidencia versionada",
+    "Respostas PONG dos 8 alvos da Fase 2B seguem pendentes nos resultados; comunicacao deles e PARTIAL, nao PASS",
+    "AG-21 nao se autoavalia: revisao independente do AG-17 foi solicitada via spec propria; parecer nao e presumido",
+    "Nenhuma mensagem foi enviada por este prototipo; decisao de envio exige nova auditoria de dedupe com readback ao vivo"
+  ],
+  "overall_status": "PARTIAL",
+  "exit_code": 1,
+  "results_parse_errors": 0,
+  "evidence_readback": {
+    "mode": "versioned_results_readback_only",
+    "generated_at": "2026-12-22T20:13:50.824Z",
+    "network_calls": false,
+    "messages_sent": false,
+    "results_files_scanned": 68,
+    "results_parse_errors": 0,
+    "note": "queued/ping enviado nao prova processamento; sem resposta propria versionada o agente segue PARTIAL/NOT_VERIFIED"
+  }
+}
