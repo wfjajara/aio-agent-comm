@@ -450,6 +450,7 @@ export function parseCliList(stdout) {
 // Probe only confirmed commands (--version, list --json), with timeout.
 // Returns availability evidence; never reads or prints credential values.
 export function probeCli(runner, platform) {
+  platform = platform || process.platform;
   const run = runner || ((cmd, args) => spawnSync(cmd, args, { encoding: "utf8", timeout: 15000, shell: false }));
   const candidates = platform === "win32" ? ["openbot-cli.cmd", "openbot-cli"] : ["openbot-cli", "openbot"];
   for (const cmd of candidates) {
@@ -469,6 +470,27 @@ export function probeCli(runner, platform) {
       listed_count: listedIds.length,
       listed_ids: listedIds,
     };
+  }
+  // Fallback: CLI not on PATH and has no --version -> probe the absolute
+  // openbot-cli.mjs via node using `list --json` as the availability check.
+  const mjsPath = platform === "win32"
+    ? "C:\\Users\\WFJA\\AppData\\Local\\Programs\\OpenBot\\resources\\cli\\openbot-cli.mjs"
+    : null;
+  if (mjsPath && fs.existsSync(mjsPath)) {
+    let list = null;
+    try { list = run("node", [mjsPath, "list", "--json"]); } catch {}
+    if (list && !list.error && list.status === 0) {
+      const listedIds = parseCliList(list.stdout);
+      return {
+        available: true,
+        command: `node ${mjsPath}`,
+        version: null,
+        version_exit: null,
+        list_exit: 0,
+        listed_count: listedIds.length,
+        listed_ids: listedIds,
+      };
+    }
   }
   return { available: false, attempted: candidates, version: null, version_exit: null, list_exit: null, listed_count: 0, listed_ids: [] };
 }
