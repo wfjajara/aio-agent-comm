@@ -1,17 +1,20 @@
-# Runtime state & temp artifacts
+# Runtime state files (ignore old versions)
+bridges/gpt-openbot/.bridge-ops-state.json
 .bridge-ops-state.json
-*.ps1
-*.py
-*.txt
+
+# Bridge runtime state files (new location)
+.bridge-watch-state.json
+.bridge-dispatch-output.log
+bridge-watch-notifications.md
+
+# Temporary debug scripts (2026-12-15, one-off)
+/add_pending_status.py
+/calc_shas.ps1
+/check_pending.py
+/find_pending.ps1
+/response.txt
+
+# OS artifacts
+Thumbs.db
+.DS_Store
 *~
-
-# Vendor frozen snapshots (out of scope)
-.aiox-core/
-.agents/
-
-# Temporary debug scripts (Dec 15)
-calc_shas.ps1
-check_pending.py
-find_pending.ps1
-add_pending_status.py
-response.txt
